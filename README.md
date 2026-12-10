@@ -2,6 +2,18 @@
 
 Plugins and skills by [studio zazeno](https://zazeno.com) for Claude and other AI agents.
 
+## Weniger
+
+![The same slider, as most sites ship it and with Weniger](https://zazeno.com/weniger/brand/slider.gif)
+
+Gives your site the Dieter Rams treatment. Install it in any agent with one line:
+
+```
+npx skills add studio-zazeno/agent-plugins --skill weniger-ui
+```
+
+Then ask your agent: "Rework this site with Weniger." See it on [zazeno.com/weniger](https://zazeno.com/weniger/) and try every component on [the play page](https://zazeno.com/weniger/play/).
+
 ## Install
 
 **Claude Code**
@@ -13,7 +25,7 @@ Plugins and skills by [studio zazeno](https://zazeno.com) for Claude and other A
 
 **claude.ai and the Claude desktop app:** Customize → Plugins → Add marketplace → `studio-zazeno/agent-plugins`, then add the plugin.
 
-**Other agents (Cursor, Codex, GitHub Copilot and more):** the skills follow the open Agent Skills format. Install them with
+**Other agents (Grok Build, Codex, GitHub Copilot and more):** the skills follow the open Agent Skills format. Install them with
 
 ```
 npx skills add studio-zazeno/agent-plugins
@@ -23,7 +35,7 @@ npx skills add studio-zazeno/agent-plugins
 
 | Plugin | What it does | Install |
 |---|---|---|
-| `weniger` | Gives a site the Dieter Rams treatment: 20 principles for purpose, depth, measure, colour and motion. Skill `weniger-ui`. Page: [zazeno.com/weniger](https://zazeno.com/weniger/) | `/plugin install weniger@zazeno` |
+| `weniger` | Gives a site the Dieter Rams treatment in four modes (rework, build, audit, reduce): 20 principles for purpose, depth, measure, colour and motion, with recipes for controls. Skill `weniger-ui`. Page: [zazeno.com/weniger](https://zazeno.com/weniger/) | `/plugin install weniger@zazeno` |
 | `lgtu` | LGTU (Looks Good To Users): a senior product designer's review of what you or your agent built, before you ship it. Skill `lgtu`. Page: [zazeno.com/lgtu](https://zazeno.com/lgtu/) | `/plugin install lgtu@zazeno` |
 
 ## License

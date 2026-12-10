@@ -1,12 +1,14 @@
-# Touch: a tick and a sound
+# Sound and touch
 
-Principle 20 lets a touch answer with one short tick, felt on a phone or heard as a sound. Both are optional. Offer them; add them only when the user wants them.
+Part of Weniger UI. Read it only when the user wants a tick or a sound (principle 20). Both are optional: offer them, and add them when the user wants them.
 
-## Tick
+## A haptic tick
 
-Where `navigator.vibrate` exists, call `navigator.vibrate(10)` from the tap or from each step of a drag. iPhone has no vibration API. The only route there is a workaround: the finger lands on an invisible `<label>` laid over the control, and that label belongs to a hidden `<input type="checkbox" switch>`, which ticks when it flips. It gives one tick per tap and nothing while dragging, and Apple may close it, so no control may depend on it. Give a dragged control tappable steps if it should tick on iPhone.
+Where `navigator.vibrate` exists, call `navigator.vibrate(10)` from the tap or from each step of a drag.
 
-## Sound
+iPhone has no vibration API. The only route there is a workaround: the finger lands on an invisible `<label>` laid over the control, and that label belongs to a hidden `<input type="checkbox" switch>`, which ticks when it flips. It gives one tick per tap and nothing while dragging, and Apple may close it, so no control may depend on it. Give a dragged control tappable steps if it should tick on iPhone.
+
+## A sound
 
 Synthesise it with the Web Audio API, so there are no files to ship, and create the `AudioContext` inside the first tap, because a browser allows nothing sooner. Put a sound switch on the page and remember the choice. Never play a sound that is not the answer to a touch.
 
@@ -30,6 +32,8 @@ function knock(ac, out, noiseBuffer, f, d, c, g, bend) {
   n.connect(b); b.connect(ne); ne.connect(out); n.start(t); n.stop(t + 0.02);
 }
 ```
+
+## A voice per control
 
 Give each kind of control its own voice, by what it is for. A large or weighty control sounds lower and longer, a small one higher and shorter, and the direction of the pitch follows the direction of the state.
 

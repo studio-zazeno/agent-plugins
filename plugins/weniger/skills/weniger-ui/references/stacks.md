@@ -15,7 +15,7 @@ Keep the components; point their variables at Weniger's tokens, in light and in 
   --background: var(--w-ground-a);   --foreground: var(--w-fg);
   --card: var(--w-rest-a);           --card-foreground: var(--w-fg);
   --popover: var(--w-raise-a);       --popover-foreground: var(--w-fg);
-  --primary: var(--w-accent);        --primary-foreground: var(--w-on-accent, #fff);
+  --primary: var(--w-accent);        --primary-foreground: var(--w-on-accent);
   --secondary: var(--w-raise-a);     --secondary-foreground: var(--w-fg);
   --muted: var(--w-sunk-a);          --muted-foreground: var(--w-mu);
   --accent: var(--w-rest-b);         --accent-foreground: var(--w-fg);  /* shadcn's hover surface */

@@ -19,7 +19,7 @@ One rework from start to report, to show the bar. Match the judgement, not the w
 - The heading becomes "Notifications" in the heading style. The capitals and the gear go: the label names the function, and the gear has no job on a page that is already settings (principles 1, 2, 10).
 - The four row icons go. Each repeated what the label already said (principle 1).
 - Row spacing becomes 12 px everywhere, rows 44 px high (principle 9). A hairline divides the rows (principle 12).
-- The toggles become a sunk track with a raised thumb. On means the thumb sits right and a small lamp beside it lights in the accent. In greyscale the position alone still says on or off (principles 3, 5, 14). The thumb eases without overshoot (principle 17).
+- The toggles become a sunk track with a raised thumb. On means the thumb sits right and the track fills with the green of `--ok`, which confirms it. In greyscale the position alone still says on or off (principles 3, 5, 14). The thumb eases without overshoot (principle 17).
 - "Save changes" becomes the one raised button with the accent; "Cancel" becomes a quiet text button. The gradient goes (principles 4, 14, Never).
 
 **Left alone.** The labels' wording, the order of the rows, what Save and Cancel do.
@@ -32,7 +32,7 @@ One rework from start to report, to show the bar. Match the judgement, not the w
 > - Purpose 5: no icons or ornament left; "Save changes" is the only action that leads.
 > - Depth 4: the thumb is raised and the track sunk; the pressed Save button sinks 1 px. Round 1 scored 3: Cancel still had a shadow, so it looked pressable at the same level as Save.
 > - Measure 5: rows 44 px, 12 px apart, nothing wraps at 390 px.
-> - Colour 4: the accent appears only on the lamps and on Save. Dark mode has its own depth; the hairlines are slightly faint at 390 px.
+> - Colour 4: the accent appears only on Save; green only confirms a toggle. Dark mode has its own depth; the hairlines are slightly faint at 390 px.
 > - Motion 4: toggles ease and can be interrupted; reduced motion is respected. Not checked: the theme cross-fade, because the app has no theme switch.
 >
 > Every principle met.

@@ -10,7 +10,7 @@
     {
       "name": "weniger",
       "source": "./plugins/weniger",
-      "description": "Gives a site the Dieter Rams treatment: 20 principles for purpose, depth, measure, colour and motion, plus tokens for light and dark",
+      "description": "Gives a site the Dieter Rams treatment in four modes (rework, build, audit, reduce): 20 principles for purpose, depth, measure, colour and motion, with tokens and recipes for controls",
       "category": "design"
     },
     {
