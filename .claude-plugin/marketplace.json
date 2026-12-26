@@ -16,7 +16,7 @@
     {
       "name": "lgtu",
       "source": "./plugins/lgtu",
-      "description": "A senior product designer's review of what you or your agent built, before you ship it, ending with a verdict",
+      "description": "A senior product designer's review of what you or your agent built, before you ship it, opening with a verdict",
       "category": "design"
     }
   ]
