@@ -1,12 +1,17 @@
 {
   "name": "weniger",
+  "displayName": "Weniger",
   "description": "Gives a site the Dieter Rams treatment in four modes (rework, build, audit, reduce): 24 principles for purpose, depth, measure, colour, motion and honesty, with tokens and recipes for controls",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "author": {
     "name": "studio zazeno",
     "url": "https://zazeno.com"
   },
   "homepage": "https://zazeno.com/weniger/",
+  "repository": "https://github.com/studio-zazeno/agent-plugins",
+  "documentationUrl": "https://github.com/studio-zazeno/agent-plugins/blob/main/plugins/weniger/README.md",
+  "supportUrl": "https://github.com/studio-zazeno/agent-plugins/issues",
+  "privacyPolicyUrl": "https://zazeno.com/privacy/",
   "keywords": [
     "ui",
     "ui-design",

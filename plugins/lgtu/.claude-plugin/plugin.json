@@ -1,12 +1,17 @@
 {
   "name": "lgtu",
+  "displayName": "LGTU",
   "description": "A senior product designer's review of what you or your agent built, before you ship it, opening with a verdict",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "author": {
     "name": "studio zazeno",
     "url": "https://zazeno.com"
   },
   "homepage": "https://zazeno.com/lgtu/",
+  "repository": "https://github.com/studio-zazeno/agent-plugins",
+  "documentationUrl": "https://github.com/studio-zazeno/agent-plugins/blob/main/plugins/lgtu/README.md",
+  "supportUrl": "https://github.com/studio-zazeno/agent-plugins/issues",
+  "privacyPolicyUrl": "https://zazeno.com/privacy/",
   "keywords": [
     "design-review",
     "ux-review",
