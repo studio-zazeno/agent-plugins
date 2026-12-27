@@ -36,6 +36,8 @@ Light grey on the gradient looks like about 2.5:1, an estimate. Measure it. Belo
 ---
 LGTU 0.6 by studio zazeno · zazeno.com/lgtu
 
+Did this review get something wrong? Tell us: hi@zazeno.com
+
 ---
 
 ## 2. Ship it: an onboarding step
@@ -56,6 +58,8 @@ Based on one screenshot of the step.
 
 ---
 LGTU 0.6 by studio zazeno · zazeno.com/lgtu
+
+Did this review get something wrong? Tell us: hi@zazeno.com
 
 ---
 
@@ -89,6 +93,8 @@ Workspace ID, owner, slug and timezone make someone look up things you already h
 ---
 LGTU 0.6 by studio zazeno · zazeno.com/lgtu
 
+Did this review get something wrong? Tell us: hi@zazeno.com
+
 ---
 
 ## 4. Rethink first: a dashboard that doesn't answer the question
@@ -120,6 +126,8 @@ Fourteen equal blocks make people search every time. Keep the numbers, in two gr
 
 ---
 LGTU 0.6 by studio zazeno · zazeno.com/lgtu
+
+Did this review get something wrong? Tell us: hi@zazeno.com
 
 ---
 
@@ -160,3 +168,5 @@ Based on one screenshot of the step, filled in.
 
 ---
 LGTU 0.6 by studio zazeno · zazeno.com/lgtu
+
+Did this review get something wrong? Tell us: hi@zazeno.com

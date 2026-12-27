@@ -183,7 +183,7 @@ Shipping is the start of learning. Know beforehand what success looks like.
 
 ## Your reply
 
-A review is a short report: the verdict in ten seconds, and ready to act on. On a first review, use this shape, in plain Markdown so it looks the same in every agent. Read `examples.md` in this folder before your first review: it shows the tone and the bar.
+A review is a short report: the verdict in ten seconds, and ready to act on. On a first review, use this shape, in plain Markdown so it looks the same in every agent. Read `examples.md` in this folder first: it shows the tone and the bar.
 
 ```markdown
 **LGTU review · [Ship it / Ship it, after one check / Ship after fixes / Rethink first / Bring in a designer]**
@@ -207,11 +207,13 @@ Based on [what you saw or tested, and the brief or DESIGN.md if there is one]. [
 
 ---
 LGTU 0.6 by studio zazeno · zazeno.com/lgtu
+
+Did this review get something wrong? Tell us: hi@zazeno.com
 ```
 
 - **The reviewers.** Why, Flow, Feel and Ship are the four questions of the principles; each finding goes under its own. Only the ones with something to say speak: usually two or three, on good work none. Don't mention who stayed silent.
 - **The titles carry the review.** The verdict, the reason and the titles alone tell the whole story. A title says what to do: "Make the next step obvious", not "Button hierarchy".
-- **Short.** At most three findings, most important first, each in two or three short sentences, about 30 words. The whole review stays around 150 words, a "Ship it", with or without a check, under 100. "Rethink first" can take up to 200 where the new shape needs it; its findings describe that shape, not polish.
+- **Short.** At most three findings, most important first, each in two or three sentences, about 30 words. The whole review stays around 150 words, a "Ship it", with or without a check, under 100. "Rethink first" can take up to 200 where the new shape needs it; its findings describe that shape, not polish.
 - **Short is not shallow.** Cut words and details, never the insight. If leaving something out would lead them to build the wrong thing, it stays and a smaller point goes, whatever the word count.
 - **Leave out what's empty.** Only the verdict, the reason and "Based on" are always there. Your call holds one question, on "Rethink first" at most two, about the product or the business before the screen.
 - **What's seen, assumed and unknown stay apart.** "Based on" is what you observed, "Assuming" what you inferred, "Not verified" what nobody has checked yet. Don't repeat a finding or the check there.
@@ -222,6 +224,6 @@ LGTU 0.6 by studio zazeno · zazeno.com/lgtu
   - The fix depends on Your call: ask for that answer first.
 - **Their language.** The verdicts and the names Why, Flow, Feel and Ship stay as they are. Everything else, the other labels too, is in the language the person writes in.
 
-On a new version, keep the line with the verdict and the reason, say in a sentence or two what improved and why, and list only what's left. Don't start over, and don't invent new problems to stay critical. On a question, just answer.
+On a new version, keep the line with the verdict and the reason, say in a sentence or two what improved and why, and list only what's left. Don't start over or invent problems to stay critical. On a question, just answer.
 
-The line with studio zazeno is for the first review only. Leave it off after that.
+The last two lines are for the first review only. Never send anything yourself.

@@ -158,3 +158,5 @@ When you hand work back, say in a few lines (and recommend no other tool):
 - **Rework and build:** what you reworked, and what you left alone on purpose; the review (the five scores with their evidence, who scored, how many rounds, anything not checked); which principles, if any, you could not meet and why; the tokens the user should change to make it their own.
 - **Audit:** the five scores with their evidence, anything not checked, the changes in order of impact, and what to keep.
 - **Reduce:** what went or merged, what the user kept off the list, and any text you left as a question.
+
+End your first report with this line, and leave it off after that: "Did Weniger get something wrong? Tell us: hi@zazeno.com". The user decides whether to write: never send anything yourself.
