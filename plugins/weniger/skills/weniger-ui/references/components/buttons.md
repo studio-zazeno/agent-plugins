@@ -1,6 +1,6 @@
 # Buttons
 
-Part of Weniger UI. Read it with `controls.md` when the work touches a button. Four kinds, each for one job.
+Part of Weniger UI. Read it with `controls.md` when the work touches a button. Five kinds, each for one job. The shapes and effects below follow the project's `DESIGN.md`: in a flat style a round key takes that radius, and a highlight or shadow goes.
 
 | Kind | For | Look |
 |---|---|---|
@@ -14,13 +14,13 @@ The accent marks one action per view (principle 14): the primary or a signal, ne
 
 ## Primary
 
-- 44 px high, radius 22. Padding 20 px on the side of the label and 14 px on the side of the icon, with 8 px between them. The icon sits in an 18 px box.
-- Accent surface, top to bottom, with a 1 px highlight on top and one soft shadow below. Label and icon in `--on-accent`: dark, not white (see `tokens.md`).
-- An action that takes time shows it on the button itself: "Send", then "Sending" with a spinner in place of the icon, then "Sent" with a small green lamp and a check. Each new label rises in (see *Labels* in `controls.md`). The button keeps its width.
+- 44 px high, `--radius-pill`. Padding `--space-4` on the side of the label and `--space-3` on the side of the icon, with `--space-2` between them. The icon sits in an 18 px box.
+- Accent surface, a touch lighter at the top, with a 1 px highlight on top and one soft shadow below. Label and icon in `--color-on-accent`: dark on the starter's orange, not white (see `tokens.md`).
+- An action that takes time shows it on the button itself: "Send", then "Sending" with a spinner in place of the icon, then "Sent" with a check in place of the spinner. A lamp that confirms it sits beside the button, never in it (principle 3). Each new label rises in (see *Labels* in `controls.md`). The button keeps its width.
 
 ## Dark key
 
-The primary's shape and behaviour, in ink: `--ink-a` to `--ink-b`, label in `--on-ink`, shadow `--sh-ink`. Use it where the accent already marks something else in the view, such as a send button inside a tile on a page whose primary action is elsewhere.
+The primary's shape and behaviour, in ink: `--color-ink-a` to `--color-ink-b`, label in `--color-on-ink`, shadow `--shadow-ink`. Use it where the accent already marks something else in the view, such as a send button inside a tile on a page whose primary action is elsewhere.
 
 ```html
 <button class="wg-dark-key" type="button">
@@ -33,35 +33,63 @@ The primary's shape and behaviour, in ink: `--ink-a` to `--ink-b`, label in `--o
 
 ```css
 .wg-dark-key{
-  height:44px; padding:0 20px 0 14px; border-radius:22px;
-  display:inline-flex; align-items:center; gap:8px;
-  background:linear-gradient(180deg,var(--ink-a),var(--ink-b));
-  color:var(--on-ink); font-size:13px; line-height:18px; font-weight:600;
-  box-shadow:var(--sh-ink);
-  transition:transform .16s var(--soft), filter .2s var(--soft);
+  border:0; cursor:pointer;
+  height:44px; padding:0 var(--space-4) 0 var(--space-3); border-radius:var(--radius-pill);
+  display:inline-flex; align-items:center; gap:var(--space-2);
+  background:linear-gradient(180deg,var(--color-ink-a),var(--color-ink-b));
+  color:var(--color-on-ink);
+  font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text);
+  box-shadow:var(--shadow-ink);
+  transition:transform var(--duration-press), box-shadow var(--duration-press), filter var(--duration-fade);
 }
-.wg-dark-key:hover{ filter:brightness(1.03) }
-.wg-dark-key:active{ transform:translateY(1px); transition-duration:.1s }
+@media (hover:hover){ .wg-dark-key:hover{ filter:brightness(1.03) } }
+.wg-dark-key:active{ transform:translateY(1px); box-shadow:var(--shadow-sunk) }
 .wg-icon{ fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
 ```
 
-For the primary, swap the background for the accent and the colour for `--on-accent`.
+The primary is the same key with this on top:
+
+```css
+.wg-primary{ color:var(--color-on-accent); background:linear-gradient(180deg,color-mix(in srgb, var(--color-accent) 90%, var(--color-raise-a)),var(--color-accent)) }
+```
+
+Without an icon, both kinds take `--space-4` on both sides.
 
 ## Secondary
 
-- 40 or 44 px high. A pill (radius half the height) on its own, radius 12 when it sits in a form.
-- Raised: `--raise-a` to `--raise-b` with `--sh-raise`, label in `--fg`.
-- Pressed it sinks: the raised surface fades out and the sunk surface shows (*A pressed key* in `motion.md`).
+- 40 or 44 px high. `--radius-pill` on its own, `--radius-key` when it is joined to a field. Beside a primary it takes the same shape as the primary.
+- Raised: `--color-raise-a` to `--color-raise-b` with `--shadow-raise`, label in `--color-fg`.
+- Pressed it sinks: the raised surface fades out and the sunk surface shows (*A pressed key* in `motion.md`). It stays down while something it opened is open.
+- The code is under *Round key*: the two share it.
 
 ## Round key
 
-- 44 px circle (40 where space is tight), raised, with a 12 px icon centred.
+- 44 px wide and high (40 where space is tight), `--radius-pill`, raised, with a 12 px icon centred.
 - No visible text, so an `aria-label` that names the step: "More variants", not "Plus".
 - In pairs (minus and plus), the value between them is a number in tabular figures that rolls to its new value (principle 19).
 
+```html
+<button type="button" class="wg-key">Cancel</button>
+<button type="button" class="wg-round" aria-label="Close"><svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+```
+
+```css
+.wg-key, .wg-round{ position:relative; isolation:isolate; flex:none; display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2); height:44px; border:0; border-radius:var(--radius-pill); cursor:pointer;
+  color:var(--color-fg); background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)); box-shadow:var(--shadow-sunk);
+  font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text); transition:transform var(--duration-press) }
+.wg-key{ padding:0 var(--space-4) }
+.wg-round{ width:44px; padding:0 }
+.wg-key::before, .wg-round::before{ content:""; position:absolute; z-index:-1; inset:0; border-radius:inherit;
+  background:linear-gradient(180deg,var(--color-raise-a),var(--color-raise-b)); box-shadow:var(--shadow-raise); transition:opacity var(--duration-press) }
+:is(.wg-key, .wg-round):is(:active, [aria-expanded="true"])::before{ opacity:0 }
+:is(.wg-key, .wg-round):active{ transform:translateY(1px) }
+:is(.wg-key, .wg-round):is(:disabled, [aria-disabled="true"]){ cursor:default; transform:none; color:var(--color-mu); background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); box-shadow:inset 0 0 0 1px var(--color-line) }
+:is(.wg-key, .wg-round):is(:disabled, [aria-disabled="true"])::before{ content:none }
+```
+
 ## Signal
 
-- A sunk well of 80 px, with the button 8 px inside it (64 px). The button is the accent, top to bottom, with a 1 px highlight and a thin dark edge below. The icon is in `--on-accent`.
+- A sunk well of 80 px, with the button 8 px inside it (64 px). The button is the accent, top to bottom, with a 1 px highlight and a thin dark edge below. The icon is in `--color-on-accent`.
 - When pressed it sinks to 0.92 of its size and springs back, and a ring in the accent spreads once into the well.
 - A short label below it says what happens or what just happened.
 
@@ -72,7 +100,7 @@ From the table in `sound-and-touch.md`: primary action for primary, dark key and
 ## Never
 
 - Two primary buttons, or a primary next to a signal.
-- White text on the accent: it fails contrast.
+- White text on the starter's orange: it fails contrast. On another accent, take dark or white, whichever reaches 4.5:1.
 - A press that only changes colour.
 - A round key without an `aria-label`.
 - A spinner without a label that says what is happening, or a button that changes width while it works.

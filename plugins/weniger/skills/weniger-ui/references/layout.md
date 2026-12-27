@@ -1,6 +1,20 @@
 # Layout
 
-Part of Weniger UI. Read it in rework and build when the interface is a board or a grid of tiles.
+Part of Weniger UI. Read it in build for the base of a page, and in rework when the interface is a board or a grid of tiles.
+
+## The base of a page
+
+```css
+:root{ color-scheme:light }
+.dark, [data-theme="dark"]{ color-scheme:dark }
+body{ margin:0; min-height:100vh; color:var(--color-fg); background:linear-gradient(180deg,var(--color-ground-a),var(--color-ground-b));
+  font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }
+:focus-visible{ outline:2px solid var(--color-accent-ink); outline-offset:2px }
+.wg-tile{ padding:var(--space-6); border-radius:var(--radius-tile); background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)) }
+::view-transition-old(root), ::view-transition-new(root){ animation-duration:var(--duration-fade) }
+```
+
+A change of theme cross-fades (principle 19): make it inside `document.startViewTransition()`, and at once where the browser does not have it. The title of a page is in `number`, a heading in `heading`.
 
 ## Responsive bento pattern
 

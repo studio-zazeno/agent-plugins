@@ -1,83 +1,129 @@
+---
+version: alpha
+name: Weniger
+description: Warm greys, controls you can feel, one accent and nothing placed by accident. Inspired by Dieter Rams.
+colors:
+  ground-a: "#E8E6DF"
+  ground-b: "#DDDAD2"
+  rest-a: "#F3F1EB"
+  rest-b: "#EBE9E2"
+  raise-a: "#FFFFFF"
+  raise-b: "#F6F4EE"
+  sunk-a: "#D9D6CE"
+  sunk-b: "#E3E1DA"
+  fg: "#161614"
+  mu: "#5F5D56"
+  line: "rgba(74,62,40,.14)"
+  accent: "#EE5A1B"
+  on-accent: "#161614"
+  accent-ink: "#B8400E"
+  ok: "#4FA36A"
+  ink-a: "#2A2A27"
+  ink-b: "#141413"
+  on-ink: "#F3F1EB"
+  dark:
+    ground-a: "#141413"
+    ground-b: "#0A0A09"
+    rest-a: "#252523"
+    rest-b: "#1C1C1A"
+    raise-a: "#4A4944"
+    raise-b: "#3A3935"
+    sunk-a: "#0E0E0D"
+    sunk-b: "#171716"
+    fg: "#F3F1EB"
+    mu: "#A6A39A"
+    line: "rgba(255,255,255,.08)"
+    accent-ink: "#F47A40"
+    ink-a: "#4A4944"
+    ink-b: "#363532"
+typography:
+  label: { fontFamily: "Inter, system-ui, sans-serif", fontSize: 12px, lineHeight: 16px, fontWeight: 500 }
+  text: { fontFamily: "Inter, system-ui, sans-serif", fontSize: 13px, lineHeight: 18px, fontWeight: 600 }
+  reading: { fontFamily: "Inter, system-ui, sans-serif", fontSize: 16px, lineHeight: 24px, fontWeight: 400 }
+  heading: { fontFamily: "Inter, system-ui, sans-serif", fontSize: 15px, lineHeight: 20px, fontWeight: 600 }
+  number: { fontFamily: "Inter, system-ui, sans-serif", fontSize: 32px, lineHeight: 36px, fontWeight: 600 }
+rounded:
+  key: 12px
+  card: 16px
+  pill: 22px
+  tile: 26px
+spacing:
+  1: 4px
+  2: 8px
+  3: 12px
+  4: 16px
+  6: 24px
+  8: 32px
+  12: 48px
+  16: 64px
+motion:
+  press: { duration: 120ms }
+  fade: { duration: 200ms }
+  travel: { duration: 550ms, timingFunction: "cubic-bezier(.22,.8,.22,1)" }
+  spring: { duration: 800ms, timingFunction: "linear(0,0.006,0.025 2.8%,0.101 6.1%,0.539 18.9%,0.721 25.3%,0.849 31.5%,0.937 38.1%,0.968 41.8%,0.991 45.7%,1.006 50.1%,1.015 55%,1.017 63.9%,1.001 85.9%,1)" }
+---
 # DESIGN.md
 
-The design bar for this project. Whoever builds reads it before touching the interface; a separate reviewer scores the built page against it. One file, so both work to the same standard.
+How this product looks and answers. Everything a builder needs is in this file: the values above, what they are for below. Change a value here and it changes everywhere.
 
-Make it yours: change the examples, add your own picks, tighten a score. Weniger only needs the five criteria to stay.
+## Overview
 
-## Principles
+Quiet, warm and thorough. Every element has a job, and one action leads each view. A control looks like a part you can press; what cannot be pressed looks flat.
 
-The look and the rules come from the 24 principles in the Weniger skill (`weniger-ui/SKILL.md`). This file does not repeat them; it says how they are checked.
+## Colors
 
-## Tokens
+- **Surfaces** run from their `-a` tone at the top to their `-b` tone at the bottom, a few percent apart: `ground` is the page, `rest` a tile, `raise` what you can press or move, `sunk` a field or a track.
+- **Text** is `fg`; `mu` is for what may be read second. `line` divides rows.
+- **`accent`** is a signal. As a surface it marks the primary action, once per view. Small, as a lamp, a line or a bar, it marks what is live now or needs the user. Text on it is `on-accent`; accent-coloured text under 24 px is `accent-ink`.
+- **`ok`** confirms that something is on or done, as a lamp or a fill. Position, shape or a word says it first.
+- **`ink`** is a second strong button, where the accent is already taken. Text on it is `on-ink`.
+- **Dark** has its own values: raised parts get lighter, sunk parts darker.
 
-Every colour, radius, shadow and motion value comes from a token, for light and dark. Four text styles: label, text, heading, number (with tabular figures).
+## Typography
 
-## Hard checks
+Four styles: `label`, `text`, `heading`, `number` (tabular figures, and the title of a page). `reading` is `text` set for running copy, in lines up to about 70 characters. Size and weight carry the order, never capitals or colour.
 
-Check these first. If one fails, fix it before anyone scores the page.
+## Layout
 
-- No raw colour values (`#hex`, `rgb()`, `hsl()`) outside the token block.
-- Spacing on the 4 px grid: 4, 8, 12, 16, 24, 32, 48, 64.
-- No `vw` units inside a component.
-- A `prefers-reduced-motion` rule wherever there is motion.
-- Every control shows a visible focus ring when reached with the keyboard.
-- Text contrast at least 4.5:1, or 3:1 for text from 24 px (19 px bold), in light and dark. Text on the accent included.
-- No serious or critical accessibility issues, in light and dark.
+Spacing comes from the scale and nothing in between. Controls are 36, 40 or 44 px high, and at least 44 px to touch on a phone. Text may wrap or end in an ellipsis; it never leaves its frame.
 
-## Quality bar
+## Elevation & Depth
 
-Five criteria, one per group of principles. The reviewer scores each from 1 to 5 on the built page, in a browser, at 390, 768 and 1280 px, light and dark. Every score needs evidence: the element and what the reviewer saw. Pass means every criterion scores 4 or higher.
+Three levels, lit from above: sunk, resting, raised.
 
-### 1. Purpose (principles 1–4 and 21–24)
-Every element has a job, labels name functions, state reads in greyscale, one primary action per view.
-- **5**: Nothing could be removed. In greyscale every state is still clear. One action leads each view.
-- **3**: Mostly clean, but a decorative element, a vague label or two competing actions remain.
-- **1**: Filler icons or ornament, marketing words on controls, state shown by colour alone.
+| Shadow | Light | Dark |
+|---|---|---|
+| `shadow-raise` | `inset 0 1px 0 #fff, 0 0 0 1px rgba(74,62,40,.07), 0 1px 2px rgba(74,62,40,.09), 0 5px 9px -5px rgba(74,62,40,.22)` | `inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px rgba(0,0,0,.4), 0 1px 2px rgba(0,0,0,.35), 0 5px 9px -5px rgba(0,0,0,.7)` |
+| `shadow-sunk` | `inset 0 1px 2px rgba(60,50,30,.18), 0 1px 0 rgba(255,255,255,.7)` | `inset 0 1px 2px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.06)` |
+| `shadow-ink` | `inset 0 1px 0 rgba(255,255,255,.16), 0 8px 14px -8px rgba(40,32,18,.55)` | `inset 0 1px 0 rgba(255,255,255,.16), 0 8px 14px -8px rgba(0,0,0,.7)` |
 
-### 2. Depth (principles 5–8)
-Three levels (sunk, resting, raised), light from above, concentric radii, pressed means lower.
-- **5**: Every pressable thing looks raised; pressed controls sink and their label moves 1 px. Inner radii match the outer radius minus the padding.
-- **3**: The levels read, but a shadow is uniform, a radius is off, or a press only changes colour.
-- **1**: Flat or one blur under everything; you cannot tell what can be pressed.
+## Shapes
 
-### 3. Measure (principles 9–12)
-4 px grid, four text styles, content never moves its frame, one stroke weight.
-- **5**: Nothing overflows or reflows at any of the three widths; numbers are tabular; strokes are equal.
-- **3**: Aligned overall, but one fifth text style, a number that jitters, or a cramped card at one width.
-- **1**: Text clipped mid-line, cards cut off, mixed strokes, sizes that look guessed.
+A radius follows the one around it: inner radius = outer radius minus the space between. `tile` holds `card` at 10 px, `key` is a control in a form, `pill` a button on its own.
 
-### 4. Colour (principles 13–16)
-Tokens only, one accent as a signal, no flat surfaces, dark designed rather than inverted.
-- **5**: The accent marks only the active thing or the primary action. Surfaces have two close tones. Dark mode has its own depth.
-- **3**: The accent shows up in places that are not signals, or dark mode looks partly inverted.
-- **1**: Several accents, pure black shadows, pure white cards on grey, decorative gradients or glow.
+## Motion
 
-### 5. Motion (principles 17–20)
-Springs travel, easing stays in its frame, own rhythm per part, nothing jumps, motion answers the hand.
-- **5**: Thumbs in tracks ease without overshoot; free parts spring; entrances are staggered; feedback starts within 100 ms and can be interrupted; reduced motion is respected.
-- **3**: Mostly right, but something moves on the same beat as another, or one value jumps.
-- **1**: Bounce in a track, everything animating at once, motion that ignores the hand.
+A part in a track eases with `travel` and never overshoots; a part that moves freely takes `spring`. A press takes `press`, a colour or opacity change `fade`. Numbers and lists move to their new place; nothing jumps. With reduced motion only the fade stays.
 
-## How the reviewer works
+## Components
 
-- The reviewer is not the builder. It gets this file and the page, not the builder's notes or reasoning.
-- It looks for the weakest point in each criterion before it looks for what works.
-- No evidence, no score. What it could not see (a width, dark mode, a state), it names as not checked; it does not guess.
-- Below 4 on any criterion: the builder fixes it and the reviewer scores again. At most three rounds; then the last scores go to the person who asked, and they decide.
+- **Primary button:** `accent` with `on-accent`, `pill`, 44 px high, `text`. One per view.
+- **Ink button:** the same shape in `ink` with `on-ink` and `shadow-ink`.
+- **Other buttons:** `raise` with `shadow-raise` and `fg`. Pressed, they take `sunk` and move down 1 px.
+- **Field:** `sunk` with `shadow-sunk`, `key`, label above it in `label`.
+- **Switch:** a `sunk` track with a `raise` thumb. The thumb moves; `ok` fills the track.
+- **Lamp:** a dot of 8 px beside a word: `ok` for on or done, `accent` for what needs the user, an open ring in `mu` for off or waiting.
+- **Tile:** `rest`, `tile`, padding from the scale. No shadow: it cannot be pressed.
+- **Focus:** a 2 px ring in `accent-ink`, 2 px outside the control.
+- **Empty, loading, error and disabled** are designed too. Disabled drops to `rest` and `mu`, never only to a lower opacity.
 
-## Examples
+## Do's and Don'ts
 
-Calibration for the reviewer.
-
-Always a fail:
-- One uniform drop shadow under everything.
-- Purple-to-blue gradients, glassmorphism, or glow as decoration.
-- A bounce on a control that lives in a track.
-- More than one accent colour in the same view.
-- Text clipped mid-line, or a card cut off behind a fade.
-
-Your picks: add an entry each time you choose between two variants: what you chose, what you turned down, and one line on why.
-- _(none yet)_
+- Do keep state readable in greyscale.
+- Do keep text at 4.5:1, or 3:1 from 24 px, in light and dark.
+- Don't use one soft shadow under everything, gradients as decoration, or glow.
+- Don't imitate a material: no metal, wood or leather.
+- Don't use a second accent or a second typeface.
 
 ---
 

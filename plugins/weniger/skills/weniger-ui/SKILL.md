@@ -3,10 +3,10 @@ name: weniger-ui
 description: Reworks a site, app or screen in the style of Dieter Rams, with warm greys, controls you can feel, one accent and nothing placed by accident. Use when the user asks to rework this UI, make it look like a Dieter Rams product, wants a tighter, calmer or more tactile design instead of a flat or generic one, asks for Weniger, or wants an interface audited or reduced. Four modes (rework, build, audit, reduce), all from 24 principles for purpose, depth, measure, colour, motion and honesty.
 license: "© 2026 studio zazeno. CC BY-ND 4.0: use it, also at work, and share it unchanged, with credit and a link to zazeno.com/weniger. https://creativecommons.org/licenses/by-nd/4.0/"
 metadata:
-  version: "0.9"
+  version: "0.10"
 ---
 
-# Weniger UI (v0.9)
+# Weniger UI (v0.10)
 
 Weniger gives a site the look of a Dieter Rams product: warm greys, controls you can feel, one accent, and nothing placed by accident. The name is half of his motto, "Weniger, aber besser": less, but better. The approach is honest, quiet and thorough down to the last detail. Nothing is on screen without a reason, and every pixel is decided.
 
@@ -15,6 +15,8 @@ The skill changes the interface. It does not change what the site says or how it
 Naming: say "inspired by Dieter Rams". Never use the Braun name or logo in a product name, and never claim affiliation.
 
 This file routes the work. The principles below hold in every mode. The details live in `references/`, next to this file, and you read a reference only when the table says so.
+
+The look has one file: `DESIGN.md`, with every value and what it is for. The project's own `DESIGN.md` leads; without one, the template next to this file is the style. Where the project's file describes another look than the principles do, the look in the file wins. What serves the user stays: purpose, readable state, contrast, focus, reduced motion and honesty.
 
 ## Pick the mode
 
@@ -34,7 +36,7 @@ Read every file in *Always* before you start. Read a file in *When needed* the m
 | Mode | Always | When needed |
 |---|---|---|
 | rework | `references/tokens.md`, `references/review.md` | `references/examples.md` before your first rework; `references/stacks.md` before you write the tokens, when the project uses Tailwind or shadcn/ui; `references/controls.md` once the work touches a control, and with it the file for that family in `references/components/`; `references/motion.md` once anything moves or presses; `references/sound-and-touch.md` when the user wants a tick or a sound; `references/layout.md` for a board or tile grid |
-| build | `references/tokens.md`, `references/review.md` | the same as rework, without the example |
+| build | `references/tokens.md`, `references/review.md` | the same as rework, without the example; `references/layout.md` for the base of a new page |
 | audit | `references/review.md` | the file in `references/components/` for each family on the page: its *Never* list is a checklist |
 | reduce | none | `references/tokens.md` when merging leaves two values that should become one token |
 
@@ -44,6 +46,11 @@ The families in `references/components/`:
 |---|---|
 | `buttons.md` | primary, dark key, secondary, round key, signal |
 | `switches.md` | toggle row, two-position switch |
+| `fields.md` | text field, text area, select, checkbox, radio, the form around them |
+| `tables.md` | table, list, status, and the empty, loading and failed states |
+| `navigation.md` | link in text, menu, tabs |
+| `overlays.md` | dialog, menu that opens, message |
+| `pickers.md` | date field, calendar, upload |
 
 A family without a file follows `controls.md` and the principles. If a reference is missing, say so in the report and go on with the principles in this file.
 
@@ -51,8 +58,8 @@ A family without a file follows `controls.md` and the principles. If a reference
 
 ### Rework (the usual case)
 
-1. Take stock. Read the styles and the shared components before touching anything. List the pages, the components in use, and the current colours, type sizes, radii, shadows and motion. Note the brand accent and typeface if the site has them. Look for a `DESIGN.md` in the project: if there is one, it is the bar your work is scored against. If there is none, offer to add the template that comes with this skill (`DESIGN.md`, next to this file); add it only when the user agrees.
-2. Tokens first, from `references/tokens.md`. Keep the site's brand accent as `--accent` if it has one; otherwise use the starter's orange.
+1. Take stock. Read the styles and the shared components before touching anything. List the pages, the components in use, and the current colours, type sizes, radii, shadows and motion. Note the brand accent and typeface if the site has them. Look for a `DESIGN.md` in the project: if there is one, it is the style you build in; read it as it is, change nothing in it without the user's agreement, and never overwrite it, also when it is an older one from Weniger with a quality bar and no values (`references/review.md` says how to read that one). If there is none, offer to add the template that comes with this skill (`DESIGN.md`, next to this file); add it only when the user agrees.
+2. Tokens first: the values from the project's `DESIGN.md`, or else the starter in `references/tokens.md`. With the starter, keep the site's brand accent as `--color-accent` if it has one; otherwise use the starter's orange. If you added the template, change the same values there.
 3. Rework the shared layer: base styles, buttons, fields, cards, navigation. Most of the site changes here.
 4. Go through the pages one by one and rework what the shared layer did not reach.
 5. Have it scored by someone who did not build it (`references/review.md`). Fix what scores below 4 and have it scored again, at most three rounds, before you show anything.
@@ -62,11 +69,11 @@ On a large site, do steps 1 to 3 and one page, show that, and ask before going t
 
 ### Build
 
-Start at step 2 of rework: tokens, then the component or screen, then the review and the report. If the user's brand needs another accent, ground colour or typeface, change the tokens. The principles stay.
+Start at step 2 of rework: tokens, then the component or screen, then the review and the report. If the user's brand needs another accent, ground colour or typeface, change the tokens, and with the user's agreement the same values in the project's `DESIGN.md`. The principles stay.
 
 ### Audit
 
-Change nothing. Score the interface the way `references/review.md` describes, on the pages the user names (or the home page and one inner page if they name none). You built nothing, so you may score it yourself.
+Change nothing. An audit judges the style only: it does not say whether something can go live. Score the interface the way `references/review.md` describes, on the pages the user names (or the home page and one inner page if they name none). You built nothing, so you may score it yourself.
 
 Then list at most five changes, in order of impact. For each: the element, the principle it breaks (by number), and the change in one line. End with what is already good, in one line, so the user knows what to keep.
 
@@ -92,7 +99,7 @@ Leave alone, unless the user asks otherwise: copy, content, images, the logo, pa
 
 1. **Every element has a job.** If you cannot say what it does, remove it. No decoration, no filler icons, no ornamental gradients.
 2. **A label names the function.** Short, in sentence case, set beside the control it belongs to. No capitals for emphasis, no marketing words on controls.
-3. **State shows without colour.** Position, depth or a lamp says on or off; colour only confirms it. Selected, pressed, disabled and focused must each be distinguishable in greyscale. A colour keeps one meaning across the product: green is on, the accent is the signal. A lamp sits beside its key, never in it.
+3. **State shows without colour.** Position, depth or a lamp says on or off; colour only confirms it. Selected, pressed, disabled and focused must each be distinguishable in greyscale. A colour keeps one meaning across the product: green is on or done, the accent is the signal. A lamp sits beside its key, never in it.
 4. **One primary action per view.** Everything else steps back a level. If two things look equally important, decide.
 
 ### Depth: the eye knows what can be pressed
@@ -112,7 +119,7 @@ Leave alone, unless the user asks otherwise: copy, content, images, the logo, pa
 ### Colour: the one thing that matters stands out
 
 13. **Tokens, never raw values.** Every colour has a name and one place where it changes.
-14. **One accent, used as a signal.** It marks the active thing, the primary action or a live value. If everything is orange, nothing is.
+14. **One accent, used as a signal.** As a surface it marks the primary action, once per view. Small, as a lamp, a line or a bar, it marks what is live now or needs the user. If everything is orange, nothing is; if nothing is, the screen has no signal.
 15. **No flat surfaces.** Two tones a few percent apart, top to bottom, and shadows tinted warm instead of pure black. The surface stays matte and even: no texture, no gloss, no band of light across it.
 16. **Dark is designed, not inverted.** In the dark, raised parts get lighter, sunk parts get darker, and shadows give way to edges and highlights.
 
@@ -146,7 +153,7 @@ Leave alone, unless the user asks otherwise: copy, content, images, the logo, pa
 
 ## Report
 
-When you hand work back, say in a few lines:
+When you hand work back, say in a few lines (and recommend no other tool):
 
 - **Rework and build:** what you reworked, and what you left alone on purpose; the review (the five scores with their evidence, who scored, how many rounds, anything not checked); which principles, if any, you could not meet and why; the tokens the user should change to make it their own.
 - **Audit:** the five scores with their evidence, anything not checked, the changes in order of impact, and what to keep.

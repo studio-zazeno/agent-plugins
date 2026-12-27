@@ -4,7 +4,7 @@ The principles do not change per stack. Only where the tokens live does.
 
 ## Name clash first
 
-shadcn/ui already has a variable called `--accent`, and it means something else: a quiet hover surface, not the one signal colour. In a project with shadcn/ui, prefix every Weniger token with `w-` (`--w-accent`, `--w-raise-a`, `--w-sh-raise`), so the two never meet. Do the same in any project that already has tokens with these names.
+shadcn/ui and Tailwind already have variables with names like Weniger's, and one means something else: shadcn's accent (`--accent`, or `--color-accent` in Tailwind) is a quiet hover surface, not the one signal colour. In a project with shadcn/ui or Tailwind, prefix every Weniger token with `w-` (`--w-color-accent`, `--w-color-raise-a`, `--w-shadow-raise`), so the two never meet. Do the same in any project that already has tokens with these names.
 
 ## shadcn/ui
 
@@ -12,16 +12,16 @@ Keep the components; point their variables at Weniger's tokens, in light and in 
 
 ```css
 :root, .dark, [data-theme="dark"]{
-  --background: var(--w-ground-a);   --foreground: var(--w-fg);
-  --card: var(--w-rest-a);           --card-foreground: var(--w-fg);
-  --popover: var(--w-raise-a);       --popover-foreground: var(--w-fg);
-  --primary: var(--w-accent);        --primary-foreground: var(--w-on-accent);
-  --secondary: var(--w-raise-a);     --secondary-foreground: var(--w-fg);
-  --muted: var(--w-sunk-a);          --muted-foreground: var(--w-mu);
-  --accent: var(--w-rest-b);         --accent-foreground: var(--w-fg);  /* shadcn's hover surface */
-  --border: var(--w-line);           --input: var(--w-line);
-  --ring: var(--w-accent);
-  --radius: var(--w-r-key);
+  --background: var(--w-color-ground-a);   --foreground: var(--w-color-fg);
+  --card: var(--w-color-rest-a);           --card-foreground: var(--w-color-fg);
+  --popover: var(--w-color-raise-a);       --popover-foreground: var(--w-color-fg);
+  --primary: var(--w-color-accent);        --primary-foreground: var(--w-color-on-accent);
+  --secondary: var(--w-color-raise-a);     --secondary-foreground: var(--w-color-fg);
+  --muted: var(--w-color-sunk-a);          --muted-foreground: var(--w-color-mu);
+  --accent: var(--w-color-rest-b);         --accent-foreground: var(--w-color-fg);  /* shadcn's hover surface */
+  --border: var(--w-color-line);           --input: var(--w-color-line);
+  --ring: var(--w-color-accent-ink);
+  --radius: var(--w-radius-key);
 }
 ```
 
@@ -37,25 +37,32 @@ Map the tokens once in `@theme`, then use them as ordinary classes.
 
 ```css
 @theme inline{
-  --color-ground: var(--w-ground-a);
-  --color-rest: var(--w-rest-a);
-  --color-raise: var(--w-raise-a);
-  --color-sunk: var(--w-sunk-a);
-  --color-fg: var(--w-fg);
-  --color-mu: var(--w-mu);
-  --color-line: var(--w-line);
-  --color-signal: var(--w-accent);
-  --radius-tile: var(--w-r-tile);
-  --radius-card: var(--w-r-card);
-  --radius-key: var(--w-r-key);
-  --shadow-raise: var(--w-sh-raise);
-  --shadow-sunk: var(--w-sh-sunk);
+  --color-ground: var(--w-color-ground-a);
+  --color-rest: var(--w-color-rest-a);
+  --color-raise: var(--w-color-raise-a);
+  --color-sunk: var(--w-color-sunk-a);
+  --color-fg: var(--w-color-fg);
+  --color-mu: var(--w-color-mu);
+  --color-line: var(--w-color-line);
+  --color-signal: var(--w-color-accent);
+  --radius-tile: var(--w-radius-tile);
+  --radius-card: var(--w-radius-card);
+  --radius-key: var(--w-radius-key);
+  --radius-pill: var(--w-radius-pill);
+  --shadow-raise: var(--w-shadow-raise);
+  --shadow-sunk: var(--w-shadow-sunk);
+  --shadow-ink: var(--w-shadow-ink);
+  --ease-travel: var(--w-ease-travel);
+  --ease-spring: var(--w-ease-spring);
+  --text-label: var(--w-text-label);   /* the same three lines for text, reading, heading and number */
+  --text-label--line-height: var(--w-leading-label);
+  --text-label--font-weight: var(--w-weight-label);
 }
 ```
 
 Now `bg-raise shadow-raise rounded-key` is a raised key, and `bg-sunk shadow-sunk` a well. The signal colour is called `signal`, not `accent`, so it never mixes with shadcn's.
 
-- **Two tones per surface (principle 15):** `bg-linear-to-b from-(--w-rest-a) to-(--w-rest-b)`. Put it in a component class instead of repeating it on every element.
+- **Two tones per surface (principle 15):** `bg-linear-to-b from-(--w-color-rest-a) to-(--w-color-rest-b)`. Put it in a component class instead of repeating it on every element.
 - **Spacing:** Tailwind's scale already steps in 4 px (`p-1` is 4 px). Use 1, 2, 3, 4, 6, 8, 12, 16 only, which is the 4, 8, 12, 16, 24, 32, 48, 64 of principle 9.
 - **No arbitrary values** (`p-[13px]`, `text-[#333]`): they are raw values with a different name (principle 13).
 

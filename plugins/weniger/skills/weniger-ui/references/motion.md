@@ -4,21 +4,17 @@ Part of Weniger UI. Read it in rework and build once anything on the page moves 
 
 ## Motion starter
 
+The durations and curves are in `tokens.md`: `press` for a press, `fade` for a colour or opacity change, `travel` inside a frame, `spring` for a part that moves freely.
+
 ```css
-:root{
-  --t-travel:.55s; --t-spring:.8s; --t-fade:.2s;
-  --soft: cubic-bezier(.22,.8,.22,1);            /* inside a frame */
-  --spring: linear(0,0.006,0.025 2.8%,0.101 6.1%,0.539 18.9%,0.721 25.3%,
-            0.849 31.5%,0.937 38.1%,0.968 41.8%,0.991 45.7%,1.006 50.1%,
-            1.015 55%,1.017 63.9%,1.001 85.9%,1);  /* free travel */
-}
-.thumb-in-track{ transition: transform var(--t-travel) var(--soft); }
-.free-part{ transition: transform var(--t-spring) var(--spring); }
-.fade{ transition: opacity var(--t-fade) ease; }
-.press:active{ transform: translateY(1px); transition-duration:.12s; }
+.thumb-in-track{ transition: transform var(--duration-travel) var(--ease-travel); }
+.free-part{ transition: transform var(--duration-spring) var(--ease-spring); }
+.fade{ transition: opacity var(--duration-fade) ease; }
+.press:active{ transform: translateY(1px); transition-duration:var(--duration-press); }
 @media (prefers-reduced-motion: reduce){
-  :root{ --t-travel:.01ms; --t-spring:.01ms; --t-fade:.12s; }
+  :root{ --duration-travel:.01ms; --duration-spring:.01ms; --duration-fade:120ms; }
   *,*::before,*::after{ animation-iteration-count:1!important; scroll-behavior:auto!important; }
+  .spinner{ animation:none!important; }
 }
 ```
 
@@ -26,5 +22,5 @@ With reduced motion, nothing travels and nothing loops, but a fade stays, shorte
 
 ## A pressed key
 
-Give the control the sunk background, and put the raised surface on a `::before` that fades out when pressed. That way the change animates, and depth (not colour) carries the state.
+Give the control the sunk background, and put the raised surface on a `::before` (`z-index:-1`, with `isolation:isolate` on the control, so it stays behind the label) that fades out when pressed. That way the change animates, and depth (not colour) carries the state.
 
