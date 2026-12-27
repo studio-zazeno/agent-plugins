@@ -6,7 +6,7 @@ Make it yours: change the examples, add your own picks, tighten a score. Weniger
 
 ## Principles
 
-The look and the rules come from the 20 principles in the Weniger skill (`weniger-ui/SKILL.md`). This file does not repeat them; it says how they are checked.
+The look and the rules come from the 24 principles in the Weniger skill (`weniger-ui/SKILL.md`). This file does not repeat them; it says how they are checked.
 
 ## Tokens
 
@@ -28,7 +28,7 @@ Check these first. If one fails, fix it before anyone scores the page.
 
 Five criteria, one per group of principles. The reviewer scores each from 1 to 5 on the built page, in a browser, at 390, 768 and 1280 px, light and dark. Every score needs evidence: the element and what the reviewer saw. Pass means every criterion scores 4 or higher.
 
-### 1. Purpose (principles 1–4)
+### 1. Purpose (principles 1–4 and 21–24)
 Every element has a job, labels name functions, state reads in greyscale, one primary action per view.
 - **5**: Nothing could be removed. In greyscale every state is still clear. One action leads each view.
 - **3**: Mostly clean, but a decorative element, a vague label or two competing actions remain.

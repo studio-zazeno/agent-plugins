@@ -2,7 +2,7 @@
 
 Part of Weniger UI. Read it in rework and build before you show anything, and in audit as the method itself.
 
-The review scores five criteria, one per group of principles: purpose, depth, measure, colour and motion. The criteria and what a 1, 3 and 5 look like are in `DESIGN.md`: the project's own, or the template next to `SKILL.md`.
+The review scores five criteria, one per group of principles: purpose, depth, measure, colour and motion. The honesty group (21 to 24) is scored with purpose. The criteria and what a 1, 3 and 5 look like are in `DESIGN.md`: the project's own, or the template next to `SKILL.md`.
 
 ## Who scores
 

@@ -1,12 +1,12 @@
 ---
 name: weniger-ui
-description: Reworks a site, app or screen in the style of Dieter Rams, with warm greys, controls you can feel, one accent and nothing placed by accident. Use when the user asks to rework this UI, make it look like a Dieter Rams product, wants a tighter, calmer or more tactile design instead of a flat or generic one, asks for Weniger, or wants an interface audited or reduced. Four modes (rework, build, audit, reduce), all from 20 principles for purpose, depth, measure, colour and motion.
+description: Reworks a site, app or screen in the style of Dieter Rams, with warm greys, controls you can feel, one accent and nothing placed by accident. Use when the user asks to rework this UI, make it look like a Dieter Rams product, wants a tighter, calmer or more tactile design instead of a flat or generic one, asks for Weniger, or wants an interface audited or reduced. Four modes (rework, build, audit, reduce), all from 24 principles for purpose, depth, measure, colour, motion and honesty.
 license: "© 2026 studio zazeno. CC BY-ND 4.0: use it, also at work, and share it unchanged, with credit and a link to zazeno.com/weniger. https://creativecommons.org/licenses/by-nd/4.0/"
 metadata:
-  version: "0.8"
+  version: "0.9"
 ---
 
-# Weniger UI (v0.8)
+# Weniger UI (v0.9)
 
 Weniger gives a site the look of a Dieter Rams product: warm greys, controls you can feel, one accent, and nothing placed by accident. The name is half of his motto, "Weniger, aber besser": less, but better. The approach is honest, quiet and thorough down to the last detail. Nothing is on screen without a reason, and every pixel is decided.
 
@@ -74,7 +74,7 @@ Then list at most five changes, in order of impact. For each: the element, the p
 
 Remove, never add. Go through the interface with five questions, each tied to its principles:
 
-1. Can this element go? An element without a job, an ornamental icon, a divider that empty space already makes. (1, 12)
+1. Can this element go? An element without a job, an ornamental icon, a divider that empty space already makes, a library or image the page works without. (1, 12, 24)
 2. Do two actions compete? Keep one primary action per view and step the others back. (4)
 3. Is there a fifth text style, a fourth depth level or a second accent? Fold it into what exists. (5, 10, 14)
 4. Do two tokens, radii or shadows differ by so little that nobody would see it? Make them one. (9, 13)
@@ -86,13 +86,13 @@ Show the list first: what goes or merges, where, and why, grouped by page. Chang
 
 Leave alone, unless the user asks otherwise: copy, content, images, the logo, page structure, navigation items, routes, links and behaviour. If a principle cannot be met without changing one of these, say so in the report and do not change it.
 
-## The 20 principles
+## The 24 principles
 
 ### Purpose: every element earns its place
 
 1. **Every element has a job.** If you cannot say what it does, remove it. No decoration, no filler icons, no ornamental gradients.
 2. **A label names the function.** Short, in sentence case, set beside the control it belongs to. No capitals for emphasis, no marketing words on controls.
-3. **State shows without colour.** Position, depth or a lamp says on or off; colour only confirms it. Selected, pressed, disabled and focused must each be distinguishable in greyscale.
+3. **State shows without colour.** Position, depth or a lamp says on or off; colour only confirms it. Selected, pressed, disabled and focused must each be distinguishable in greyscale. A colour keeps one meaning across the product: green is on, the accent is the signal. A lamp sits beside its key, never in it.
 4. **One primary action per view.** Everything else steps back a level. If two things look equally important, decide.
 
 ### Depth: the eye knows what can be pressed
@@ -100,7 +100,7 @@ Leave alone, unless the user asks otherwise: copy, content, images, the logo, pa
 5. **Three levels only: sunk, resting, raised.** Sunk holds input and tracks. Resting is the surface. Raised is what you can press or move. A fourth level makes the eye stop believing any of them.
 6. **Light comes from above.** A 1 px highlight on the top edge and two shadows below (one tight, one soft and offset down). Never a single grey blur on all sides.
 7. **Radii are concentric.** Inner radius = outer radius minus the padding between them. A 26 px tile with 10 px padding holds a 16 px card.
-8. **Pressed means lower.** A pressed or selected control sinks a level and its label moves 1 px with it. It never only changes colour.
+8. **Pressed means lower.** A pressed or selected control sinks a level and its label moves 1 px with it. It never only changes colour. A key that switches something on stays down while it is on; a key that springs back did one thing, once.
 
 ### Measure: nothing looks placed by accident
 
@@ -113,7 +113,7 @@ Leave alone, unless the user asks otherwise: copy, content, images, the logo, pa
 
 13. **Tokens, never raw values.** Every colour has a name and one place where it changes.
 14. **One accent, used as a signal.** It marks the active thing, the primary action or a live value. If everything is orange, nothing is.
-15. **No flat surfaces.** Two tones a few percent apart, top to bottom, and shadows tinted warm instead of pure black.
+15. **No flat surfaces.** Two tones a few percent apart, top to bottom, and shadows tinted warm instead of pure black. The surface stays matte and even: no texture, no gloss, no band of light across it.
 16. **Dark is designed, not inverted.** In the dark, raised parts get lighter, sunk parts get darker, and shadows give way to edges and highlights.
 
 ### Motion: it feels handled, not animated
@@ -122,6 +122,13 @@ Leave alone, unless the user asks otherwise: copy, content, images, the logo, pa
 18. **Every part keeps its own rhythm.** Stagger entrances and loops. Nothing on the page changes on the same beat.
 19. **Nothing jumps.** Numbers roll, lists shift to their new place, a reset eases back, a theme cross-fades.
 20. **Motion answers the hand.** Feedback starts within a tenth of a second, can always be interrupted, and respects `prefers-reduced-motion`. A touch may also answer with one short tick, felt on a phone or heard as a sound: only in reply to the hand, never as the only signal, and with a way to turn it off.
+
+### Honesty: it is what it looks like
+
+21. **It looks like what it does.** A control looks pressable, and what cannot be pressed looks flat. No imitated material, no made-up state, no made-up urgency.
+22. **Every state is designed.** Empty, loading, error, disabled and focus get the same care as the state everyone sees first.
+23. **The interface steps back.** It makes room for what the user came for. A pointer that only passes may be answered by the control under it, never by a surface that lights up or moves.
+24. **Nothing it can do without.** No library or image the interface works without, and one typeface at most. A light page is part of the design.
 
 ## Never
 
@@ -133,6 +140,9 @@ Leave alone, unless the user asks otherwise: copy, content, images, the logo, pa
 - Viewport units (`vw`) for sizes inside a component; use container units.
 - Generic class names (`.t`, `.card`, `.on`) in anything that will be embedded next to other code. Prefix them.
 - Text clipped mid-line, or a card cut off behind a fade.
+- Brushed metal, wood, leather or any other imitated material.
+- A control that looks on while it is off, or pressable while it does nothing.
+- A library or image the interface can do without, or a second typeface.
 
 ## Report
 

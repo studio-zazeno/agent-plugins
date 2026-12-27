@@ -35,7 +35,7 @@ npx skills add studio-zazeno/agent-plugins
 
 | Plugin | What it does | Install |
 |---|---|---|
-| `weniger` | Gives a site the Dieter Rams treatment in four modes (rework, build, audit, reduce): 20 principles for purpose, depth, measure, colour and motion, with recipes for controls. Skill `weniger-ui`. Page: [zazeno.com/weniger](https://zazeno.com/weniger/) | `/plugin install weniger@zazeno` |
+| `weniger` | Gives a site the Dieter Rams treatment in four modes (rework, build, audit, reduce): 24 principles for purpose, depth, measure, colour, motion and honesty, with recipes for controls. Skill `weniger-ui`. Page: [zazeno.com/weniger](https://zazeno.com/weniger/) | `/plugin install weniger@zazeno` |
 | `lgtu` | LGTU (Looks Good To Users): a senior product designer's review of what you or your agent built, before you ship it. Skill `lgtu`. Page: [zazeno.com/lgtu](https://zazeno.com/lgtu/) | `/plugin install lgtu@zazeno` |
 
 ## License
