@@ -1,6 +1,6 @@
 # LGTU · Example reviews
 
-Six reviews that show the tone and the bar: Ship after fixes, Ship it, two times Rethink first, a follow-up on a new version, and Ship it, after one check. Match the judgement and the voice, not the wording. Notice that the verdict and the titles tell the story on their own, that only the reviewers with something to say speak, that every fix is there once, that Next only offers what the reviewer can really do, and that good work gets a plain "Ship it".
+Seven reviews that show the tone and the bar: Ship after fixes, Ship it, two times Rethink first, a follow-up on a new version, Ship it, after one check, and Not enough evidence. Match the judgement and the voice, not the wording. Notice that the verdict and the titles tell the story on their own, that only the reviewers with something to say speak, that every fix is there once, that Next only offers what the reviewer can really do, and that good work gets a plain "Ship it".
 
 ---
 
@@ -34,7 +34,7 @@ Light grey on the gradient looks like about 2.5:1, an estimate. Measure it. Belo
 **Next:** Paste this review to your agent, and ask it to do only this.
 
 ---
-LGTU 0.6 by studio zazeno · zazeno.com/lgtu
+LGTU 0.7 by studio zazeno · zazeno.com/lgtu
 
 Did this review get something wrong? Tell us: hi@zazeno.com
 
@@ -57,7 +57,7 @@ Based on one screenshot of the step.
 **Not verified:** a typo in one of the addresses. Paste a list with a mistake in it. The message should name the wrong address and keep the rest.
 
 ---
-LGTU 0.6 by studio zazeno · zazeno.com/lgtu
+LGTU 0.7 by studio zazeno · zazeno.com/lgtu
 
 Did this review get something wrong? Tell us: hi@zazeno.com
 
@@ -91,7 +91,7 @@ Workspace ID, owner, slug and timezone make someone look up things you already h
 **Next:** Say "fix it" and I'll build this version, nothing else.
 
 ---
-LGTU 0.6 by studio zazeno · zazeno.com/lgtu
+LGTU 0.7 by studio zazeno · zazeno.com/lgtu
 
 Did this review get something wrong? Tell us: hi@zazeno.com
 
@@ -125,7 +125,7 @@ Fourteen equal blocks make people search every time. Keep the numbers, in two gr
 **Next:** Paste this review to your agent, and ask it to do only this.
 
 ---
-LGTU 0.6 by studio zazeno · zazeno.com/lgtu
+LGTU 0.7 by studio zazeno · zazeno.com/lgtu
 
 Did this review get something wrong? Tell us: hi@zazeno.com
 
@@ -167,6 +167,29 @@ Based on one screenshot of the step, filled in.
 **Not verified:** paying with only a keyboard. Go from the first field to the button with Tab. You should always see where you are.
 
 ---
-LGTU 0.6 by studio zazeno · zazeno.com/lgtu
+LGTU 0.7 by studio zazeno · zazeno.com/lgtu
+
+Did this review get something wrong? Tell us: hi@zazeno.com
+
+---
+
+## 7. Not enough evidence: the deciding step is missing
+
+**Input:** one screenshot with "Can this go live?". Stowly, a backup app. The heading "Restore your files", the line "Choose a backup", a list of three ("Monday 14 December, 1,204 files", and two older ones), and a filled "Continue" button.
+
+**Review:**
+
+**LGTU review · Not enough evidence**
+
+## This step is clear, but the one that puts files back isn't here, so I can't tell you it's safe.
+
+Based on one screenshot of the first step.
+
+**Show me first:** the screen after "Continue", and what people see when a restore stops halfway. They decide whether someone could lose today's files without knowing it.
+
+**Keep:** the day and the number of files with each backup. That's how people recognise the right one.
+
+---
+LGTU 0.7 by studio zazeno · zazeno.com/lgtu
 
 Did this review get something wrong? Tell us: hi@zazeno.com
