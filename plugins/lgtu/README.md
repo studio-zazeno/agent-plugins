@@ -1,6 +1,6 @@
 # LGTU: Looks Good To Users
 
-LGTU is a free design review skill for Claude, Cursor and Codex by studio zazeno. Your agent reviews what you built like a senior product designer and gives a verdict before you ship.
+LGTU is a free design review skill for Claude, Grok Build and Codex by studio zazeno. Your agent reviews what you built like a senior product designer and gives a verdict before you ship.
 
 It is for product managers, developers and founders without a designer at hand. Point it at a screenshot, a page, a flow, a prototype, a pull request with UI changes or a feature spec.
 
