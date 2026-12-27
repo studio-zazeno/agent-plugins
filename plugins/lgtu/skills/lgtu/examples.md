@@ -1,6 +1,6 @@
 # LGTU · Example reviews
 
-Six reviews that show the tone and the bar: Ship after fixes, Ship it, two times Rethink first, a follow-up on a new version, and a screenshot that can't answer the question. Match the judgement and the voice, not the wording. Notice that the verdict and the titles tell the story on their own, that only the reviewers with something to say speak, that every fix is there once, that Next only offers what the reviewer can really do, and that good work gets a plain "Ship it".
+Six reviews that show the tone and the bar: Ship after fixes, Ship it, two times Rethink first, a follow-up on a new version, and Ship it, after one check. Match the judgement and the voice, not the wording. Notice that the verdict and the titles tell the story on their own, that only the reviewers with something to say speak, that every fix is there once, that Next only offers what the reviewer can really do, and that good work gets a plain "Ship it".
 
 ---
 
@@ -34,7 +34,7 @@ Light grey on the gradient looks like about 2.5:1, an estimate. Measure it. Belo
 **Next:** Paste this review to your agent, and ask it to do only this.
 
 ---
-LGTU 0.5 by studio zazeno · zazeno.com/lgtu
+LGTU 0.6 by studio zazeno · zazeno.com/lgtu
 
 ---
 
@@ -55,7 +55,7 @@ Based on one screenshot of the step.
 **Not verified:** a typo in one of the addresses. Paste a list with a mistake in it. The message should name the wrong address and keep the rest.
 
 ---
-LGTU 0.5 by studio zazeno · zazeno.com/lgtu
+LGTU 0.6 by studio zazeno · zazeno.com/lgtu
 
 ---
 
@@ -87,7 +87,7 @@ Workspace ID, owner, slug and timezone make someone look up things you already h
 **Next:** Say "fix it" and I'll build this version, nothing else.
 
 ---
-LGTU 0.5 by studio zazeno · zazeno.com/lgtu
+LGTU 0.6 by studio zazeno · zazeno.com/lgtu
 
 ---
 
@@ -119,7 +119,7 @@ Fourteen equal blocks make people search every time. Keep the numbers, in two gr
 **Next:** Paste this review to your agent, and ask it to do only this.
 
 ---
-LGTU 0.5 by studio zazeno · zazeno.com/lgtu
+LGTU 0.6 by studio zazeno · zazeno.com/lgtu
 
 ---
 
@@ -140,29 +140,23 @@ Light grey on white looks like about 3:1, an estimate. Give it your body-text co
 
 ---
 
-## 6. Ship after fixes: the question a screenshot can't answer
+## 6. Ship it, after one check: the question a screenshot can't answer
 
-**Input:** one screenshot of the payment step of Parcelo, an app for sending packages, with "Can this go live? Does it work with a keyboard, and are the errors OK?". A summary ("1 package to Ghent, €8.40"), three card fields with labels, a filled "Pay €8.40" button and a "Back" link.
+**Input:** one screenshot of the payment step of Parcelo, an app for sending packages, with "Can this go live? I don't know what people see when their card is refused." A summary ("1 package to Ghent, €8.40"), three card fields with labels, a filled "Pay €8.40" button and a "Back" link.
 
 **Review:**
 
-**LGTU review · Ship after fixes**
+**LGTU review · Ship it, after one check**
 
-## A screenshot can't show me the errors or the keyboard, and here a mistake costs people money.
+## Nothing here has to change, but try a refused card before real people pay.
 
-Based on one screenshot of the step, filled in. What I can see is clear and needs no changes.
+Based on one screenshot of the step, filled in.
 
-### Ship · Try a payment that fails
-Someone whose card is refused has to know whether they paid. Pay with a refused test card and with an empty field. The message should say if anything was charged and what to do next, and keep what they typed.
-
-### Ship · Pay without a mouse
-Someone who uses the keyboard could get stuck right before paying. Go from the first field to "Pay €8.40" with Tab. You should always see where you are, and pressing Enter twice should pay once.
+**Check first:** pay with a refused test card. The message should say whether anything was charged. If it does, ship it.
 
 **Keep:** "Pay €8.40" on the button. It says exactly what happens and what it costs.
 
-**Not verified:** what comes after paying.
-
-**Next:** Run both checks and show me what you see, then I'll give a new verdict.
+**Not verified:** paying with only a keyboard. Go from the first field to the button with Tab. You should always see where you are.
 
 ---
-LGTU 0.5 by studio zazeno · zazeno.com/lgtu
+LGTU 0.6 by studio zazeno · zazeno.com/lgtu
