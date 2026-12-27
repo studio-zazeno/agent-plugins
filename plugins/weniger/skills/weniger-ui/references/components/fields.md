@@ -1,6 +1,6 @@
 # Fields
 
-Part of Weniger UI. Read it with `controls.md` when the work touches anything a user fills in or picks from. Five kinds.
+Part of Weniger UI. Read it with `controls.md` when the work touches anything a user fills in or picks from. Six kinds.
 
 | Kind | For | Look |
 |---|---|---|
@@ -8,7 +8,8 @@ Part of Weniger UI. Read it with `controls.md` when the work touches anything a 
 | Text area | More than one line. | The same well, taller. |
 | Select | One from a list of six or more. | A raised key with a chevron: it opens. |
 | Checkbox | Any number from a list, or one thing to agree to. | A small sunk box that takes a check. |
-| Radio | One from two to five, all in sight. | A small sunk circle that takes a dot. |
+| Choice keys | One from two to five short options, all in sight. | Raised keys; the chosen one stays down. |
+| Radio | One from two to five options that need a sentence. | A small sunk circle that takes a dot. |
 
 Something that is on or off at once is a switch (`switches.md`), not a checkbox.
 
@@ -88,8 +89,9 @@ Keep the real `<select>`: on a phone it opens the phone's own list. It is raised
 
 ## Checkbox and radio
 
-- The box is 20 px, sunk. The whole row is the label and the hit area, 44 px high.
-- Chosen, it fills with ink and shows a check or a dot. The shape says it; no accent, no green.
+- The box is 20 px, a small sunk well with a soft edge of `--color-mu` at 72 percent: 3:1 against the tile, and never a hard dark line. The whole row is the label and the hit area, 44 px high.
+- Chosen, it fills with ink, without an edge, and shows a check or a dot. The shape says it; no accent, no green.
+- Disabled, it has no well: flat, with the edge at 45 percent, so it still shows and is never taken for an empty box. Chosen and disabled, it keeps its check or dot in `--color-mu`.
 - A radio stays round in every style, so it is never taken for a checkbox.
 - A group has a `<fieldset>` with a `<legend>` in `label`. The rows stand under each other. An error of the group is a `wg-field-note` under the rows.
 - A box that stands for a list of which some are chosen shows a dash (`indeterminate`).
@@ -105,21 +107,52 @@ Keep the real `<select>`: on a phone it opens the phone's own list. It is raised
   font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }
 .wg-choice input{ appearance:none; flex:none; display:grid; place-items:center; width:20px; height:20px; margin:0;
   border-radius:calc(var(--radius-key) / 2); cursor:pointer;
-  background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)); box-shadow:inset 0 0 0 1px var(--color-mu) }
+  background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--color-mu) 72%, transparent), var(--shadow-sunk) }
 .wg-choice-bare{ justify-content:center; width:44px }
 .wg-choice input[type="radio"]{ border-radius:50% }
 .wg-choice input::before{ content:""; width:12px; height:12px; background:var(--color-on-ink); opacity:0;
   clip-path:polygon(14% 47%,0 61%,38% 96%,100% 22%,85% 9%,37% 68%); transition:opacity var(--duration-press) }
 .wg-choice input[type="radio"]::before{ width:8px; height:8px; clip-path:circle(50%) }
 .wg-choice input[type="checkbox"]:indeterminate::before{ clip-path:inset(5px 0) }
-.wg-choice input:is(:checked, [type="checkbox"]:indeterminate){ background:linear-gradient(180deg,var(--color-ink-a),var(--color-ink-b)); box-shadow:inset 0 0 0 1px var(--color-mu) }
+.wg-choice input:is(:checked, [type="checkbox"]:indeterminate){ background:linear-gradient(180deg,var(--color-ink-a),var(--color-ink-b)); box-shadow:none }
 .wg-choice input:is(:checked, [type="checkbox"]:indeterminate)::before{ opacity:1 }
 .wg-choice:has(input:disabled){ color:var(--color-mu); cursor:default }
-.wg-choice input:disabled{ cursor:default; background:none }
+.wg-choice input:is(:disabled, :disabled:checked, [type="checkbox"]:disabled:indeterminate){ cursor:default; background:none; box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--color-mu) 45%, transparent) }
 .wg-choice input:disabled::before{ background:var(--color-mu) }
 .wg-group{ margin:0; padding:0; border:0; min-width:0 }
 .wg-group legend{ padding:0; font-family:var(--font-label); font-size:var(--text-label); line-height:var(--leading-label); font-weight:var(--weight-label) }
 @media (forced-colors: active){ .wg-choice input{ appearance:auto } }
+```
+
+## Choice keys
+
+- For two to five options of one to three words: "Now", "Tomorrow, 9:00". An option that needs a sentence of explanation stays a radio, six or more are a select.
+- Secondary keys (`wg-key` from `buttons.md`), 44 px high, `--radius-key`, `--space-2` apart. If they do not fit on one line they wrap; the text is never cut.
+- The chosen key stays down, the others stand up. One is always down, so set a safe default. Pressing the chosen key changes nothing.
+- In code it is a real radio group: the browser gives the arrow keys, the form its value and a screen reader the count. The input lies unseen over its key.
+- Disabled, a key rests; the chosen one stays down, in `--color-mu`.
+
+```html
+<fieldset class="wg-group">
+  <legend>Send it</legend>
+  <div class="wg-keys">
+    <label class="wg-key"><input type="radio" name="send" value="now" checked><span>Now</span></label>
+    <label class="wg-key"><input type="radio" name="send" value="tomorrow"><span>Tomorrow, 9:00</span></label>
+  </div>
+</fieldset>
+```
+
+```css
+.wg-keys{ display:flex; flex-wrap:wrap; gap:var(--space-2); margin-top:var(--space-2) }
+.wg-keys .wg-key{ border-radius:var(--radius-key) }
+.wg-keys input{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:inherit }
+.wg-keys .wg-key:has(:checked){ transform:translateY(1px) }
+.wg-keys .wg-key:has(:checked)::before{ opacity:0 }
+.wg-keys .wg-key:has(:focus-visible){ outline:2px solid var(--color-accent-ink); outline-offset:2px }
+.wg-keys .wg-key:has(:disabled){ cursor:default; transform:none; color:var(--color-mu) }
+.wg-keys .wg-key:has(:disabled):not(:has(:checked)){ background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); box-shadow:inset 0 0 0 1px var(--color-line) }
+.wg-keys .wg-key:has(:disabled)::before{ content:none }
+@media (forced-colors: active){ .wg-keys .wg-key{ border:1px solid ButtonText } .wg-keys .wg-key:has(:checked){ border:3px solid Highlight } }
 ```
 
 ## A form
@@ -131,12 +164,12 @@ Keep the real `<select>`: on a phone it opens the phone's own list. It is raised
 
 ## Voice
 
-*Small choice* from `sound-and-touch.md` for a checkbox and a radio, *Something that opens* for a select. Typing makes no sound.
+*Small choice* from `sound-and-touch.md` for a checkbox, a radio and a choice key, *Something that opens* for a select. Typing makes no sound.
 
 ## Never
 
 - A placeholder as the only label.
 - An error shown by a red edge alone, or a message that only says something is wrong.
 - A send button that stays disabled without saying what is missing.
-- A field that looks like a button, or a button that looks like a field.
+- A text field that looks like a button, or a button that looks like a text field.
 - A checkbox that acts at once: that is a switch.

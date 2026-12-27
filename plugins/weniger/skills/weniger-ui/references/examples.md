@@ -16,17 +16,17 @@ One rework from start to report, to show the bar. Match the judgement, not the w
 
 **Shared layer.**
 - The card becomes a resting tile on the ground; its radius is 26 px with 10 px padding, so the rows inside are 16 px (principle 7).
-- The heading becomes "Notifications" in the heading style. The capitals and the gear go: the label names the function, and the gear has no job on a page that is already settings (principles 1, 2, 10).
+- The heading keeps its words, "Notification settings", in the heading style. The capitals and the gear go: size and weight carry a heading, and the gear repeats what the words say (principles 1, 2, 10).
 - The four row icons go. Each repeated what the label already said (principle 1).
 - Row spacing becomes 12 px (`--space-3`) everywhere, rows 44 px high (principle 9). A hairline divides the rows (principle 12).
 - The toggles become a sunk track with a raised thumb. On means the thumb sits right and the track fills with the green of `--color-ok`, which confirms it. In greyscale the position alone still says on or off (principles 3, 5, 14). The thumb eases without overshoot (principle 17).
 - "Save changes" becomes the one raised button with the accent; "Cancel" becomes a quiet text button. The gradient goes (principles 4, 14, Never).
 
-**Left alone.** The labels' wording, the order of the rows, what Save and Cancel do.
+**Left alone.** The words of the heading and the labels, the order of the rows, what Save and Cancel do.
 
 ## The report
 
-> Reworked the notifications page: tokens for light and dark, the card, the rows, the toggles and the two buttons. Left the copy, the order and the behaviour as they were.
+> Reworked the notifications page: tokens for light and dark, the card, the rows, the toggles and the two buttons. Took the capitals and the gear off the heading. Left the words, the order and the behaviour as they were.
 >
 > Review by a fresh subagent with only DESIGN.md, review.md and the page, at 390, 768 and 1280 px, light and dark. Two rounds.
 > - Purpose 5: no icons or ornament left; "Save changes" is the only action that leads.

@@ -56,7 +56,7 @@ A link goes somewhere, a button does something. Choose the element by that, then
 - `role="tablist"`, `role="tab"` with `aria-selected`, and `role="tabpanel"`. The arrow keys move between the tabs, and only the chosen one is in the tab order. Tabs that filter one and the same table all point at one panel, which takes its name from the chosen tab.
 - The tabs share the width equally, so none moves when another is chosen.
 - If they do not fit, they are not tabs: use a select (`fields.md`) or a list.
-- The same look serves a choice between two to five values, such as day, week, month. That is a radio group in code, with its label beside it: `role="radiogroup"`, with `role="radio"` and `aria-checked` on each part.
+- The same look serves a view that changes at once between two to five values, such as day, week, month. That is a radio group in code, with its label beside it: `role="radiogroup"`, with `role="radio"` and `aria-checked` on each part. A choice in a form takes choice keys instead (`fields.md`).
 
 ```html
 <div class="wg-tabs" role="tablist" aria-label="Invoices">

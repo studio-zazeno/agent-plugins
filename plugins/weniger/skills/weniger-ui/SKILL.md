@@ -46,7 +46,7 @@ The families in `references/components/`:
 |---|---|
 | `buttons.md` | primary, dark key, secondary, round key, signal |
 | `switches.md` | toggle row, two-position switch |
-| `fields.md` | text field, text area, select, checkbox, radio, the form around them |
+| `fields.md` | text field, text area, select, checkbox, radio, choice keys, the form around them |
 | `tables.md` | table, list, status, and the empty, loading and failed states |
 | `navigation.md` | link in text, menu, tabs |
 | `overlays.md` | dialog, menu that opens, message |
