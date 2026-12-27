@@ -14,6 +14,16 @@ npx skills add studio-zazeno/agent-plugins --skill weniger-ui
 
 Then ask your agent: "Rework this site with Weniger." See it on [zazeno.com/weniger](https://zazeno.com/weniger/) and try every component on [the play page](https://zazeno.com/weniger/play/).
 
+## LGTU
+
+Looks Good To Users: a free design review skill. Your agent reviews what you built like a senior product designer and gives a verdict before you ship. Install it in any agent with one line:
+
+```
+npx skills add studio-zazeno/agent-plugins --skill lgtu
+```
+
+Then ask your agent: "Does this LGTU?" See example reviews on [zazeno.com/lgtu](https://zazeno.com/lgtu/).
+
 ## Install
 
 **Claude Code**

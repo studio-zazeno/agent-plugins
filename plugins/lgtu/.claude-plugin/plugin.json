@@ -1,16 +1,19 @@
 {
   "name": "lgtu",
   "description": "A senior product designer's review of what you or your agent built, before you ship it, opening with a verdict",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": {
     "name": "studio zazeno",
     "url": "https://zazeno.com"
   },
   "homepage": "https://zazeno.com/lgtu/",
   "keywords": [
-    "ux",
     "design-review",
+    "ux-review",
+    "ui-review",
+    "ux",
     "product-design",
+    "design-feedback",
     "review"
   ],
   "license": "CC-BY-ND-4.0"
