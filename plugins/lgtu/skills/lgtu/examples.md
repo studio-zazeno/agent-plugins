@@ -1,37 +1,40 @@
 # LGTU · Example reviews
 
-Six reviews that show the tone and the bar: Ship after fixes, Ship it, two times Rethink first, a follow-up on a new version, and a screenshot that can't answer the question. Match the judgement and the voice, not the wording. Notice how short they are, how the first sentence gives the answer, how each point names the thing and what it costs the user, and that good work gets a plain "Ship it".
+Six reviews that show the tone and the bar: Ship after fixes, Ship it, two times Rethink first, a follow-up on a new version, and a screenshot that can't answer the question. Match the judgement and the voice, not the wording. Notice that the verdict and the titles tell the story on their own, that only the reviewers with something to say speak, that every fix is there once, that Next only offers what the reviewer can really do, and that good work gets a plain "Ship it".
 
 ---
 
 ## 1. Ship after fixes: an AI-built landing page
 
-**Input:** a screenshot of the landing page for Pebble, a team-planning app, with "Is this ready to ship?". A purple-to-blue gradient, three badges (New, AI-powered, Beta), the headline "Unlock the future of seamless productivity", a light grey subline, three equal white buttons (Get started, Book a demo, Learn more), and three feature cards at different heights and corner radii.
+**Input:** a screenshot of the landing page for Pebble, a team-planning app, with "Is this ready to ship?". A purple-to-blue gradient, three badges (New, AI-powered, Beta), the headline "Unlock the future of seamless productivity", a light grey subline, three equal white buttons (Get started, Book a demo, Learn more), and three feature cards: "Drag tasks into days", "See who has room", "One question on Friday".
 
-### Verdict: Ship after fixes
-Don't ship this yet: a visitor can't tell what Pebble does or which button to press. The cards explain it well, but the page hides them behind a headline that could be anyone's.
+**Review:**
 
-Observed: one screenshot, desktop width. Inferred: visitors arrive without knowing Pebble. Unverified: the page on a phone.
+**LGTU review · Ship after fixes**
 
-### My read
-The landing page for Pebble, a planning app for teams. A visitor should understand what Pebble does in a few seconds and start. Tell me if I'm off.
+## People can't tell what Pebble does or which button to press.
 
-### Fix before you ship
-1. **Three buttons, all shouting.** A visitor can't tell which one is the next step, so they hesitate. Fix: one filled button, "Get started". "Book a demo" becomes a quiet link. "Learn more" goes. (2. One job)
-2. **The headline promises everything and says nothing.** After reading it, you still don't know what Pebble does. Fix: say the job in the visitor's words: "Plan your team's week in five minutes." (4. Start where they are)
-3. **Light text on a busy gradient.** The grey subline looks like about 2.5:1 (estimate). Many people can't read it comfortably. Fix: a plain background and body text at 4.5:1 or more. (9. Built for real life)
+Based on one desktop screenshot. Assuming visitors don't know Pebble yet.
 
-### Ask yourself
-- Do "New", "AI-powered" and "Beta" help a visitor decide anything? If not, they go. (3. Cut first)
+### Why · Make the next step obvious
+Three equal buttons compete, so a visitor hesitates. Make "Get started" the only filled button, turn "Book a demo" into a text link and remove "Learn more".
 
-### Prompt for your agent
-On the landing page: make "Get started" the only filled button, turn "Book a demo" into a text link and remove "Learn more". Change the headline to "Plan your team's week in five minutes." Remove the three badges. Replace the gradient with a plain light background and keep all body text at 4.5:1 contrast or more. Left-align the hero on the same grid as the cards, and give the three cards one corner radius and equal height in one row.
+### Flow · Say what Pebble does
+"Unlock the future of seamless productivity" could be any product. Change the headline to "See who has room and plan your team's week."
 
-### Keep
-The card copy: "Drag tasks into days", "See who has room", "One question on Friday". Each says what the feature does in the user's words, in four words or fewer.
+### Ship · Make the subline readable
+Light grey on the gradient looks like about 2.5:1, an estimate. Measure it. Below 4.5:1, use a plain background and a darker text.
+
+**Your call:** do the three badges help a visitor decide anything? If not, they can go.
+
+**Keep:** the card titles. "See who has room" says what it does in the user's own words.
+
+**Not verified:** the page on a phone.
+
+**Next:** Paste this review to your agent, and ask it to do only this.
 
 ---
-LGTU by studio zazeno · zazeno.com/lgtu
+LGTU 0.5 by studio zazeno · zazeno.com/lgtu
 
 ---
 
@@ -39,90 +42,101 @@ LGTU by studio zazeno · zazeno.com/lgtu
 
 **Input:** a screenshot with "Run LGTU on the invite step." Tally, a time-tracking app for small teams. The last step of onboarding: "Step 2 of 2 · Tally", the heading "Invite your team", the line "Tally works best when everyone logs their hours. You can always do this later.", one field for email addresses ("Separate with commas"), "They join as Member · change", a "Skip for now" link and a filled "Send invites" button.
 
-### Verdict: Ship it
-This step is ready, going by the screenshot: it has one job and does it. One field, one button, a clear way out, and the role is decided for you.
+**Review:**
 
-Observed: one screenshot of the step. Inferred: it comes right after signing up. Unverified: the error; paste a list with a typo in it, and the message should say which address is wrong and keep the rest.
+**LGTU review · Ship it**
 
-### My read
-The last onboarding step for Tally. A new account owner should invite their team, or move on without feeling stuck. Tell me if I'm off.
+## One field, one button and a clear way out: this step has one job and does it.
 
-### Ask yourself
-- Do you know how many teams invite someone in week one? That's the number this step exists for. (10. Know if it worked)
+Based on one screenshot of the step.
 
-### Keep
-"Tally works best when everyone logs their hours. You can always do this later." One sentence gives the reason to invite and removes the pressure to do it now. And "They join as Member · change" makes the decision for them while leaving a door open.
+**Keep:** "They join as Member · change". It takes the decision off their hands, and still shows it, because it's about who gets access.
+
+**Not verified:** a typo in one of the addresses. Paste a list with a mistake in it. The message should name the wrong address and keep the rest.
 
 ---
-LGTU by studio zazeno · zazeno.com/lgtu
+LGTU 0.5 by studio zazeno · zazeno.com/lgtu
 
 ---
 
 ## 3. Rethink first: a form generated from the data model
 
-**Input:** "Is this ok?" ProjectHub, a project-management tool. The "New Project" screen a new user sees when they create their first project. Two columns of fields: project_name *, project_slug *, Workspace ID * (placeholder "ws_"), Owner (user_id), Visibility, Default task status, Timezone and Currency (all "-- select --"), Start date and End date ("YYYY-MM-DD"), Budget, Color (hex). Six toggles: notifications, webhooks, time tracking, Gantt view, archive on completion, allow guests. Buttons: Cancel, Reset and a green Submit.
+**Input:** "Is this ok?", asked in the project's own folder, where the agent can open the screen and change the code. ProjectHub, a project-management tool. The "New Project" screen a new user sees when they create their first project. Two columns of fields: project_name *, project_slug *, Workspace ID * (placeholder "ws_"), Owner (user_id), Visibility, Default task status, Timezone and Currency (all "-- select --"), Start date and End date ("YYYY-MM-DD"), Budget, Color (hex). Six toggles: notifications, webhooks, time tracking, Gantt view, archive on completion, allow guests. Buttons: Cancel, Reset and a green Submit.
 
-### Verdict: Rethink first
-Don't ship this: it's the database table, not a screen. Someone who wants to start a project now has to make eighteen decisions first, several of them about things the system already knows.
+**Review:**
 
-Observed: the empty form. Inferred: the system knows the workspace, the owner and the timezone. Unverified: what happens after Submit.
+**LGTU review · Rethink first**
 
-### My read
-The first thing a new ProjectHub user does: create a project so they can start adding tasks. Tell me if I'm off.
+## It's the database table, not a screen: eighteen decisions before someone can start.
 
-### Fix before you ship
-1. **Eighteen decisions before any value.** Every field and toggle is a reason to leave, and most have an obvious answer. Fix: ask for one thing, the project name. Everything else gets a default and lives in project settings, for later. (6. Decide for them)
-2. **The system asks for what it knows.** Workspace ID, owner, slug and timezone are all known or can be derived. Asking for them tells the user this wasn't built for them. Fix: fill them in automatically and don't show them. (4. Start where they are)
-3. **System words.** "project_name", "user_id", "-- select --", "Submit", "Reset". Fix: one label, "Name your project", and one button that says what happens: "Create project". (7. Speak human)
+Based on the empty form in the browser, and its code. Workspace and owner are already known there, and the browser gives the timezone.
 
-### Ask yourself
-- Which of these settings do people actually change in their first month? Only those earn a place in settings; the rest can go. (3. Cut first)
+### Why · Ask for the name, and who can see it
+Only those two are theirs to decide now. Keep one field for the name, with the visibility in words below it: "Visible to your workspace · change". Everything else gets a default and moves to project settings.
 
-### Prompt for your agent
-Replace the New Project form with a single field labelled "Name your project" and a primary button "Create project", plus a "Cancel" link. Generate the slug from the name; set workspace and owner from the current user; set timezone from the browser; default visibility to the workspace setting, task status to "To do", currency to the workspace currency. Remove dates, budget, colour and all toggles from this step and move them to project settings. Remove the Reset button. After creating, open the new project with its empty state ready for the first task.
+### Flow · Stop asking what the system knows
+Workspace ID, owner, slug and timezone make someone look up things you already have. Fill them in and don't show them here.
+
+### Feel · Use their words
+"project_name", "-- select --" and "Submit" are system words. Label the field "Name your project", make the button "Create project", and remove "Reset".
+
+**Your call:** which of these settings do people really change in their first month? The rest may not need a place at all.
+
+**Not verified:** what happens after Submit. I didn't create a project.
+
+**Next:** Say "fix it" and I'll build this version, nothing else.
 
 ---
-LGTU by studio zazeno · zazeno.com/lgtu
+LGTU 0.5 by studio zazeno · zazeno.com/lgtu
 
 ---
 
 ## 4. Rethink first: a dashboard that doesn't answer the question
 
-**Input:** "Review this analytics page." Letterly, a newsletter tool for solo creators. They usually open this right after sending. "Analytics overview": eight equal number tiles (total subscribers 1,284; open rate 41.2%; click rate 6.8%; unsubscribes 12; bounce rate 0.9%; avg. read time 2m 14s; spam reports 1; net growth +38), then six charts: subscribers over time, opens by device, top countries, opens by hour, an empty "Click map" and "Engagement score (beta)". Dark theme, no labels on the axes.
+**Input:** "Review this analytics page. The brief is attached." Letterly, a newsletter tool for solo creators. The brief says: "Creators open this right after sending. They want to know how that post did. Power users want every number, so it may be dense." "Analytics overview": eight equal number tiles (total subscribers 1,284; open rate 41.2%; click rate 6.8%; unsubscribes 12; bounce rate 0.9%; avg. read time 2m 14s; spam reports 1; net growth +38), then six charts: subscribers over time, opens by device, top countries, opens by hour, an empty "Click map" and "Engagement score (beta)".
 
-### Verdict: Rethink first
-Don't ship this: everything is here except the answer. There's no sign of the post they just sent, and fourteen equal blocks leave them to work out what matters themselves.
+**Review:**
 
-Observed: the page with one account's numbers. Inferred: creators open it right after sending. Unverified: a new account with no data.
+**LGTU review · Rethink first**
 
-### My read
-Where a solo creator lands after sending a post. Their question is "how did that one do?", and maybe "am I growing?". Tell me if I'm off.
+## Creators come to see how their last post did, and the page doesn't say.
 
-### Fix before you ship
-1. **It doesn't answer the question they came with.** The page shows the account, not the post. Fix: lead with the latest post: its opens and clicks, compared with their own average, in one sentence ("Opened by 48% of readers, above your usual 41%"). (2. One job)
-2. **Fourteen blocks, all the same weight.** Squint and nothing stands out, so nothing is read. Fix: one answer at the top, growth below it, and the rest behind "More stats". Cut the empty click map and the beta score until they work. (3. Cut first)
-3. **Numbers without a "so what".** Is 6.8% good? Is +38 a lot? A creator can't tell. Fix: show each key number against their own past, with a plain word: up, down, as usual. (5. Show the next step)
+Based on one desktop screenshot and your brief. The brief wants it dense, so the number of blocks isn't the problem. The order is.
 
-### Ask yourself
-- Is "spam reports: 1" something a creator should act on? If so, it's a warning, not a tile. If not, it goes. (6. Decide for them)
+### Why · Lead with the last post
+The page shows the account, not the post they just sent. Put that post on top, with its title, opens and clicks.
 
-### Prompt for your agent
-Restructure the analytics page. Top: a card for the most recent post with its title, send date, open rate and click rate, each compared with the creator's average over the last ten posts, and one plain sentence summarising it. Below: a subscribers-over-time chart with net growth for the last 30 days. Move bounce rate, read time, devices, countries and opens by hour behind a "More stats" disclosure. Remove the click map and the engagement score. Show spam reports only as a warning banner when they're above zero, with what to do. Label chart axes.
+### Flow · Say if a number is good
+Is 6.8% a lot? A creator can't tell. Show opens and clicks next to their own average: "Opened by [x]% of readers. Your average is 41.2%."
+
+### Feel · Group the rest
+Fourteen equal blocks make people search every time. Keep the numbers, in two groups under the post: "Your readers" and "Your posts". Hide the click map until it has data.
+
+**Your call:** can you explain "Engagement score (beta)" in one sentence? If not, it isn't ready to be on the page.
+
+**Not verified:** a new account with no posts yet.
+
+**Next:** Paste this review to your agent, and ask it to do only this.
 
 ---
-LGTU by studio zazeno · zazeno.com/lgtu
+LGTU 0.5 by studio zazeno · zazeno.com/lgtu
 
 ---
 
 ## 5. Follow-up on a new version
 
-**Input:** after review 1, a new screenshot of the Pebble page: plain light background, left-aligned hero, headline "Plan your team's week in five minutes", one filled "Get started" button with "or book a demo" as a link, no badges, three cards in a row. The subline is still light grey.
+**Input:** after review 1, a new screenshot of the Pebble page: plain light background, headline "See who has room and plan your team's week", one filled "Get started" button with "or book a demo" as a link, no badges, the three cards. The subline is still light grey.
 
 **Review:**
 
-**Ship after fixes:** don't ship this yet, one thing is left: the subline is still too light to read. The page now says what Pebble does in one line, and there's one obvious next step. The badges are gone and everything sits on one edge, so it finally looks like a product of its own instead of a template.
+**LGTU review · Ship after fixes**
 
-The fix: the subline is light grey on white, around 3:1 (estimate). Give it your body-text colour, and ship it.
+## One thing is left: the subline still looks too light to read.
+
+The headline now says what Pebble does, and there's one obvious next step.
+
+### Ship · Make the subline readable
+Light grey on white looks like about 3:1, an estimate. Give it your body-text colour, and ship it.
 
 ---
 
@@ -130,23 +144,25 @@ The fix: the subline is light grey on white, around 3:1 (estimate). Give it your
 
 **Input:** one screenshot of the payment step of Parcelo, an app for sending packages, with "Can this go live? Does it work with a keyboard, and are the errors OK?". A summary ("1 package to Ghent, €8.40"), three card fields with labels, a filled "Pay €8.40" button and a "Back" link.
 
-### Verdict: Ship after fixes
-Don't ship this yet: I can't see the keyboard or the errors in a screenshot, and on a payment step a mistake costs people money. What I can see is good and needs no changes.
+**Review:**
 
-Observed: one screenshot of the step, filled in. Unverified: the errors, the keyboard and what comes after paying.
+**LGTU review · Ship after fixes**
 
-### My read
-The last step before someone pays to send a package. They want to know what they pay, pay once, and be sure it worked. Tell me if I'm off.
+## A screenshot can't show me the errors or the keyboard, and here a mistake costs people money.
 
-### Fix before you ship
-1. **The errors are unknown.** Someone whose card is refused has to know whether they paid. Fix: pay with a refused test card and with an empty field. The message should say that nothing was charged and what to do next, and keep what they typed. (9. Built for real life)
-2. **The keyboard is unknown.** Someone who can't use a mouse could get stuck right before paying. Fix: put the mouse away and go from the first field to "Pay €8.40" with Tab. You should always see where you are, and Enter should pay once. (9. Built for real life)
+Based on one screenshot of the step, filled in. What I can see is clear and needs no changes.
 
-### Prompt for your agent
-On the payment step: run it with a refused test card, an empty field and a lost connection, and take a screenshot of each. Every message says whether anything was charged and what to do next, sits by its field and keeps what was typed. Then go through the step with only the keyboard: a visible focus on every field, link and button, in reading order, and no second payment when Enter is pressed twice. Fix what fails and show me the screenshots.
+### Ship · Try a payment that fails
+Someone whose card is refused has to know whether they paid. Pay with a refused test card and with an empty field. The message should say if anything was charged and what to do next, and keep what they typed.
 
-### Keep
-"Pay €8.40" on the button. It says exactly what happens and what it costs.
+### Ship · Pay without a mouse
+Someone who uses the keyboard could get stuck right before paying. Go from the first field to "Pay €8.40" with Tab. You should always see where you are, and pressing Enter twice should pay once.
+
+**Keep:** "Pay €8.40" on the button. It says exactly what happens and what it costs.
+
+**Not verified:** what comes after paying.
+
+**Next:** Run both checks and show me what you see, then I'll give a new verdict.
 
 ---
-LGTU by studio zazeno · zazeno.com/lgtu
+LGTU 0.5 by studio zazeno · zazeno.com/lgtu
