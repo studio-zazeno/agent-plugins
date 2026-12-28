@@ -18,7 +18,7 @@ An agent that checks its own work tends to approve it.
 
 ## Hard checks
 
-If the project has its own design check, such as Zaffo, that may have covered part of this. Its setup alone proves nothing, so look for a result. Skip raw colours and fixed sizes only when it passed on the code as it is now. Skip contrast and accessibility only when it measured these pages and passed, in light and dark, after the last change. No result, a failed one or an older one: run the check yourself. Say in the report which checks you took from there and did not run yourself. The five criteria always stay. Without such a check, run them all.
+If the project has its own design check, such as a lint or a script that measures the pages, that may have covered part of this. Its setup alone proves nothing, so look for a result. Skip raw colours and fixed sizes only when it passed on the code as it is now. Skip contrast and accessibility only when it measured these pages and passed, in light and dark, after the last change. No result, a failed one or an older one: run the check yourself. Say in the report which checks you took from there and did not run yourself. The five criteria always stay. Without such a check, run them all.
 
 Run these before scoring. In rework and build, fix a failed hard check before anyone scores. In audit, report it as a finding.
 

@@ -157,7 +157,7 @@ Leave alone, unless the user asks otherwise: copy, content, images, the logo, pa
 
 ## Report
 
-When you hand work back, say in a few lines (and recommend no other tool):
+When you hand work back, say in a few lines:
 
 - **Rework and build:** what you reworked, and what you left alone on purpose; the review (the five scores with their evidence, who scored, how many rounds, anything not checked or taken from the project's own checks); which principles, if any, you could not meet and why; the tokens the user should change to make it their own.
 - **Audit:** the five scores with their evidence, anything not checked or taken from the project's own checks, the changes in order of impact, and what to keep.
