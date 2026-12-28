@@ -1,12 +1,13 @@
 # Fields
 
-Part of Weniger UI. Read it with `controls.md` when the work touches anything a user fills in or picks from. Six kinds.
+Part of Weniger UI. Read it with `controls.md` when the work touches anything a user fills in or picks from. Seven kinds.
 
 | Kind | For | Look |
 |---|---|---|
 | Text field | A word, a number, an address, a password. | A sunk well with the label above it. |
+| Code | A short code from a mail, a phone or a device. | One sunk well per digit. |
 | Text area | More than one line. | The same well, taller. |
-| Select | One from a list of six or more. | A raised key with a chevron: it opens. |
+| Select | One from a list of six or more; too long to look through is a combobox (`combobox.md`). | A raised key with a chevron: it opens. |
 | Checkbox | Any number from a list, or one thing to agree to. | A small sunk box that takes a check. |
 | Choice keys | One from two to five short options, all in sight. | Raised keys; the chosen one stays down. |
 | Radio | One from two to five options that need a sentence. | A small sunk circle that takes a dot. |
@@ -22,6 +23,7 @@ Something that is on or off at once is a switch (`switches.md`), not a checkbox.
 - A unit or an icon sits inside the well, in `--color-mu` (`wg-affix`); a unit is in the label or the help text too, so it is read aloud. If it can be pressed (show the password, clear), it is a button of 44 px with an `aria-label`.
 - Use the right `type`, `inputmode` and `autocomplete`; they save the user the typing.
 - **Error:** the edge turns to `--color-fg`, 2 px, and the message takes the place of the help text, with an icon in `--color-accent-ink` in front. It says what to do: "Use 6 digits, this has 5", not "Invalid". It comes when the user leaves the field or sends the form, never while they type and never for a field they only passed through, and it goes as soon as the value is right; then the help text comes back. After sending, the focus goes to the first field with an error.
+- **Help that counts down:** where something must have a length, the help text says what is still missing while the user types: "At least 12 characters", "7 more characters", "Long enough" with a green lamp. It is help, not an error: no icon, no edge. In a password field the same line says "Caps Lock is on" while it is.
 - **Disabled:** the resting surface with a 1 px edge in `--color-line`, text in `--color-mu`. Say near it why, if that is not clear. A value to read and copy is `readonly`, or plain text.
 
 ```html
@@ -64,6 +66,78 @@ textarea.wg-input{ height:auto; min-height:88px; padding:var(--space-2) var(--sp
 .wg-field:has([aria-invalid="true"]) .wg-field-note .wg-icon{ display:block; color:var(--color-accent-ink) }
 .wg-input:disabled, .wg-select select:disabled{ cursor:default; color:var(--color-mu); opacity:1; -webkit-text-fill-color:currentColor;
   background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); box-shadow:inset 0 0 0 1px var(--color-line) }
+```
+
+```js
+// The help text of a field that needs a length. rise() is in motion.md.
+function countsDown(input, note, min){
+  const text = note.querySelector('span');
+  let caps = false;
+  const show = () => {
+    const left = min - [...input.value].length, done = left <= 0 && !caps, was = text.textContent;
+    text.textContent = caps ? 'Caps Lock is on' : !input.value ? `At least ${min} characters` : left > 1 ? `${left} more characters` : left === 1 ? '1 more character' : 'Long enough';
+    note.classList.toggle('wg-status', done);
+    if (done) note.dataset.status = 'ok'; else delete note.dataset.status;
+    if (text.textContent !== was && !(/^\d/.test(was) && /^\d/.test(text.textContent))) rise(text); // a number that counts only changes
+  };
+  input.addEventListener('input', show);
+  for (const type of ['keydown', 'keyup']) input.addEventListener(type, e => { const on = input.type === 'password' && !!e.getModifierState?.('CapsLock'); if (on !== caps) { caps = on; show(); } });
+  input.addEventListener('blur', () => { if (caps) { caps = false; show(); } });
+}
+```
+
+`wg-status`, the lamp, is in `tables.md`.
+
+## Code
+
+- One real `<input>`, unseen over the wells: pasting, the phone's own suggestion (`autocomplete="one-time-code"`) and a screen reader work. Never one input per digit.
+- The well that waits for a digit has the focus ring. The last digit sends the code: no extra button.
+- **A wrong code** shakes once, 7 px and dying out within 0.4 s, clears itself and is ready for the next try, with the focus still in it. The words stay: "Not this code. Look on the back and try again". With reduced motion only the words and the clearing are left.
+- **A right code** stays, with a green lamp and a word: "Paired".
+- After too many tries, say how long to wait.
+
+```html
+<div class="wg-field">
+  <label class="wg-field-label" for="pair">Pairing code</label>
+  <div class="wg-code" style="--digits:4"><input id="pair" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-describedby="pair-note"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
+  <p class="wg-field-note" id="pair-note" role="status">
+    <svg class="wg-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 11v.01"/></svg>
+    <span>Four digits, on the back of the device</span>
+  </p>
+</div>
+```
+
+```css
+.wg-code{ position:relative; display:grid; grid-template-columns:repeat(var(--digits), minmax(0, 48px)); gap:var(--space-2) }
+.wg-code input{ position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0; opacity:0; cursor:text; font-size:var(--text-reading) }
+.wg-code span{ display:grid; place-items:center; height:56px; border-radius:var(--radius-key); color:var(--color-fg);
+  background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)); box-shadow:var(--shadow-sunk);
+  font-family:var(--font-number); font-size:var(--text-number); line-height:var(--leading-number); font-weight:var(--weight-number); font-variant-numeric:tabular-nums }
+.wg-code input:focus ~ [data-next]{ outline:2px solid var(--color-accent-ink); outline-offset:2px }
+@media (forced-colors: active){ .wg-code span{ border:1px solid CanvasText } }
+```
+
+```js
+// check: gets the code and answers, now or later, with true or false. calm and rise() are in motion.md.
+function codeField(input, check, { help, wrong, right }){
+  const box = input.parentElement, wells = [...box.querySelectorAll('span')], note = document.getElementById(input.getAttribute('aria-describedby')), text = note.querySelector('span');
+  const show = () => wells.forEach((w, i) => { w.textContent = input.value[i] || ''; w.toggleAttribute('data-next', i === Math.min(input.value.length, wells.length - 1)); });
+  const say = words => { if (text.textContent !== words) { text.textContent = words; rise(text); } };
+  const lamp = on => { note.classList.toggle('wg-status', on); if (on) note.dataset.status = 'ok'; else delete note.dataset.status; };
+  input.addEventListener('input', async () => {
+    input.value = input.value.replace(/\D/g, ''); show(); lamp(false);
+    if (input.value) { input.removeAttribute('aria-invalid'); if (input.value.length < wells.length) say(help); }
+    if (input.value.length < wells.length) return;
+    input.readOnly = true;
+    const good = await check(input.value);
+    if (good) { input.readOnly = false; lamp(true); say(right); return; }
+    input.setAttribute('aria-invalid', true); say(wrong);
+    if (!calm.matches) await box.animate([0, -7, 6, -4, 2, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 380, easing: 'ease-out' }).finished;
+    await new Promise(r => setTimeout(r, 200)); // time to see what was typed
+    input.value = ''; input.readOnly = false; show();
+  });
+  show();
+}
 ```
 
 ## Select
@@ -164,7 +238,7 @@ Keep the real `<select>`: on a phone it opens the phone's own list. It is raised
 
 ## Voice
 
-*Small choice* from `sound-and-touch.md` for a checkbox, a radio and a choice key, *Something that opens* for a select. Typing makes no sound.
+*Small choice* from `sound-and-touch.md` for a digit of a code, a checkbox, a radio and a choice key, *Something that opens* for a select. A code that is right plays *Confirmed*, a wrong one *Refused*. Other typing makes no sound.
 
 ## Never
 
@@ -173,3 +247,4 @@ Keep the real `<select>`: on a phone it opens the phone's own list. It is raised
 - A send button that stays disabled without saying what is missing.
 - A text field that looks like a button, or a button that looks like a text field.
 - A checkbox that acts at once: that is a switch.
+- A shake without words, or more than one.

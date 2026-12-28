@@ -18,7 +18,7 @@ An agent that checks its own work tends to approve it.
 
 ## Hard checks
 
-If the project has a `zaffo.config.mjs`, Zaffo may have covered part of this. The file alone proves nothing, so look for a result. Skip raw colours and fixed sizes only when `zaffo check` passes on the code as it is now. Skip contrast and accessibility only when `zaffo measure` passed on these pages, in light and dark, after the last change. No result, a failed one or an older one: run the check yourself. The five criteria always stay. Without that file, run them all.
+If the project has a `zaffo.config.mjs`, Zaffo may have covered part of this. The file alone proves nothing, so look for a result. Skip raw colours and fixed sizes only when `zaffo check` passes on the code as it is now. Skip contrast and accessibility only when `zaffo measure` passed on these pages, in light and dark, after the last change. No result, a failed one or an older one: run the check yourself. Say in the report which checks you took from there and did not run yourself. The five criteria always stay. Without that file, run them all.
 
 Run these before scoring. In rework and build, fix a failed hard check before anyone scores. In audit, report it as a finding.
 

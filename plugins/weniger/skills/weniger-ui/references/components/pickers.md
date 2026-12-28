@@ -29,6 +29,7 @@ input[type="date"].wg-input{ appearance:none; min-width:0; font-variant-numeric:
 - The date field stays beside it: the calendar helps, it is never the only way. The field's own calendar sign then goes, so there is one.
 - **Opening:** it stands on the page when choosing a date is the task. Otherwise a round key beside the field opens it as a `popover` with `role="dialog"` and the name of the field, placed by `opens()` from `overlays.md`. The focus goes to the chosen day, else to today. A choice closes it and gives the focus back to the key.
 - **A period:** the first press is one end, the second the other, whichever comes first in time. A line above the days says what is asked: "Choose the first day", then "Choose the last day". The labels say it too: ", from", ", in the period", ", to".
+- **Seen before it is chosen:** after the first press, the day under the pointer or the focus shows the period it would make: the days between in the sunk tone, that day with an edge and not yet filled, and the line above the days says "12 May to 20 May, 9 days". The second press fills it. Escape takes the first day back. On a touch screen there is no pointer, so there the line says it after the second press.
 
 ```html
 <div class="wg-cal">
@@ -54,6 +55,8 @@ input[type="date"].wg-input{ appearance:none; min-width:0; font-variant-numeric:
 </div>
 ```
 
+While the second day is not chosen yet, the days between are `<td class="wg-cal-maybe">` and the day under the pointer is a `<button data-maybe-end>`.
+
 ```css
 .wg-cal{ box-sizing:border-box; width:100%; max-width:332px; padding:var(--space-3); color:var(--color-fg); border-radius:var(--radius-tile); background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)) }
 .wg-cal[popover]{ position:fixed; inset:auto; margin:0; border:0; max-width:min(332px, calc(100% - var(--space-4))); box-shadow:var(--shadow-raise) }
@@ -69,7 +72,8 @@ input[type="date"].wg-input{ appearance:none; min-width:0; font-variant-numeric:
 .wg-cal [aria-current="date"]::after{ content:""; position:absolute; bottom:8px; width:16px; height:2px; background:var(--color-accent-ink) }
 .wg-cal [aria-current="date"][aria-pressed="true"]::after{ background:currentColor }
 .wg-cal [aria-pressed="true"]{ color:var(--color-rest-b); background:var(--color-fg) }
-.wg-cal-between{ background:var(--color-sunk-b) }
+.wg-cal-between, .wg-cal-maybe{ background:var(--color-sunk-b) }
+.wg-cal [data-maybe-end]{ box-shadow:inset 0 0 0 2px var(--color-fg) }
 .wg-cal [aria-disabled="true"]{ color:var(--color-mu); text-decoration:line-through; cursor:default }
 .wg-cal td button:active:not([aria-disabled="true"]){ transform:translateY(1px) }
 ```
@@ -101,8 +105,8 @@ input[type="date"].wg-input{ appearance:none; min-width:0; font-variant-numeric:
     <button type="button" class="wg-round" aria-label="Remove hotel.pdf"><svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
   </li>
   <li>
-    <span class="wg-file"><span class="wg-file-name"><span>conference-badge-and-ti</span><span>cket.jpg</span></span><span class="wg-file-note wg-status" data-status="attention">Larger than 10 MB. Choose a smaller file</span></span>
-    <button type="button" class="wg-round" aria-label="Remove conference-badge-and-ticket.jpg"><svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
+    <span class="wg-file"><span class="wg-file-name"><span>conference-badge-and-ti</span><span>cket.pdf</span></span><span class="wg-file-note wg-status" data-status="attention">Larger than 10 MB. Choose a smaller file</span></span>
+    <button type="button" class="wg-round" aria-label="Remove conference-badge-and-ticket.pdf"><svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
   </li>
 </ul>
 ```

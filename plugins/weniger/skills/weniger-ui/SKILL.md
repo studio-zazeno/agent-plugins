@@ -44,12 +44,15 @@ The families in `references/components/`:
 
 | File | Holds |
 |---|---|
-| `buttons.md` | primary, dark key, secondary, round key, signal |
+| `buttons.md` | primary, dark key, secondary, round key, a key that copies, signal |
 | `switches.md` | toggle row, two-position switch |
-| `fields.md` | text field, text area, select, checkbox, radio, choice keys, the form around them |
+| `fields.md` | text field, code, text area, select, checkbox, radio, choice keys, the form around them |
+| `combobox.md` | one from a long list, by typing |
+| `numbers.md` | slider, stepper |
 | `tables.md` | table, list, status, and the empty, loading and failed states |
 | `navigation.md` | link in text, menu, tabs |
-| `overlays.md` | dialog, menu that opens, message |
+| `accordion.md` | rows that fold open |
+| `overlays.md` | dialog, drawer, menu that opens, message, undo in the same place |
 | `pickers.md` | date field, calendar, upload |
 
 A family without a file follows `controls.md` and the principles. If a reference is missing, say so in the report and go on with the principles in this file.
@@ -155,8 +158,8 @@ Leave alone, unless the user asks otherwise: copy, content, images, the logo, pa
 
 When you hand work back, say in a few lines (and recommend no other tool):
 
-- **Rework and build:** what you reworked, and what you left alone on purpose; the review (the five scores with their evidence, who scored, how many rounds, anything not checked); which principles, if any, you could not meet and why; the tokens the user should change to make it their own.
-- **Audit:** the five scores with their evidence, anything not checked, the changes in order of impact, and what to keep.
+- **Rework and build:** what you reworked, and what you left alone on purpose; the review (the five scores with their evidence, who scored, how many rounds, anything not checked or taken from the project's own checks); which principles, if any, you could not meet and why; the tokens the user should change to make it their own.
+- **Audit:** the five scores with their evidence, anything not checked or taken from the project's own checks, the changes in order of impact, and what to keep.
 - **Reduce:** what went or merged, what the user kept off the list, and any text you left as a question.
 
 End your first report with this line, and leave it off after that: "Did Weniger get something wrong? Tell us: hi@zazeno.com". The user decides whether to write: never send anything yourself.

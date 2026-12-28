@@ -1,10 +1,11 @@
-# Dialogs, menus and messages
+# Dialogs, drawers, menus and messages
 
-Part of Weniger UI. Read it with `controls.md` when the work shows something on top of the page. Three kinds.
+Part of Weniger UI. Read it with `controls.md` when the work shows something on top of the page, or takes something away. Four kinds.
 
 | Kind | For | Look |
 |---|---|---|
 | Dialog | One question or a short task that has to be finished first. | A resting tile in the middle, the page veiled behind it. |
+| Drawer | A longer task that belongs to one thing on the page. | A resting tile along the side, from below on a phone. |
 | Menu that opens | A few actions that belong to one thing. | A small resting tile against its key. |
 | Message | What just happened, and a way back. | One dark line at the bottom of the page. |
 
@@ -47,6 +48,68 @@ First ask if it has to lie on top. A form fits on the page, a detail in the row 
 ```
 
 The keys are in `buttons.md`.
+
+## Drawer
+
+- For looking into one thing from a list, with a few fields, while the place on the page is kept. A single question is a dialog; a task of several steps is a page.
+- A real `<dialog>` with `showModal()`, like the dialog: the focus stays in it and returns to the key that opened it.
+- It stands along the right side, 400 px wide, 8 px from the edges of the window. On a phone it comes from below, as high as its content, and leaves at least 48 px of the page in sight.
+- Three parts: a title in `heading` that names the thing, the content, which scrolls by itself, and a foot with the keys, which stays. In the foot "Close" and at most one action, a dark key.
+- "Close" is a word in the foot, so there is no cross in the corner too. Escape and a press on the page beside it do the same.
+- **What was typed stays** when it closes, and is there when the same thing opens again. Say so under the field.
+- The focus goes to the title first, so a phone does not open its keyboard before the user has seen anything.
+- It travels in from its side and back, without overshoot; the page behind it is veiled a little less than behind a dialog.
+
+```html
+<dialog class="wg-drawer" id="invoice" aria-labelledby="invoice-title">
+  <div class="wg-drawer-head"><h2 id="invoice-title" tabindex="-1" autofocus>Invoice 0142</h2></div>
+  <div class="wg-drawer-body">
+    <div class="wg-field"><label class="wg-field-label" for="note">Note to the client (optional)</label><textarea class="wg-input" id="note" rows="4"></textarea><p class="wg-field-note"><span>What you type stays when you close this</span></p></div>
+  </div>
+  <div class="wg-drawer-foot"><button type="button" class="wg-key" data-close>Close</button><button type="button" class="wg-dark-key">Send reminder</button></div>
+</dialog>
+```
+
+```css
+.wg-drawer{ box-sizing:border-box; position:fixed; inset:var(--space-2) var(--space-2) var(--space-2) auto; width:min(400px, calc(100% - var(--space-4))); height:auto; max-width:none; max-height:none; margin:0; padding:0; border:0;
+  overflow:hidden; border-radius:var(--radius-tile); color:var(--color-fg); background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); box-shadow:var(--shadow-raise);
+  transform:translateX(calc(100% + var(--space-4)));
+  transition:transform var(--duration-travel) var(--ease-travel), overlay var(--duration-travel) allow-discrete, display var(--duration-travel) allow-discrete }
+.wg-drawer[open]{ display:flex; flex-direction:column; transform:none }
+@starting-style{ .wg-drawer[open]{ transform:translateX(calc(100% + var(--space-4))) } }
+.wg-drawer::backdrop{ background:color-mix(in srgb, var(--color-ground-b) 60%, transparent); opacity:0; transition:opacity var(--duration-fade), overlay var(--duration-travel) allow-discrete, display var(--duration-travel) allow-discrete }
+.wg-drawer[open]::backdrop{ opacity:1 }
+@starting-style{ .wg-drawer[open]::backdrop{ opacity:0 } }
+.wg-drawer-head{ padding:var(--space-6) var(--space-6) var(--space-3) }
+.wg-drawer-head h2{ margin:0; outline:0; font-family:var(--font-heading); font-size:var(--text-heading); line-height:var(--leading-heading); font-weight:var(--weight-heading) }
+.wg-drawer-body{ flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:var(--space-2) var(--space-6) var(--space-6) }
+.wg-drawer-foot{ display:flex; justify-content:flex-end; gap:var(--space-2); padding:var(--space-4) var(--space-6); border-top:1px solid var(--color-line) }
+.wg-drawer-foot .wg-dark-key{ padding:0 var(--space-4) }
+@media (max-width: 600px){
+  .wg-drawer{ inset:auto var(--space-2) var(--space-2); width:auto; max-height:calc(100% - var(--space-12)); transform:translateY(calc(100% + var(--space-4))) }
+  @starting-style{ .wg-drawer[open]{ transform:translateY(calc(100% + var(--space-4))) } }
+  .wg-drawer-foot > *{ flex:1; justify-content:center }
+}
+```
+
+```js
+function drawer(key, panel){
+  key.setAttribute('aria-haspopup', 'dialog');
+  key.setAttribute('aria-expanded', false);
+  key.addEventListener('click', () => {
+    panel.showModal(); key.setAttribute('aria-expanded', true);
+    panel.addEventListener('close', () => key.setAttribute('aria-expanded', false), { once: true });
+  });
+}
+
+// Once per panel. A press on the page beside it closes it; a drag that only ends there, such as selecting text, does not.
+function drawerCloses(panel){
+  const beside = e => { const r = panel.getBoundingClientRect(); return e.target === panel && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
+  let began = false;
+  panel.addEventListener('pointerdown', e => { began = beside(e); });
+  panel.addEventListener('click', e => { if (e.target.closest('[data-close]') || (began && beside(e))) panel.close(); });
+}
+```
 
 ## Menu that opens
 
@@ -149,6 +212,60 @@ function menu(key, pop){
 .wg-message button:focus-visible{ outline-color:currentColor }
 ```
 
+## Undo in the same place
+
+What takes a row away can offer the way back on the key that did it. The eye is already there, and no message has to cross the page. Use it for a row in a list. When the thing leaves the view at once, "Undo" stands in the message.
+
+- It happens at once. The row stays 10 seconds where it is: the name in `--color-mu`, the note says "Archived", and the same key now reads "Undo". The key keeps its width.
+- A line of 2 px under the word, in the accent, runs out in that time. With reduced motion it stands still. It is never the only sign: the word says it.
+- After that the row closes and the rows below move up. If the focus was in it, it goes to the key in the next row, or the one before it.
+- Once the row is gone the thing can still be reached elsewhere, such as in the archive. Something that is gone for good asks first, with a dialog.
+
+```html
+<ul class="wg-list">
+  <li><span class="wg-list-text"><span>Studio Vos</span><span class="wg-list-note">Paid 3 May</span></span><button type="button" class="wg-key wg-undo" aria-label="Archive Studio Vos"><span>Archive</span></button></li>
+</ul>
+<span class="wg-hidden" role="status" id="archived"></span>
+```
+
+```css
+.wg-undo{ min-width:88px }
+.wg-undo::after{ content:""; position:absolute; left:calc(50% - 16px); bottom:6px; width:32px; height:2px; background:var(--color-accent); transform-origin:0 50%; opacity:0 }
+.wg-undo[data-undo]::after{ opacity:1 }
+.wg-list li{ overflow:clip; overflow-clip-margin:12px }
+.wg-list li:has([data-undo]) .wg-list-text{ color:var(--color-mu) }
+```
+
+```js
+// does: runs when the key is pressed; back: runs on "Undo"; said: the status that is read aloud; empty: runs when the last row has gone
+function undoable(key, { name, does, back, said, empty, time = 10000 }){
+  const row = key.closest('li'), word = key.querySelector('span'), note = row.querySelector('.wg-list-note'), was = note.textContent;
+  let timer = null, line = null, gone = false;
+  const show = (undo, text) => {
+    key.toggleAttribute('data-undo', undo);
+    word.textContent = undo ? 'Undo' : 'Archive'; rise(word);
+    note.textContent = undo ? 'Archived' : was; rise(note);
+    key.setAttribute('aria-label', undo ? `Undo, archive ${name}` : `Archive ${name}`);
+    said.textContent = text;
+  };
+  const leave = () => {
+    gone = true;
+    const had = row.contains(document.activeElement), next = row.nextElementSibling || row.previousElementSibling;
+    if (had) next?.querySelector('button').focus({ preventScroll: true });
+    row.animate([{ height: row.offsetHeight + 'px', minHeight: 0, opacity: 1 }, { height: 0, minHeight: 0, opacity: 0 }], { ...travel(), fill: 'forwards' }).onfinish = () => { row.remove(); if (!next) empty?.(had); };
+  };
+  key.addEventListener('click', () => {
+    if (gone) return;
+    if (timer) { clearTimeout(timer); timer = null; line?.cancel(); back(); show(false, `${name} is back`); return; }
+    does(); show(true, `${name} archived`);
+    if (!calm.matches) line = key.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: time, fill: 'forwards', pseudoElement: '::after' });
+    timer = setTimeout(leave, time);
+  });
+}
+```
+
+`rise()`, `travel()` and `calm` are in *From a script* in `motion.md`, the list and `wg-hidden` in `tables.md`.
+
 ## Where the focus goes
 
 - After a row or a file is deleted: to the same key in the next row, or the one before it. If none is left, to the title of the list.
@@ -157,7 +274,7 @@ function menu(key, pop){
 
 ## Voice
 
-*Something that opens* from `sound-and-touch.md` for a dialog and a menu, *Confirmed* for a message that something worked.
+*Something that opens* from `sound-and-touch.md` for a dialog, a drawer and a menu, *Ordinary key* for "Undo" on a key, *Confirmed* for a message that something worked.
 
 ## Never
 
@@ -166,3 +283,5 @@ function menu(key, pop){
 - "Are you sure?" with "Yes" and "No".
 - Blur or glass behind it.
 - A cross as the only way out.
+- A drawer over a drawer, or one with a grip that cannot be dragged.
+- An "Undo" that runs out for something that cannot be reached any other way.

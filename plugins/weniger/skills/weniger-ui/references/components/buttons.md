@@ -87,6 +87,49 @@ Without an icon, both kinds take `--space-4` on both sides.
 :is(.wg-key, .wg-round):is(:disabled, [aria-disabled="true"])::before{ content:none }
 ```
 
+## A key that copies
+
+- The key says "Copy". The check and "Copied" come only when the text really is on the clipboard, and go after 3 seconds.
+- Both labels lie in the same place, so the key keeps its width.
+- If the browser refuses, the key stays as it is, the text itself is selected, and a line under it says so: "Your browser did not allow it. The link is selected: copy it yourself".
+- The text stands beside it in a field that is `readonly`, so it can also be copied by hand.
+
+```html
+<div class="wg-field">
+  <label class="wg-field-label" for="link">Link for the client</label>
+  <div class="wg-copy-row">
+    <input class="wg-input" id="link" readonly value="penn.example/i/0142" aria-describedby="link-note">
+    <button type="button" class="wg-key wg-copy"><span>Copy</span><span aria-hidden="true"><svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.6-5.6"/></svg>Copied</span></button>
+  </div>
+  <p class="wg-field-note" id="link-note" role="status"><span>Anyone with the link can pay</span></p>
+</div>
+```
+
+```css
+.wg-copy-row{ display:flex; gap:var(--space-2) }
+.wg-copy-row .wg-input{ flex:1; min-width:0 }
+.wg-copy{ display:inline-grid; border-radius:var(--radius-key) }
+.wg-copy > span{ grid-area:1 / 1; display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2) }
+.wg-copy > [aria-hidden="true"]{ visibility:hidden }
+```
+
+```js
+// rise() is in motion.md
+function copies(key, field, note){
+  const [ask, done] = key.children, text = note.querySelector('span'), help = text.textContent;
+  let timer;
+  const show = (copied, words) => {
+    if ((done.getAttribute('aria-hidden') !== 'true') !== copied) { ask.setAttribute('aria-hidden', copied); done.setAttribute('aria-hidden', !copied); rise(copied ? done : ask); }
+    if (text.textContent !== words) { text.textContent = words; rise(text); }
+  };
+  key.addEventListener('click', async () => {
+    clearTimeout(timer);
+    try { await navigator.clipboard.writeText(field.value); show(true, 'On your clipboard'); timer = setTimeout(show, 3000, false, help); }
+    catch { show(false, 'Your browser did not allow it. The link is selected: copy it yourself'); field.focus(); field.select(); }
+  });
+}
+```
+
 ## Signal
 
 - A sunk well of 80 px, with the button 8 px inside it (64 px). The button is the accent, top to bottom, with a 1 px highlight and a thin dark edge below. The icon is in `--color-on-accent`.
@@ -105,3 +148,4 @@ From the table in `sound-and-touch.md`: primary action for primary, dark key and
 - A round key without an `aria-label`.
 - A spinner without a label that says what is happening, or a button that changes width while it works.
 - The accent on a secondary button "for emphasis".
+- "Copied" before it is.
