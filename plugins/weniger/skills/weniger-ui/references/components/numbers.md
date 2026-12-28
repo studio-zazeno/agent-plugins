@@ -30,7 +30,7 @@ A number the user knows exactly, such as a price, is a text field (`fields.md`).
 ```
 
 ```css
-.wg-slider{ display:grid; color:var(--color-fg); font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }
+.wg-slider{ display:grid; width:100%; color:var(--color-fg); font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }
 .wg-slider-head{ display:flex; justify-content:space-between; gap:var(--space-4) }
 .wg-slider-head output{ font-variant-numeric:tabular-nums }
 .wg-slider-rail{ position:relative; height:44px; container-type:inline-size }

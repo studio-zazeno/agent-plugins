@@ -10,13 +10,13 @@ Part of Weniger UI. Read it with `controls.md` when the work touches a button. F
 | Round key | One step: plus, minus, next, close. | A 44 px circle, raised, an icon only. |
 | Signal | A single action that starts something, shown as the focus of a tile. | A round accent button set in a sunk well. |
 
-The accent marks one action per view (principle 14): the primary or a signal, never both side by side.
+The accent marks one action per view (principle 14): the primary or a signal. If a view has both, the signal is in ink.
 
 ## Primary
 
 - 44 px high, `--radius-pill`. Padding `--space-4` on the side of the label and `--space-3` on the side of the icon, with `--space-2` between them. The icon sits in an 18 px box.
 - Accent surface, a touch lighter at the top, with a 1 px highlight on top and one soft shadow below. Label and icon in `--color-on-accent`: dark on the starter's orange, not white (see `tokens.md`).
-- An action that takes time shows it on the button itself: "Send", then "Sending" with a spinner in place of the icon, then "Sent" with a check in place of the spinner. A lamp that confirms it sits beside the button, never in it (principle 3). Each new label rises in (see *Labels* in `controls.md`). The button keeps its width.
+- An action that takes time shows it on the button itself (*A key that works for a while*). A lamp that confirms it sits beside the button, never in it (principle 3). Each new label rises in (see *Labels* in `controls.md`). The button keeps its width.
 
 ## Dark key
 
@@ -111,9 +111,10 @@ Keys side by side stand in a row, which keeps them apart and lets them wrap:
 ```css
 .wg-copy-row{ display:flex; gap:var(--space-2) }
 .wg-copy-row .wg-input{ flex:1; min-width:0 }
-.wg-copy{ display:inline-grid; border-radius:var(--radius-key) }
-.wg-copy > span{ grid-area:1 / 1; display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2) }
-.wg-copy > [aria-hidden="true"]{ visibility:hidden }
+.wg-copy{ border-radius:var(--radius-key) }
+:is(.wg-copy, .wg-works){ display:inline-grid }
+:is(.wg-copy, .wg-works) > span{ grid-area:1 / 1; display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2) }
+:is(.wg-copy, .wg-works) > [aria-hidden="true"]{ visibility:hidden }
 ```
 
 ```js
@@ -133,11 +134,72 @@ function copies(key, field, note){
 }
 ```
 
+## A key that works for a while
+
+- Any key whose action takes time: "Send", then "Sending" with a spinner, then "Sent" with a check, and after 3 seconds "Send" again. The words lie in the same place, so the key keeps its width.
+- While it works a second press does nothing. It does not look disabled: it is busy.
+- **When it fails** the first word comes back and a line beside the key, with a lamp in the accent (*Status* in `tables.md`), says what helps: "Not sent. Check your connection and try again".
+
+```html
+<button type="button" class="wg-primary wg-works" id="send"><span>Send invoice</span><span aria-hidden="true"><svg class="wg-icon wg-spinner" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5A4.5 4.5 0 1 1 1.5 6"/></svg>Sending</span><span aria-hidden="true"><svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.6-5.6"/></svg>Sent</span></button>
+<p class="wg-field-note" role="status"><span></span></p>
+```
+
+```css
+.wg-field-note[role="status"]{ min-height:var(--leading-label) }
+.wg-spinner{ animation:wg-turn 1s linear infinite }
+@keyframes wg-turn{ to{ rotate:360deg } }
+@media (prefers-reduced-motion: reduce){ .wg-spinner{ animation:none } }
+```
+
+```js
+// task: does the work and gives a promise; failed: the words when it goes wrong; note: the line beside the key. rise() is in motion.md
+function works(key, task, { note, failed }){
+  const [ask, busy, done] = key.children, text = note.querySelector('span');
+  let now = ask;
+  const lamp = on => { note.classList.toggle('wg-status', on); if (on) note.dataset.status = 'attention'; else delete note.dataset.status; };
+  const show = el => { now.setAttribute('aria-hidden', true); el.removeAttribute('aria-hidden'); now = el; rise(el); };
+  key.addEventListener('click', async () => {
+    if (now !== ask || key.getAttribute('aria-disabled') === 'true') return;
+    lamp(false); text.textContent = ''; show(busy);
+    try { await task(); show(done); setTimeout(show, 3000, ask); }
+    catch { show(ask); lamp(true); text.textContent = failed; rise(text); }
+  });
+}
+```
+
 ## Signal
 
 - A sunk well of 80 px, with the button 8 px inside it (64 px). The button is the accent, top to bottom, with a 1 px highlight and a thin dark edge below. The icon is in `--color-on-accent`.
+- On a view that already has its primary, such as a start key beside a form, it is the same button in ink: `wg-signal wg-signal-ink`.
 - When pressed it sinks to 0.92 of its size and springs back, and a ring in the accent spreads once into the well.
-- A short label below it says what happens or what just happened.
+- A short label below it (`wg-label` from `switches.md`) says what happens or what just happened. The button has the same words in its `aria-label`.
+
+```html
+<div class="wg-signal-stand">
+  <button type="button" class="wg-signal" aria-label="Start the timer"><svg class="wg-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5v11l8.5-5.5z"/></svg></button>
+  <span class="wg-label" aria-hidden="true">Start the timer</span>
+</div>
+```
+
+```css
+.wg-signal-stand{ display:grid; justify-items:center; gap:var(--space-2) }
+.wg-signal{ position:relative; isolation:isolate; flex:none; display:grid; place-items:center; width:80px; height:80px; padding:0; border:0; border-radius:50%; cursor:pointer;
+  color:var(--color-on-accent); background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)); box-shadow:var(--shadow-sunk) }
+.wg-signal::before, .wg-signal::after{ content:""; position:absolute; z-index:-1; inset:8px; border-radius:50% }
+.wg-signal::before{ background:linear-gradient(180deg,color-mix(in srgb, var(--color-accent) 90%, var(--color-raise-a)),var(--color-accent));
+  box-shadow:inset 0 -1px 0 color-mix(in srgb, var(--color-ink-b) 30%, transparent), var(--shadow-ink) }
+.wg-signal::before, .wg-signal > .wg-icon{ transition:scale var(--duration-spring) var(--ease-spring) }
+.wg-signal::after{ box-sizing:border-box; border:2px solid var(--color-accent); opacity:0; scale:1.25; transition:scale var(--duration-travel) var(--ease-travel), opacity var(--duration-travel) }
+.wg-signal:active::before, .wg-signal:active > .wg-icon{ scale:.92; transition:scale var(--duration-press) }
+.wg-signal:active::after{ opacity:1; scale:1; transition:none }
+.wg-signal-ink{ color:var(--color-on-ink) }
+.wg-signal-ink::before{ background:linear-gradient(180deg,var(--color-ink-a),var(--color-ink-b)); box-shadow:var(--shadow-ink) }
+.wg-signal-ink::after{ border-color:var(--color-mu) }
+.wg-signal:is(:disabled, [aria-disabled="true"]){ cursor:default; color:var(--color-mu) }
+.wg-signal:is(:disabled, [aria-disabled="true"])::before{ scale:none; background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); box-shadow:inset 0 0 0 1px var(--color-line) }
+.wg-signal:is(:disabled, [aria-disabled="true"])::after{ content:none }
+```
 
 ## Voice
 
@@ -145,7 +207,7 @@ From the table in `sound-and-touch.md`: primary action for primary, dark key and
 
 ## Never
 
-- Two primary buttons, or a primary next to a signal.
+- Two primary buttons, or a primary next to a signal in the accent.
 - White text on the starter's orange: it fails contrast. On another accent, take dark or white, whichever reaches 4.5:1.
 - A press that only changes colour.
 - A round key without an `aria-label`.

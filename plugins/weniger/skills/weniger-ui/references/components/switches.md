@@ -9,7 +9,7 @@ Part of Weniger UI. Read it with `controls.md` when the work touches an on/off s
 
 ## Toggle row
 
-- The row is one `<button>` with `aria-pressed`. If the site already has a correct `role="switch"` with `aria-checked`, keep that. On the left the label (text style) with a short note under it (label style); on the right the switch. The whole row is the hit area, so the small switch never has to be.
+- The row is one `<button>` with `aria-pressed`. If the site already has a correct `role="switch"` with `aria-checked`, keep that. On the left the label (text style) with a short note under it (label style), which makes the row 64 px high; on the right the switch. The whole row is the hit area, so the small switch never has to be.
 - The switch: a sunk track of 40 × 24 px, `--radius-key`, with a raised thumb of 20 px, 2 px inside it (2 px less radius: concentric).
 - **On:** the thumb travels to the right, and a green fill fades into the track (`--duration-fade`). The position says on; the green only confirms it (principle 3).
 - **Moving:** the thumb eases with `--ease-travel` in `--duration-travel` and never overshoots, because it lives in a track (principle 17).
@@ -31,6 +31,7 @@ Part of Weniger UI. Read it with `controls.md` when the work touches an on/off s
   display:flex; align-items:center; justify-content:space-between; gap:var(--space-2);
   width:100%; min-height:44px; text-align:left;
   font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }
+.wg-toggle:has(.wg-label){ min-height:64px }
 .wg-toggle + .wg-toggle{ border-top:1px solid var(--color-line) }
 .wg-toggle-text{ display:flex; flex-direction:column }
 .wg-text{ font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }

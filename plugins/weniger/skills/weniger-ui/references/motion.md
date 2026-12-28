@@ -14,7 +14,7 @@ The durations and curves are in `tokens.md`: `press` for a press, `fade` for a c
 @media (prefers-reduced-motion: reduce){
   :root{ --duration-travel:.01ms; --duration-spring:.01ms; --duration-fade:120ms; }
   *,*::before,*::after{ animation-iteration-count:1!important; scroll-behavior:auto!important; }
-  .spinner{ animation:none!important; }
+  .wg-spinner{ animation:none!important; }
 }
 ```
 

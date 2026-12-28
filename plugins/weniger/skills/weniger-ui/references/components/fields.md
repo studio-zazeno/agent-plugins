@@ -56,7 +56,7 @@ The text of a note goes in one `<span>`, so a link in it stays in its sentence.
 .wg-field-note a{ color:var(--color-fg) }
 .wg-affix{ position:relative }
 .wg-affix > span{ position:absolute; left:var(--space-3); top:0; display:grid; align-items:center; height:44px; color:var(--color-mu);
-  font-family:var(--font-reading); font-size:var(--text-reading) }
+  font-family:var(--font-reading); font-size:var(--text-reading); line-height:var(--leading-reading); font-weight:var(--weight-reading) }
 .wg-affix .wg-input{ padding-left:var(--space-8) }
 .wg-input::placeholder{ color:var(--color-mu); opacity:1 }
 textarea.wg-input{ height:auto; min-height:88px; padding:var(--space-2) var(--space-3); resize:vertical }
@@ -130,7 +130,7 @@ function codeField(input, check, { help, wrong, right }){
     if (input.value.length < wells.length) return;
     input.readOnly = true;
     const good = await check(input.value);
-    if (good) { input.readOnly = false; lamp(true); say(right); return; }
+    if (good) { lamp(true); say(right); return; } // it stays read-only: this is done
     input.setAttribute('aria-invalid', true); say(wrong);
     if (!calm.matches) await box.animate([0, -7, 6, -4, 2, 0].map(x => ({ transform: 'translateX(' + x + 'px)' })), { duration: 380, easing: 'ease-out' }).finished;
     await new Promise(r => setTimeout(r, 200)); // time to see what was typed

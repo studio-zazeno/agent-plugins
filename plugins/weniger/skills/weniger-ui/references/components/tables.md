@@ -12,6 +12,7 @@ If nobody compares the columns, make it a list.
 ## Table
 
 - A real `<table>` with a `<caption>` (it may be hidden from sight) and `<th scope="col">`.
+- A title above it is a heading in the same frame; it lines up with the first column.
 - It lies on a tile: `rest`, `--radius-tile`, no shadow. Hairlines in `--color-line` between the rows only: no lines between columns, no stripes, no box around a cell.
 - Column heads in `label` and `--color-mu`, in sentence case. Cells in `text`; the name of the row in `--color-fg`, the rest may be `--color-mu`.
 - Rows at least 44 px. The first and the last cell keep the padding of the tile, so the text lines up with what is above it.
@@ -47,8 +48,9 @@ If nobody compares the columns, make it a list.
 ```
 
 ```css
-.wg-table-frame{ container-type:inline-size; overflow-x:auto; border-radius:var(--radius-tile);
+.wg-table-frame{ box-sizing:border-box; width:100%; container-type:inline-size; overflow-x:auto; border-radius:var(--radius-tile);
   background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); padding:var(--space-3) 0 }
+.wg-table-frame > :is(h2, h3){ margin:0; padding:var(--space-3) var(--space-6) var(--space-1) }
 .wg-table{ width:100%; border-collapse:collapse; text-align:left;
   font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }
 .wg-table th, .wg-table td{ height:44px; padding:0 var(--space-3); font-weight:inherit; white-space:nowrap }
@@ -71,6 +73,7 @@ If nobody compares the columns, make it a list.
 .wg-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 @container (max-width: 480px){
   .wg-minor{ display:none }
+  .wg-table-frame > :is(h2, h3){ padding-left:var(--space-4); padding-right:var(--space-4) }
   .wg-table th, .wg-table td{ padding:0 var(--space-2) }
   .wg-table th[scope="row"]{ white-space:normal }
   .wg-table tr > :first-child{ padding-left:var(--space-4) }
@@ -85,8 +88,8 @@ A status is a word with a small lamp in front of it. The word says it; the lamp 
 
 | The status | Lamp |
 |---|---|
-| Done, paid, running | filled, `--color-ok` |
-| Needs someone: overdue, failed | filled, `--color-accent`, and the word in `--color-fg` |
+| Done, paid, on | filled, `--color-ok` |
+| Live now, such as a timer that runs; or needs someone: overdue, failed | filled, `--color-accent`, and the word in `--color-fg` |
 | Waiting, draft, off | an open ring in `--color-mu` |
 
 Nothing else in the row takes the accent: ten overdue rows are ten lamps, not ten orange rows. The same lamp serves outside a table, in a message or beside a file. If `DESIGN.md` names a colour for errors or warnings, use that for the lamp.
