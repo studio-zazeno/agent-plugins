@@ -54,6 +54,7 @@ The families in `references/components/`:
 | `accordion.md` | rows that fold open |
 | `overlays.md` | dialog, drawer, menu that opens, message, undo in the same place |
 | `pickers.md` | date field, calendar, upload |
+| `assistant.md` | chat, steps, sources, approval, change, stopped or failed: for an assistant or agent |
 
 A family without a file follows `controls.md` and the principles. If a reference is missing, say so in the report and go on with the principles in this file.
 
