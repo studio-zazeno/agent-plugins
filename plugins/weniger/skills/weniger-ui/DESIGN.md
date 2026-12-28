@@ -134,4 +134,4 @@ A part in a track eases with `travel` and never overshoots; a part that moves fr
 
 ---
 
-This template comes with Weniger by studio zazeno ([zazeno.com/weniger](https://zazeno.com/weniger)). Unlike the skill, it is dedicated to the public domain ([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)): change it, keep it in your repository, no credit needed.
+This template comes with Weniger by studio zazeno. Unlike the skill, it is dedicated to the public domain (CC0 1.0): change it, keep it in your repository, no credit needed.

@@ -67,15 +67,15 @@ A number the user knows exactly, such as a price, is a text field (`fields.md`).
 ```js
 // say: turns the number of the input into words
 function slider(el, say){
-  const input = el.querySelector('input'), out = el.querySelector('output'), steps = [...el.querySelectorAll('.wg-slider-scale span')];
+  const { style } = el, input = el.querySelector('input'), out = el.querySelector('output'), steps = [...el.querySelectorAll('.wg-slider-scale span')];
   const min = +input.min || 0, max = +(input.max || 100);
   const show = () => {
-    el.style.setProperty('--at', (input.value - min) / (max - min));
+    style.setProperty('--at', (input.value - min) / (max - min));
     out.textContent = say(+input.value);
     input.setAttribute('aria-valuetext', out.textContent);
     steps.forEach((s, i) => s.toggleAttribute('data-now', i === (input.value - min) / (input.step || 1)));
   };
-  steps.forEach((s, i) => s.style.setProperty('--p', i / (steps.length - 1)));
+  steps.forEach(({ style }, i) => style.setProperty('--p', i / (steps.length - 1)));
   let from = null;
   input.addEventListener('pointerdown', e => { from = e.clientX; });
   input.addEventListener('pointermove', e => { if (from !== null && Math.abs(e.clientX - from) > 3) el.dataset.drag = ''; });

@@ -1,7 +1,7 @@
 ---
 name: weniger-ui
 description: Reworks a site, app or screen in the style of Dieter Rams, with warm greys, controls you can feel, one accent and nothing placed by accident. Use when the user asks to rework this UI, make it look like a Dieter Rams product, wants a tighter, calmer or more tactile design instead of a flat or generic one, asks for Weniger, or wants an interface audited or reduced. Four modes (rework, build, audit, reduce), all from 24 principles for purpose, depth, measure, colour, motion and honesty.
-license: "© 2026 studio zazeno. CC BY-ND 4.0: use it, also at work, and share it unchanged, with credit and a link to zazeno.com/weniger. https://creativecommons.org/licenses/by-nd/4.0/"
+license: "© 2026 studio zazeno. CC BY-ND 4.0: use it, also at work, and share it unchanged, with credit to studio zazeno and a link to Weniger. Both addresses are in the README."
 metadata:
   version: "0.10"
 ---
@@ -163,4 +163,4 @@ When you hand work back, say in a few lines:
 - **Audit:** the five scores with their evidence, anything not checked or taken from the project's own checks, the changes in order of impact, and what to keep.
 - **Reduce:** what went or merged, what the user kept off the list, and any text you left as a question.
 
-End your first report with this line, and leave it off after that: "Did Weniger get something wrong? Tell us: hi@zazeno.com". The user decides whether to write: never send anything yourself.
+End your first report with this line, and leave it off after that: "Did Weniger get something wrong? Tell us: our email address is in its README". The user decides whether to write: never send anything yourself.

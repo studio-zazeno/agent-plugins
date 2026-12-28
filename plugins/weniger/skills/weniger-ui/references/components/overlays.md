@@ -148,12 +148,13 @@ function drawerCloses(panel){
 // Places what opens against its key, keeps aria-expanded right and gives the focus back.
 // first: the part that gets the focus when it opens.
 function opens(key, pop, first){
+  const { style } = pop;
   const place = () => {
     const k = key.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, W = document.documentElement.clientWidth, H = innerHeight;
     const x = k.left + w <= W - 8 ? k.left : k.right - w;
     const y = k.bottom + 4 + h <= H - 8 ? k.bottom + 4 : k.y - 4 - h;
-    pop.style.setProperty('left', Math.max(8, Math.min(x, W - w - 8)) + 'px');
-    pop.style.setProperty('top', Math.max(8, Math.min(y, H - h - 8)) + 'px');
+    style.setProperty('left', Math.max(8, Math.min(x, W - w - 8)) + 'px');
+    style.setProperty('top', Math.max(8, Math.min(y, H - h - 8)) + 'px');
   };
   pop.addEventListener('toggle', e => {
     const open = e.newState === 'open';

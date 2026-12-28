@@ -114,8 +114,8 @@ function follow(log, newest){
   const letGo = () => { if (log.scrollHeight > log.clientHeight) on = false; };
   log.addEventListener('wheel', e => { if (e.deltaY < 0) letGo(); }, { passive: true });
   log.addEventListener('touchmove', letGo, { passive: true });
-  log.addEventListener('keydown', e => { if (e.target === log && ['ArrowUp', 'PageUp', 'Home'].includes(e.key)) letGo(); });
-  log.addEventListener('pointerdown', e => { if (e.target === log || e.target.closest('summary, .wg-ref')) letGo(); });
+  log.addEventListener('keydown', ({ target, key }) => { if (target === log && ['ArrowUp', 'PageUp', 'Home'].includes(key)) letGo(); });
+  log.addEventListener('pointerdown', ({ target }) => { if (target === log || target.closest('summary, .wg-ref')) letGo(); });
   log.addEventListener('scroll', seen);
   new ResizeObserver(() => on ? go() : seen()).observe(log.firstElementChild);
   const down = () => { on = true; newest.hidden = true; go(); };
@@ -207,17 +207,17 @@ function sources(answer, fold){
   let on = null;
   const mark = id => { on = id; refs.forEach(r => r.setAttribute('aria-expanded', r.dataset.source === id)); rows.forEach(r => r.toggleAttribute('data-on', r.dataset.source === id)); };
   refs.forEach(r => r.addEventListener('click', () => {
-    const id = r.dataset.source, same = on === id; mark(same ? null : id); fold.open = !same;
+    const id = r.dataset.source, same = on === id; mark(same ? null : id); fold.toggleAttribute('open', !same);
     if (!same) setTimeout(() => rows.find(x => x.dataset.source === id)?.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' }), ms('--duration-travel'));
   }));
-  fold.addEventListener('toggle', () => { if (!fold.open) mark(null); });
+  fold.addEventListener('toggle', () => { if (!fold.hasAttribute('open')) mark(null); });
 }
 ```
 
 ## Approval
 
 - Only before something that cannot be undone or that leaves the product: a mail, a payment, a deletion. What can be undone, the assistant does, and says so with an "Undo" (`overlays.md`). Asking for everything teaches people to press yes.
-- It shows exactly what happens: to whom, about what, and the full text that goes out. That text is a field, so it can be changed here.
+- It shows exactly what happens: to whom, with the full email address and not only the name, about what, and the full text that goes out. That text is a field, so it can be changed here.
 - The orange lamp and "Waits for you". Nothing is chosen beforehand and no clock runs.
 - Two keys that name what they do: "Send reminder" and "Don't send". The key that goes on is the primary, if the view has no other: it is the one thing that waits. If it deletes something, or the accent is taken, it is a dark key, as in a dialog.
 - No "Always allow" beside it. That is a setting, and it belongs with the settings.
@@ -226,7 +226,7 @@ function sources(answer, fold){
 ```html
 <div class="wg-ask" role="group" aria-label="Reminder, waits for your answer">
   <span class="wg-status" data-status="attention">Waits for you</span>
-  <dl class="wg-ask-to"><dt>Mail to</dt><dd>Studio Vos, billing@studiovos.example</dd><dt>About</dt><dd>Invoice 0142, €1,240.00</dd></dl>
+  <dl class="wg-ask-to"><dt>Mail to</dt><dd>Studio Vos, the full email address</dd><dt>About</dt><dd>Invoice 0142, €1,240.00</dd></dl>
   <div class="wg-field"><label class="wg-field-label" for="mail">Text</label><textarea class="wg-input" id="mail">Hi Eva, invoice 0142 was due on 12 May. Could you have a look?</textarea></div>
   <div class="wg-ask-keys"><button type="button" class="wg-key">Don’t send</button><button type="button" class="wg-primary">Send reminder</button></div>
 </div>

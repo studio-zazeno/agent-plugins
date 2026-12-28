@@ -19,7 +19,7 @@ Ask your agent for one of four things:
 - **It never overwrites your `DESIGN.md`.** Without one, it offers a template and adds it only when you agree.
 - **It asks for a second look.** After a rework or a build, a fresh reviewer that did not see the work scores the page, where your agent can call one in. What scores too low is fixed, at most three times.
 - **It says what it did not check.** If your project already passed its own design check, Weniger relies on that for colours, sizes and contrast, and names it in the report.
-- **It sends nothing.** The plugin is one skill: text files your own agent reads. Nothing in it runs by itself, and there is no server. The first report ends with our email address, for you to use or not.
+- **It sends nothing.** The plugin is one skill: text files your own agent reads. Nothing in it runs by itself, and there is no server. The first report says where to find our email address, for you to use or not.
 
 ## If something goes wrong
 

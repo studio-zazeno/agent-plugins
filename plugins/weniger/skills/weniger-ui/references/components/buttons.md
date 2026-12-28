@@ -94,17 +94,17 @@ Keys side by side stand in a row, which keeps them apart and lets them wrap:
 
 - The key says "Copy". The check and "Copied" come only when the text really is on the clipboard, and go after 3 seconds.
 - Both labels lie in the same place, so the key keeps its width.
-- If the browser refuses, the key stays as it is, the text itself is selected, and a line under it says so: "Your browser did not allow it. The link is selected: copy it yourself".
+- If the browser refuses, the key stays as it is, the text itself is selected, and a line under it says so: "Your browser did not allow it. The text is selected: copy it yourself".
 - The text stands beside it in a field that is `readonly`, so it can also be copied by hand.
 
 ```html
 <div class="wg-field">
-  <label class="wg-field-label" for="link">Link for the client</label>
+  <label class="wg-field-label" for="ref">Payment reference</label>
   <div class="wg-copy-row">
-    <input class="wg-input" id="link" readonly value="penn.example/i/0142" aria-describedby="link-note">
+    <input class="wg-input" id="ref" readonly value="0142 8830 2617" aria-describedby="ref-note">
     <button type="button" class="wg-key wg-copy"><span>Copy</span><span aria-hidden="true"><svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.6-5.6"/></svg>Copied</span></button>
   </div>
-  <p class="wg-field-note" id="link-note" role="status"><span>Anyone with the link can pay</span></p>
+  <p class="wg-field-note" id="ref-note" role="status"><span>Goes with the payment, so it finds its invoice</span></p>
 </div>
 ```
 
@@ -129,7 +129,7 @@ function copies(key, field, note){
   key.addEventListener('click', async () => {
     clearTimeout(timer);
     try { await navigator.clipboard.writeText(field.value); show(true, 'On your clipboard'); timer = setTimeout(show, 3000, false, help); }
-    catch { show(false, 'Your browser did not allow it. The link is selected: copy it yourself'); field.focus(); field.setSelectionRange(0, field.value.length); }
+    catch { show(false, 'Your browser did not allow it. The text is selected: copy it yourself'); field.focus(); field.setSelectionRange(0, field.value.length); }
   });
 }
 ```
