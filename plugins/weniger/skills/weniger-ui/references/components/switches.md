@@ -29,7 +29,9 @@ Part of Weniger UI. Read it with `controls.md` when the work touches an on/off s
 ```css
 .wg-toggle{ border:0; padding:0; background:none; color:inherit; cursor:pointer;
   display:flex; align-items:center; justify-content:space-between; gap:var(--space-2);
-  width:100%; min-height:44px; text-align:left }
+  width:100%; min-height:44px; text-align:left;
+  font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }
+.wg-toggle + .wg-toggle{ border-top:1px solid var(--color-line) }
 .wg-toggle-text{ display:flex; flex-direction:column }
 .wg-text{ font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }
 .wg-label{ font-family:var(--font-label); font-size:var(--text-label); line-height:var(--leading-label); font-weight:var(--weight-label); color:var(--color-mu) }

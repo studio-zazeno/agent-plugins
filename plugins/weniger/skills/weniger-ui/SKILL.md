@@ -73,7 +73,7 @@ On a large site, do steps 1 to 3 and one page, show that, and ask before going t
 
 ### Build
 
-Start at step 2 of rework: tokens, then the component or screen, then the review and the report. If the user's brand needs another accent, ground colour or typeface, change the tokens, and with the user's agreement the same values in the project's `DESIGN.md`. The principles stay.
+Start at step 2 of rework: tokens, then the component or screen (the recipes as they stand, with your words in them; set only what the work asks for), then the review and the report. If the user's brand needs another accent, ground colour or typeface, change the tokens, and with the user's agreement the same values in the project's `DESIGN.md`. The principles stay.
 
 ### Audit
 

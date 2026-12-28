@@ -18,6 +18,7 @@ Part of Weniger UI. Read it with `controls.md` and `fields.md` when the user pic
     <input class="wg-input" id="client" role="combobox" aria-expanded="false" aria-controls="client-list" aria-autocomplete="list" aria-describedby="client-note" autocomplete="off" spellcheck="false">
     <button type="button" tabindex="-1" aria-label="Show all clients"><svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button>
     <div class="wg-combo-list" popover="manual" role="listbox" id="client-list" aria-label="Clients"></div>
+    <template><div role="option"><svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.6-5.6"/></svg><span></span><small></small></div></template>
     <span class="wg-hidden" role="status"></span>
   </div>
   <p class="wg-field-note" id="client-note"><span>Type a name or a city</span></p>
@@ -46,23 +47,29 @@ Part of Weniger UI. Read it with `controls.md` and `fields.md` when the user pic
 ```js
 // options: [name, note] per row; chosen: a name or ''; none: the text when nothing is found; pick: called with the name
 function combobox(el, options, { chosen = '', none, pick }){
-  const input = el.querySelector('input'), key = el.querySelector('button'), list = el.querySelector('[role="listbox"]'), said = el.querySelector('[role="status"]');
+  const input = el.querySelector('input'), arrow = el.querySelector('button'), list = el.querySelector('[role="listbox"]'), said = el.querySelector('[role="status"]');
+  const { style } = list;
+  const blank = el.querySelector('template').content.firstElementChild;
   let rows = [], at = -1;
-  const plain = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  const { compare } = new Intl.Collator(undefined, { sensitivity: 'base' }); // accents and capitals make no difference
+  const starts = (text, q) => compare(text.slice(0, q.length), q) === 0;
   const rank = ([name, note = ''], q) => {
-    const n = plain(name);
-    return n.startsWith(q) ? 0 : n.includes(' ' + q) ? 1 : plain(note).startsWith(q) ? 2 : n.includes(q) ? 3 : 9;
+    if (starts(name, q)) return 0;
+    const inside = Array.from(name, (_, i) => i).filter(i => starts(name.slice(i), q));
+    return inside.some(i => name.charAt(i - 1) === ' ') ? 1 : starts(note, q) ? 2 : inside.length ? 3 : 9;
   };
-  const find = text => {
-    const q = plain(text.trim());
-    return q ? options.filter(o => rank(o, q) < 9).sort((a, b) => rank(a, q) - rank(b, q)) : options;
+  const matching = text => {
+    const q = text.trim().normalize();
+    return q ? [0, 1, 2, 3].flatMap(place => options.filter(o => rank(o, q) === place)) : options;
   };
   const optionId = i => list.getAttribute('id') + '-' + i;
   const isOpen = () => list.matches(':popover-open');
   const place = () => {
     const f = input.getBoundingClientRect(), h = list.offsetHeight, below = innerHeight - f.bottom - 12;
     const y = h <= below || f.y < h + 12 ? f.bottom + 4 : f.y - 4 - h;
-    for (const [side, size] of [['width', f.width], ['left', f.left], ['top', y]]) list.style.setProperty(side, size + 'px');
+    style.setProperty('width', f.width + 'px');
+    style.setProperty('left', f.left + 'px');
+    style.setProperty('top', y + 'px');
   };
   const mark = i => {
     at = i;
@@ -70,13 +77,11 @@ function combobox(el, options, { chosen = '', none, pick }){
     if (i < 0) input.removeAttribute('aria-activedescendant'); else input.setAttribute('aria-activedescendant', optionId(i));
   };
   const draw = text => {
-    rows = find(text);
+    rows = matching(text);
     list.replaceChildren(...Array.from(rows, ([name, note = ''], i) => {
-      const row = document.createElement('div');
+      const row = blank.cloneNode(true);
       row.setAttribute('id', optionId(i));
-      row.setAttribute('role', 'option');
       row.setAttribute('aria-selected', name === chosen);
-      row.innerHTML = '<svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 6.4 5 8.9l4.6-5.6"/></svg><span></span><small></small>';
       row.children[1].textContent = name;
       row.children[2].textContent = note;
       return row;
@@ -88,7 +93,7 @@ function combobox(el, options, { chosen = '', none, pick }){
     draw(text);
     if (!isOpen()) { list.showPopover(); input.setAttribute('aria-expanded', true); addEventListener('scroll', place, true); addEventListener('resize', place); }
     place();
-    mark(text.trim() ? (rows.length ? 0 : -1) : rows.findIndex(r => r[0] === chosen));
+    mark(text.trim() ? (rows.length ? 0 : -1) : rows.findIndex(([name]) => name === chosen));
   };
   const close = () => {
     if (!isOpen()) return;
@@ -96,7 +101,7 @@ function combobox(el, options, { chosen = '', none, pick }){
     removeEventListener('scroll', place, true); removeEventListener('resize', place);
   };
   const selectAll = () => input.setSelectionRange(0, input.value.length);
-  const take = i => { chosen = input.value = rows[i][0]; close(); selectAll(); pick?.(chosen); };
+  const take = i => { const [name] = rows[i]; chosen = input.value = name; close(); selectAll(); pick?.(chosen); };
   const all = () => { input.focus(); selectAll(); open(''); };
   input.value = chosen;
   input.addEventListener('pointerdown', () => { if (!isOpen()) input.setSelectionRange(0, 0); }); // a press on selected text would undo the selection the click makes
@@ -109,14 +114,18 @@ function combobox(el, options, { chosen = '', none, pick }){
     else if (e.key === 'Enter' && isOpen()) { e.preventDefault(); if (at >= 0) take(at); }
     else if (e.key === 'Escape' && isOpen()) { e.preventDefault(); close(); input.value = chosen; selectAll(); }
   });
-  key.addEventListener('pointerdown', e => { e.preventDefault(); if (isOpen()) close(); else all(); });
-  key.addEventListener('click', e => { if (!e.detail && !isOpen()) all(); }); // a screen reader presses without a pointer
+  arrow.addEventListener('pointerdown', e => { e.preventDefault(); if (isOpen()) close(); else all(); });
+  arrow.addEventListener('click', e => { if (!e.detail && !isOpen()) all(); }); // a screen reader presses without a pointer
   list.addEventListener('pointerdown', e => e.preventDefault()); // the focus stays in the field
   list.addEventListener('pointermove', e => { const row = e.target.closest('[role="option"]'), i = row ? [...list.children].indexOf(row) : -1; if (row && i !== at && e.pointerType === 'mouse') mark(i); });
   list.addEventListener('click', e => { const row = e.target.closest('[role="option"]'); if (row) take([...list.children].indexOf(row)); });
 }
 
-combobox(document.querySelector('.wg-combo'), [['Studio Maas', 'Maastricht'], ['Studio Vos', 'Amsterdam'], ['Zeil en Mast', 'Lelystad']], { chosen: 'Studio Vos', none: text => 'No client or city with “' + text + '”' });
+combobox(document.querySelector('.wg-combo'), [
+  ['Studio Maas', 'Maastricht'],
+  ['Studio Vos', 'Amsterdam'],
+  ['Zeil en Mast', 'Lelystad']
+], { chosen: 'Studio Vos', none: text => 'No client or city with “' + text + '”' });
 ```
 
 ## Voice

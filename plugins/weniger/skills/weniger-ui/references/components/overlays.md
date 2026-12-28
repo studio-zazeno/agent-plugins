@@ -43,7 +43,6 @@ First ask if it has to lie on top. A form fits on the page, a detail in the row 
 .wg-dialog h2{ margin:0; font-family:var(--font-heading); font-size:var(--text-heading); line-height:var(--leading-heading); font-weight:var(--weight-heading) }
 .wg-dialog p{ margin:var(--space-2) 0 0; font-family:var(--font-reading); font-size:var(--text-reading); line-height:var(--leading-reading); font-weight:var(--weight-reading) }
 .wg-dialog-actions{ display:flex; justify-content:flex-end; gap:var(--space-2); margin-top:var(--space-6) }
-.wg-dialog-actions .wg-dark-key{ padding:0 var(--space-4) }
 @media (max-width: 480px){ .wg-dialog-actions{ flex-direction:column-reverse } .wg-dialog-actions button{ justify-content:center } }
 ```
 
@@ -84,7 +83,6 @@ The keys are in `buttons.md`.
 .wg-drawer-head h2{ margin:0; outline:0; font-family:var(--font-heading); font-size:var(--text-heading); line-height:var(--leading-heading); font-weight:var(--weight-heading) }
 .wg-drawer-body{ flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:var(--space-2) var(--space-6) var(--space-6) }
 .wg-drawer-foot{ display:flex; justify-content:flex-end; gap:var(--space-2); padding:var(--space-4) var(--space-6); border-top:1px solid var(--color-line) }
-.wg-drawer-foot .wg-dark-key{ padding:0 var(--space-4) }
 @media (max-width: 600px){
   .wg-drawer{ inset:auto var(--space-2) var(--space-2); width:auto; max-height:calc(100% - var(--space-12)); transform:translateY(calc(100% + var(--space-4))) }
   @starting-style{ .wg-drawer[open]{ transform:translateY(calc(100% + var(--space-4))) } }

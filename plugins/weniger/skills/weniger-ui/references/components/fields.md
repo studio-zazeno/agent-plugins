@@ -46,7 +46,7 @@ The text of a note goes in one `<span>`, so a link in it stays in its sentence.
 
 ```css
 .wg-field{ display:grid; align-content:start; gap:var(--space-2) }
-.wg-field-label, .wg-field-note{ font-family:var(--font-label); font-size:var(--text-label); line-height:var(--leading-label); font-weight:var(--weight-label) }
+.wg-field-label, .wg-field > label:not([class]), .wg-field-note{ font-family:var(--font-label); font-size:var(--text-label); line-height:var(--leading-label); font-weight:var(--weight-label) }
 .wg-field-note{ display:flex; gap:var(--space-1); margin:0; color:var(--color-mu) }
 .wg-icon{ fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none }
 .wg-input{ box-sizing:border-box; width:100%; height:44px; padding:0 var(--space-3);
@@ -99,7 +99,7 @@ function countsDown(input, note, min){
 ```html
 <div class="wg-field">
   <label class="wg-field-label" for="pair">Pairing code</label>
-  <div class="wg-code" style="--digits:4"><input id="pair" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-describedby="pair-note"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
+  <div class="wg-code"><input id="pair" inputmode="numeric" autocomplete="one-time-code" maxlength="4" aria-describedby="pair-note"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
   <p class="wg-field-note" id="pair-note" role="status">
     <svg class="wg-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M8 5v3.5M8 11v.01"/></svg>
     <span>Four digits, on the back of the device</span>
@@ -108,7 +108,7 @@ function countsDown(input, note, min){
 ```
 
 ```css
-.wg-code{ position:relative; display:grid; grid-template-columns:repeat(var(--digits), minmax(0, 48px)); gap:var(--space-2) }
+.wg-code{ position:relative; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0, 48px); justify-content:start; gap:var(--space-2) }
 .wg-code input{ position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0; border:0; opacity:0; cursor:text; font-size:var(--text-reading) }
 .wg-code span{ display:grid; place-items:center; height:56px; border-radius:var(--radius-key); color:var(--color-fg);
   background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)); box-shadow:var(--shadow-sunk);
@@ -145,9 +145,12 @@ function codeField(input, check, { help, wrong, right }){
 Keep the real `<select>`: on a phone it opens the phone's own list. It is raised, because pressing it opens something.
 
 ```html
-<div class="wg-select">
-  <select id="room"><option>Living room</option><option>Kitchen</option></select>
-  <svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+<div class="wg-field">
+  <label class="wg-field-label" for="room">Room</label>
+  <div class="wg-select">
+    <select id="room"><option>Living room</option><option>Kitchen</option></select>
+    <svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+  </div>
 </div>
 ```
 
@@ -167,7 +170,7 @@ Keep the real `<select>`: on a phone it opens the phone's own list. It is raised
 - Chosen, it fills with ink, without an edge, and shows a check or a dot. The shape says it; no accent, no green.
 - Disabled, it has no well: flat, with the edge at 45 percent, so it still shows and is never taken for an empty box. Chosen and disabled, it keeps its check or dot in `--color-mu`.
 - A radio stays round in every style, so it is never taken for a checkbox.
-- A group has a `<fieldset>` with a `<legend>` in `label`. The rows stand under each other. An error of the group is a `wg-field-note` under the rows.
+- A group is a `<fieldset class="wg-group">` with a `<legend>`. The rows stand under each other. An error of the group is a `wg-field-note` under the rows.
 - A box that stands for a list of which some are chosen shows a dash (`indeterminate`).
 - Without a visible text, as in a table row, the label is still 44 by 44 px (`wg-choice-bare`) and the box has an `aria-label`.
 
@@ -231,10 +234,15 @@ Keep the real `<select>`: on a phone it opens the phone's own list. It is raised
 
 ## A form
 
-- One column. Fields stand `--space-6` apart, groups `--space-12`.
+- One column (`wg-form`). Fields stand `--space-6` apart, groups `--space-12`.
 - Mark what is optional, in words: "Phone (optional)". What is required needs no star.
 - One primary action, at the end, under the fields and in line with their left edge.
 - What the user typed stays, also after an error.
+
+```css
+.wg-form{ display:grid; align-content:start; gap:var(--space-6) }
+.wg-form > button{ justify-self:start }
+```
 
 ## Voice
 

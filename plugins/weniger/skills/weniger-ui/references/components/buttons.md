@@ -23,6 +23,7 @@ The accent marks one action per view (principle 14): the primary or a signal, ne
 The primary's shape and behaviour, in ink: `--color-ink-a` to `--color-ink-b`, label in `--color-on-ink`, shadow `--shadow-ink`. Use it where the accent already marks something else in the view, such as a send button inside a tile on a page whose primary action is elsewhere.
 
 ```html
+<button class="wg-primary" type="button">Send invoice</button>
 <button class="wg-dark-key" type="button">
   <svg class="wg-icon" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
     <path d="M6 10V2M2.8 5.2 6 2l3.2 3.2"/>
@@ -32,28 +33,30 @@ The primary's shape and behaviour, in ink: `--color-ink-a` to `--color-ink-b`, l
 ```
 
 ```css
-.wg-dark-key{
+.wg-primary, .wg-dark-key{
   border:0; cursor:pointer;
-  height:44px; padding:0 var(--space-4) 0 var(--space-3); border-radius:var(--radius-pill);
-  display:inline-flex; align-items:center; gap:var(--space-2);
+  height:44px; padding:0 var(--space-4); border-radius:var(--radius-pill);
+  display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2);
   background:linear-gradient(180deg,var(--color-ink-a),var(--color-ink-b));
   color:var(--color-on-ink);
   font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text);
   box-shadow:var(--shadow-ink);
   transition:transform var(--duration-press), box-shadow var(--duration-press), filter var(--duration-fade);
 }
-@media (hover:hover){ .wg-dark-key:hover{ filter:brightness(1.03) } }
-.wg-dark-key:active{ transform:translateY(1px); box-shadow:var(--shadow-sunk) }
+.wg-primary{ color:var(--color-on-accent); background:linear-gradient(180deg,color-mix(in srgb, var(--color-accent) 90%, var(--color-raise-a)),var(--color-accent)) }
+:is(.wg-primary, .wg-dark-key):has(> :where(.wg-icon:first-child)){ padding-left:var(--space-3) }
+@media (hover:hover){ :is(.wg-primary, .wg-dark-key):hover{ filter:brightness(1.03) } }
+:is(.wg-primary, .wg-dark-key):active{ transform:translateY(1px); box-shadow:var(--shadow-sunk) }
 .wg-icon{ fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }
 ```
 
-The primary is the same key with this on top:
+The primary is the same key in the accent, and stands on its own class. Both look right with only a word in them; an icon in front brings its own padding. Disabled, they rest like every key: the rule is under *Round key*.
+
+Keys side by side stand in a row, which keeps them apart and lets them wrap:
 
 ```css
-.wg-primary{ color:var(--color-on-accent); background:linear-gradient(180deg,color-mix(in srgb, var(--color-accent) 90%, var(--color-raise-a)),var(--color-accent)) }
+.wg-actions{ display:flex; flex-wrap:wrap; gap:var(--space-2) }
 ```
-
-Without an icon, both kinds take `--space-4` on both sides.
 
 ## Secondary
 
@@ -83,7 +86,7 @@ Without an icon, both kinds take `--space-4` on both sides.
   background:linear-gradient(180deg,var(--color-raise-a),var(--color-raise-b)); box-shadow:var(--shadow-raise); transition:opacity var(--duration-press) }
 :is(.wg-key, .wg-round):is(:active, [aria-expanded="true"])::before{ opacity:0 }
 :is(.wg-key, .wg-round):active{ transform:translateY(1px) }
-:is(.wg-key, .wg-round):is(:disabled, [aria-disabled="true"]){ cursor:default; transform:none; color:var(--color-mu); background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); box-shadow:inset 0 0 0 1px var(--color-line) }
+:is(.wg-primary, .wg-dark-key, .wg-key, .wg-round):is(:disabled, [aria-disabled="true"]){ cursor:default; transform:none; filter:none; color:var(--color-mu); background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); box-shadow:inset 0 0 0 1px var(--color-line) }
 :is(.wg-key, .wg-round):is(:disabled, [aria-disabled="true"])::before{ content:none }
 ```
 

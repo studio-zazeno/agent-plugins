@@ -41,6 +41,12 @@ Every state must read in greyscale (principle 3). Depth and position carry the s
 
 A label names the function, in sentence case, beside or on the control (principle 2). A control without visible text has an `aria-label` that says the same thing. When a label changes with the state ("Send", "Sending", "Sent"), the new label rises in: from 7 px lower, transparent and slightly blurred, to its place in `--duration-travel` with `--ease-travel`.
 
+## Good with nothing set
+
+A recipe is finished as it stands: its class, its parts and your words are enough, alone and beside the others. Take the example, fill in the words and add nothing the work does not ask for. No size, colour, padding or state of your own; every choice left out is one that cannot go wrong.
+
+A part you make yourself, for a family without a file, follows the same rule: first make it right with only a word in it, then add what this screen needs.
+
 ## Every control
 
 - Is a real `<button>`, `<input>` or `<select>` underneath, so keyboard and screen readers work without extra code.

@@ -228,7 +228,7 @@ function sources(answer, fold){
   <span class="wg-status" data-status="attention">Waits for you</span>
   <dl class="wg-ask-to"><dt>Mail to</dt><dd>Studio Vos, billing@studiovos.example</dd><dt>About</dt><dd>Invoice 0142, €1,240.00</dd></dl>
   <div class="wg-field"><label class="wg-field-label" for="mail">Text</label><textarea class="wg-input" id="mail">Hi Eva, invoice 0142 was due on 12 May. Could you have a look?</textarea></div>
-  <div class="wg-ask-keys"><button type="button" class="wg-key">Don’t send</button><button type="button" class="wg-dark-key wg-primary">Send reminder</button></div>
+  <div class="wg-ask-keys"><button type="button" class="wg-key">Don’t send</button><button type="button" class="wg-primary">Send reminder</button></div>
 </div>
 ```
 
@@ -241,7 +241,6 @@ function sources(answer, fold){
 .wg-ask-to dd{ margin:0; overflow-wrap:anywhere }
 .wg-ask textarea.wg-input{ field-sizing:content; padding:var(--space-3); resize:none }
 .wg-ask-keys{ display:flex; flex-wrap:wrap; justify-content:flex-end; gap:var(--space-2) }
-.wg-ask-keys .wg-dark-key{ padding:0 var(--space-4) }
 .wg-line{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--space-2) var(--space-4); min-height:44px; color:var(--color-fg) }
 .wg-line:focus{ outline:0 }
 ```
