@@ -19,7 +19,7 @@ One rework from start to report, to show the bar. Match the judgement, not the w
 - The heading keeps its words, "Notification settings", in the heading style. The capitals and the gear go: size and weight carry a heading, and the gear repeats what the words say (principles 1, 2, 10).
 - The four row icons go. Each repeated what the label already said (principle 1).
 - Row spacing becomes 12 px (`--space-3`) everywhere, rows 44 px high (principle 9). A hairline divides the rows (principle 12).
-- The toggles become a sunk track with a raised thumb. On means the thumb sits right and the track fills with the green of `--color-ok`, which confirms it. In greyscale the position alone still says on or off (principles 3, 5, 14). The thumb eases without overshoot (principle 17).
+- The toggles become a sunk track with a raised thumb. On means the thumb sits right and the track fills with the green of `--color-ok-fill`, which confirms it. In greyscale the position alone still says on or off (principles 3, 5, 14). The thumb eases without overshoot (principle 17).
 - "Save changes" becomes the one raised button with the accent; "Cancel" becomes a quiet text button. The gradient goes (principles 4, 14, Never).
 
 **Left alone.** The words of the heading and the labels, the order of the rows, what Save and Cancel do.

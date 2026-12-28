@@ -7,7 +7,7 @@ Every colour, text size, radius, space, shadow and motion value has a name, for 
 - **From file to code.** A name in `DESIGN.md` gets the prefix of its group: `colors` → `--color-`, `typography` → `--text-` (size), `--leading-`, `--weight-` and `--font-`, `rounded` → `--radius-`, `spacing` → `--space-`, `motion` → `--duration-` and `--ease-`. Shadows are in the table under *Elevation & Depth* and keep their name.
 - **The brand.** Keep the site's brand accent as `--color-accent` if it has one; otherwise use the starter's orange. If the project's `DESIGN.md` names an accent, that one wins. A new accent needs its own `--color-on-accent` (dark or white, whichever reaches 4.5:1) and `--color-accent-ink` (a deeper tone in light, a lighter one in dark). If the brand needs another ground colour, change the ground and the three levels together, so the steps between them stay the same.
 - **One truth.** If the project has a `DESIGN.md` with values, change a value there and in the code in the same go, after the user agrees to the change in the file.
-- **A name that is missing.** If the project's `DESIGN.md` lacks a value a component needs, such as `shadow-ink`, `spring` or a dark `on-ink`, choose one that fits that file, never Weniger's own, and name it in the report.
+- **A name that is missing.** If the project's `DESIGN.md` lacks a value a component needs, such as `shadow-ink`, `spring`, `ok-fill` or a dark `on-ink`, choose one that fits that file, never Weniger's own, and name it in the report.
 - **Older names.** A project built with an earlier Weniger has `--accent`, `--sh-raise`, `--r-key`, `--t-travel` or `--soft`. Keep the names it has and use them where the references say the new ones. Rename only when the user asks.
 
 ## Token starter
@@ -27,6 +27,8 @@ Every colour, text size, radius, space, shadow and motion value has a name, for 
   --color-on-accent:#161614;
   --color-accent-ink:#B8400E;
   --color-ok:#4FA36A;
+  --color-ok-fill:#4FA36A;
+  --color-thumb-a:#FFFFFF; --color-thumb-b:#F6F4EE;
   --color-ink-a:#2A2A27; --color-ink-b:#141413;
   --color-on-ink:#F3F1EB;
   /* text */
@@ -59,7 +61,10 @@ Every colour, text size, radius, space, shadow and motion value has a name, for 
   --color-mu:#A6A39A;
   --color-line:rgba(255,255,255,.08);
   --color-accent-ink:#F47A40;
-  --color-ink-a:#4A4944; --color-ink-b:#363532;
+  --color-ok-fill:#3B7F52;
+  --color-thumb-a:#F3F1EB; --color-thumb-b:#DDDAD2;
+  --color-ink-a:#F3F1EB; --color-ink-b:#DDDAD2;
+  --color-on-ink:#161614;
   --shadow-raise:inset 0 1px 0 rgba(255,255,255,.14), 0 0 0 1px rgba(0,0,0,.4), 0 1px 2px rgba(0,0,0,.35), 0 5px 9px -5px rgba(0,0,0,.7);
   --shadow-sunk:inset 0 1px 2px rgba(0,0,0,.7), 0 1px 0 rgba(255,255,255,.06);
   --shadow-ink:inset 0 1px 0 rgba(255,255,255,.16), 0 8px 14px -8px rgba(0,0,0,.7);

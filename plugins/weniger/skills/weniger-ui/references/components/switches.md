@@ -11,7 +11,7 @@ Part of Weniger UI. Read it with `controls.md` when the work touches an on/off s
 
 - The row is one `<button>` with `aria-pressed`. If the site already has a correct `role="switch"` with `aria-checked`, keep that. On the left the label (text style) with a short note under it (label style), which makes the row 64 px high; on the right the switch. The whole row is the hit area, so the small switch never has to be.
 - The switch: a sunk track of 40 × 24 px, `--radius-key`, with a raised thumb of 20 px, 2 px inside it (2 px less radius: concentric).
-- **On:** the thumb travels to the right, and a green fill fades into the track (`--duration-fade`). The position says on; the green only confirms it (principle 3).
+- **On:** the thumb travels to the right, and a green fill fades into the track (`--duration-fade`). In dark the green is deeper and the thumb turns light with it, so it stands clear of the green; off, it stays as quiet as the other raised parts. The position says on; the green only confirms it (principle 3).
 - **Moving:** the thumb eases with `--ease-travel` in `--duration-travel` and never overshoots, because it lives in a track (principle 17).
 - **Pressing:** while the finger is down, the thumb stretches to 1.25 × its width, from the side it is on. It shows that it is about to move. The transform origin stays the same in every state: one that flips makes the thumb jump on release. With reduced motion the stretch goes.
 - Rows in a group are divided by hairlines (`--color-line`), never by empty space alone (principle 12).
@@ -39,11 +39,13 @@ Part of Weniger UI. Read it with `controls.md` when the work touches an on/off s
 .wg-switch{ position:relative; flex:none; width:40px; height:24px; border-radius:var(--radius-key);
   background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)); box-shadow:var(--shadow-sunk) }
 .wg-switch::before{ content:""; position:absolute; inset:0; border-radius:inherit;
-  background:var(--color-ok); box-shadow:var(--shadow-sunk); opacity:0; transition:opacity var(--duration-fade) }
+  background:var(--color-ok-fill, var(--color-ok)); box-shadow:var(--shadow-sunk); opacity:0; transition:opacity var(--duration-fade) }
 .wg-thumb{ position:absolute; top:2px; left:2px; width:20px; height:20px; border-radius:max(0px, calc(var(--radius-key) - 2px));
   background:linear-gradient(180deg,var(--color-raise-a),var(--color-raise-b)); box-shadow:var(--shadow-raise);
   transform:translateX(0) scaleX(1); transform-origin:0 50%; transition:transform var(--duration-travel) var(--ease-travel) }
-.wg-toggle[aria-pressed="true"] .wg-switch::before{ opacity:1 }
+.wg-thumb::before{ content:""; position:absolute; inset:0; border-radius:inherit;
+  background:linear-gradient(180deg,var(--color-thumb-a, var(--color-raise-a)),var(--color-thumb-b, var(--color-raise-b))); opacity:0; transition:opacity var(--duration-fade) }
+.wg-toggle[aria-pressed="true"] :is(.wg-switch, .wg-thumb)::before{ opacity:1 }
 .wg-toggle[aria-pressed="true"] .wg-thumb{ transform:translateX(16px) scaleX(1) }
 @media (prefers-reduced-motion: no-preference){
   .wg-toggle:active .wg-thumb{ transform:translateX(0) scaleX(1.25) }

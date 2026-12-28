@@ -20,7 +20,7 @@ The accent marks one action per view (principle 14): the primary or a signal. If
 
 ## Dark key
 
-The primary's shape and behaviour, in ink: `--color-ink-a` to `--color-ink-b`, label in `--color-on-ink`, shadow `--shadow-ink`. Use it where the accent already marks something else in the view, such as a send button inside a tile on a page whose primary action is elsewhere.
+The primary's shape and behaviour, in ink: `--color-ink-a` to `--color-ink-b`, label in `--color-on-ink`, shadow `--shadow-ink`. In dark the ink is light with a dark label, so the key never looks like an ordinary one. Use it where the accent already marks something else in the view, such as a send button inside a tile on a page whose primary action is elsewhere.
 
 ```html
 <button class="wg-primary" type="button">Send invoice</button>
@@ -188,7 +188,7 @@ function works(key, task, { note, failed }){
   color:var(--color-on-accent); background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)); box-shadow:var(--shadow-sunk) }
 .wg-signal::before, .wg-signal::after{ content:""; position:absolute; z-index:-1; inset:8px; border-radius:50% }
 .wg-signal::before{ background:linear-gradient(180deg,color-mix(in srgb, var(--color-accent) 90%, var(--color-raise-a)),var(--color-accent));
-  box-shadow:inset 0 -1px 0 color-mix(in srgb, var(--color-ink-b) 30%, transparent), var(--shadow-ink) }
+  box-shadow:inset 0 -1px 0 color-mix(in srgb, var(--color-on-accent) 30%, transparent), var(--shadow-ink) }
 .wg-signal::before, .wg-signal > .wg-icon{ transition:scale var(--duration-spring) var(--ease-spring) }
 .wg-signal::after{ box-sizing:border-box; border:2px solid var(--color-accent); opacity:0; scale:1.25; transition:scale var(--duration-travel) var(--ease-travel), opacity var(--duration-travel) }
 .wg-signal:active::before, .wg-signal:active > .wg-icon{ scale:.92; transition:scale var(--duration-press) }

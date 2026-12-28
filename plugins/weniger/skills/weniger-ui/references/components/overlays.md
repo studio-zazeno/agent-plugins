@@ -206,6 +206,7 @@ function menu(key, pop){
   border-radius:var(--radius-pill); color:var(--color-on-ink); background:linear-gradient(180deg,var(--color-ink-a),var(--color-ink-b)); box-shadow:var(--shadow-ink);
   font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text); transition:opacity var(--duration-fade) }
 @starting-style{ .wg-message{ opacity:0 } }
+.wg-message .wg-status[data-status]{ color:inherit }
 .wg-message button{ min-width:44px; min-height:44px; padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer; text-decoration:underline; text-underline-offset:4px }
 .wg-message button:focus-visible{ outline-color:currentColor }
 ```

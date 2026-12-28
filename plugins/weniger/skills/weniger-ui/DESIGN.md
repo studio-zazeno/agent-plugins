@@ -18,6 +18,9 @@ colors:
   on-accent: "#161614"
   accent-ink: "#B8400E"
   ok: "#4FA36A"
+  ok-fill: "#4FA36A"
+  thumb-a: "#FFFFFF"
+  thumb-b: "#F6F4EE"
   ink-a: "#2A2A27"
   ink-b: "#141413"
   on-ink: "#F3F1EB"
@@ -34,8 +37,12 @@ colors:
     mu: "#A6A39A"
     line: "rgba(255,255,255,.08)"
     accent-ink: "#F47A40"
-    ink-a: "#4A4944"
-    ink-b: "#363532"
+    ok-fill: "#3B7F52"
+    thumb-a: "#F3F1EB"
+    thumb-b: "#DDDAD2"
+    ink-a: "#F3F1EB"
+    ink-b: "#DDDAD2"
+    on-ink: "#161614"
 typography:
   label: { fontFamily: "Inter, system-ui, sans-serif", fontSize: 12px, lineHeight: 16px, fontWeight: 500 }
   text: { fontFamily: "Inter, system-ui, sans-serif", fontSize: 13px, lineHeight: 18px, fontWeight: 600 }
@@ -75,9 +82,9 @@ Quiet, warm and thorough. Every element has a job, and one action leads each vie
 - **Surfaces** run from their `-a` tone at the top to their `-b` tone at the bottom, a few percent apart: `ground` is the page, `rest` a tile, `raise` what you can press or move, `sunk` a field or a track.
 - **Text** is `fg`; `mu` is for what may be read second. `line` divides rows.
 - **`accent`** is a signal. As a surface it marks the primary action, once per view. Small, as a lamp, a line or a bar, it marks what is live now or needs the user. Text on it is `on-accent`; accent-coloured text under 24 px is `accent-ink`.
-- **`ok`** confirms that something is on or done, as a lamp or a fill. Position, shape or a word says it first.
-- **`ink`** is a second strong button, where the accent is already taken. Text on it is `on-ink`.
-- **Dark** has its own values: raised parts get lighter, sunk parts darker.
+- **`ok`** confirms that something is on or done, as a lamp or a fill. Position, shape or a word says it first. `ok-fill` is the same green as the track of a switch, deeper in dark; `thumb` is the part that lies on it.
+- **`ink`** is a second strong button, where the accent is already taken. Text on it is `on-ink`. It is the tone furthest from the page: black in light, light in dark.
+- **Dark** has its own values: raised parts get lighter, sunk parts darker, and `ink` turns light.
 
 ## Typography
 
@@ -111,7 +118,7 @@ A part in a track eases with `travel` and never overshoots; a part that moves fr
 - **Ink button:** the same shape in `ink` with `on-ink` and `shadow-ink`.
 - **Other buttons:** `raise` with `shadow-raise` and `fg`. Pressed, they take `sunk` and move down 1 px.
 - **Field:** `sunk` with `shadow-sunk`, `key`, label above it in `label`.
-- **Switch:** a `sunk` track with a `raise` thumb. The thumb moves; `ok` fills the track.
+- **Switch:** a `sunk` track with a `raise` thumb. The thumb moves; on, `ok-fill` fills the track and the thumb takes `thumb`.
 - **Lamp:** a dot of 8 px beside a word: `ok` for on or done, `accent` for what needs the user, an open ring in `mu` for off or waiting.
 - **Tile:** `rest`, `tile`, padding from the scale. No shadow: it cannot be pressed.
 - **Focus:** a 2 px ring in `accent-ink`, 2 px outside the control.
