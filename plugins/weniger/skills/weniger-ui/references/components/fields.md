@@ -75,7 +75,7 @@ function countsDown(input, note, min){
   let caps = false;
   const show = () => {
     const left = min - [...input.value].length, done = left <= 0 && !caps, was = text.textContent;
-    text.textContent = caps ? 'Caps Lock is on' : !input.value ? `At least ${min} characters` : left > 1 ? `${left} more characters` : left === 1 ? '1 more character' : 'Long enough';
+    text.textContent = caps ? 'Caps Lock is on' : !input.value ? 'At least ' + min + ' characters' : left > 1 ? left + ' more characters' : left === 1 ? '1 more character' : 'Long enough';
     note.classList.toggle('wg-status', done);
     if (done) note.dataset.status = 'ok'; else delete note.dataset.status;
     if (text.textContent !== was && !(/^\d/.test(was) && /^\d/.test(text.textContent))) rise(text); // a number that counts only changes
@@ -132,7 +132,7 @@ function codeField(input, check, { help, wrong, right }){
     const good = await check(input.value);
     if (good) { input.readOnly = false; lamp(true); say(right); return; }
     input.setAttribute('aria-invalid', true); say(wrong);
-    if (!calm.matches) await box.animate([0, -7, 6, -4, 2, 0].map(x => ({ transform: `translateX(${x}px)` })), { duration: 380, easing: 'ease-out' }).finished;
+    if (!calm.matches) await box.animate([0, -7, 6, -4, 2, 0].map(x => ({ transform: 'translateX(' + x + 'px)' })), { duration: 380, easing: 'ease-out' }).finished;
     await new Promise(r => setTimeout(r, 200)); // time to see what was typed
     input.value = ''; input.readOnly = false; show();
   });

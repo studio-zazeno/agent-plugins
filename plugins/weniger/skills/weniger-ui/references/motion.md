@@ -37,5 +37,5 @@ const travel = () => ({ duration: ms('--duration-travel'), easing: token('--ease
 // A new label rises in: from 7 px lower, transparent and slightly blurred, to its place.
 const rise = el => el.animate([{ transform: 'translateY(7px)', opacity: 0, filter: 'blur(2px)' }, { transform: 'none', opacity: 1, filter: 'blur(0)' }], travel());
 // One small push against a stop, and back. The words beside it say why; with reduced motion only they do.
-const lean = (el, x) => { if (!calm.matches) el.animate([{ translate: '0' }, { translate: `${x}px`, offset: .3 }, { translate: '0' }], { duration: 260, easing: 'ease-out' }); };
+const lean = (el, x) => { if (!calm.matches) el.animate([{ translate: '0' }, { translate: x + 'px', offset: .3 }, { translate: '0' }], { duration: 260, easing: 'ease-out' }); };
 ```

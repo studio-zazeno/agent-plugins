@@ -85,7 +85,7 @@ function slider(el, say){
 }
 
 const days = [7, 14, 30, 60];
-slider(document.querySelector('#term'), v => `${days[v]} days`);
+slider(document.querySelector('#term'), v => days[v] + ' days');
 ```
 
 ## Stepper
@@ -139,10 +139,10 @@ function stepper(el, { min, max, note, least, most }){
     next.textContent = n;
     for (const c of [...box.children]) if (c !== old) c.remove();
     box.append(next);
-    old.animate([{ transform: 'none', opacity: 1 }, { transform: `translateY(${-24 * d}px)`, opacity: 0 }], { ...travel(), fill: 'forwards' }).onfinish = () => old.remove();
-    next.animate([{ transform: `translateY(${24 * d}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], travel());
+    old.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(' + -24 * d + 'px)', opacity: 0 }], { ...travel(), fill: 'forwards' }).onfinish = () => old.remove();
+    next.animate([{ transform: 'translateY(' + 24 * d + 'px)', opacity: 0 }, { transform: 'none', opacity: 1 }], travel());
     under.textContent = note(n);
-    said.textContent = `${n}, ${note(n)}`;
+    said.textContent = n + ', ' + note(n);
     field.dispatchEvent(new Event('change', { bubbles: true }));
     return true;
   };
@@ -160,7 +160,7 @@ function stepper(el, { min, max, note, least, most }){
   ends();
 }
 
-stepper(document.querySelector('#seats'), { min: 1, max: 8, note: n => `€${n * 6} a month`, least: 'One seat is yours', most: '8 seats is the most on this plan' });
+stepper(document.querySelector('#seats'), { min: 1, max: 8, note: n => '€' + n * 6 + ' a month', least: 'One seat is yours', most: '8 seats is the most on this plan' });
 ```
 
 ## Voice

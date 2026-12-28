@@ -16,7 +16,7 @@ A link goes somewhere, a button does something. Choose the element by that, then
 - With the pointer on it the line becomes 2 px. Nothing else changes.
 - The words say where it goes, also when read alone: "See the invoice", not "Click here".
 - A link on its own, outside a sentence, is 44 px high.
-- A link that leaves the site needs no icon. A link that downloads names the kind and size of the file.
+- A link that leaves the site needs no icon. A link to a file names its kind and size.
 
 ```css
 .wg-link{ color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:4px }

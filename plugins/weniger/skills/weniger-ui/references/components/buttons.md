@@ -125,7 +125,7 @@ function copies(key, field, note){
   key.addEventListener('click', async () => {
     clearTimeout(timer);
     try { await navigator.clipboard.writeText(field.value); show(true, 'On your clipboard'); timer = setTimeout(show, 3000, false, help); }
-    catch { show(false, 'Your browser did not allow it. The link is selected: copy it yourself'); field.focus(); field.select(); }
+    catch { show(false, 'Your browser did not allow it. The link is selected: copy it yourself'); field.focus(); field.setSelectionRange(0, field.value.length); }
   });
 }
 ```

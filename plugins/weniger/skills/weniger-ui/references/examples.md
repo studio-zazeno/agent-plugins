@@ -28,7 +28,7 @@ One rework from start to report, to show the bar. Match the judgement, not the w
 
 > Reworked the notifications page: tokens for light and dark, the card, the rows, the toggles and the two buttons. Took the capitals and the gear off the heading. Left the words, the order and the behaviour as they were.
 >
-> Review by a fresh subagent with only DESIGN.md, review.md and the page, at 390, 768 and 1280 px, light and dark. Two rounds.
+> Review by a fresh reviewer with only DESIGN.md, review.md and the page, at 390, 768 and 1280 px, light and dark. Two rounds.
 > - Purpose 5: no icons or ornament left; "Save changes" is the only action that leads.
 > - Depth 4: the thumb is raised and the track sunk; the pressed Save button sinks 1 px. Round 1 scored 3: Cancel still had a shadow, so it looked pressable at the same level as Save.
 > - Measure 5: rows 44 px, 12 px apart, nothing wraps at 390 px.

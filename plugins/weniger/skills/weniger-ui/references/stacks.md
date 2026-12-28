@@ -68,4 +68,4 @@ Now `bg-raise shadow-raise rounded-key` is a raised key, and `bg-sunk shadow-sun
 
 ## Tailwind v3
 
-The same mapping goes in `theme.extend` in `tailwind.config.js`, with the values written as `var(--w-…)`.
+The same mapping goes in `theme.extend` in the Tailwind config, with the values written as `var(--w-…)`.

@@ -104,7 +104,7 @@ function drawer(key, panel){
 
 // Once per panel. A press on the page beside it closes it; a drag that only ends there, such as selecting text, does not.
 function drawerCloses(panel){
-  const beside = e => { const r = panel.getBoundingClientRect(); return e.target === panel && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom); };
+  const beside = ({ target, clientX, clientY }) => { const r = panel.getBoundingClientRect(); return target === panel && (clientX < r.left || clientX > r.right || clientY < r.y || clientY > r.bottom); };
   let began = false;
   panel.addEventListener('pointerdown', e => { began = beside(e); });
   panel.addEventListener('click', e => { if (e.target.closest('[data-close]') || (began && beside(e))) panel.close(); });
@@ -153,9 +153,9 @@ function opens(key, pop, first){
   const place = () => {
     const k = key.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight, W = document.documentElement.clientWidth, H = innerHeight;
     const x = k.left + w <= W - 8 ? k.left : k.right - w;
-    const y = k.bottom + 4 + h <= H - 8 ? k.bottom + 4 : k.top - 4 - h;
-    pop.style.left = Math.max(8, Math.min(x, W - w - 8)) + 'px';
-    pop.style.top = Math.max(8, Math.min(y, H - h - 8)) + 'px';
+    const y = k.bottom + 4 + h <= H - 8 ? k.bottom + 4 : k.y - 4 - h;
+    pop.style.setProperty('left', Math.max(8, Math.min(x, W - w - 8)) + 'px');
+    pop.style.setProperty('top', Math.max(8, Math.min(y, H - h - 8)) + 'px');
   };
   pop.addEventListener('toggle', e => {
     const open = e.newState === 'open';
@@ -245,7 +245,7 @@ function undoable(key, { name, does, back, said, empty, time = 10000 }){
     key.toggleAttribute('data-undo', undo);
     word.textContent = undo ? 'Undo' : 'Archive'; rise(word);
     note.textContent = undo ? 'Archived' : was; rise(note);
-    key.setAttribute('aria-label', undo ? `Undo, archive ${name}` : `Archive ${name}`);
+    key.setAttribute('aria-label', (undo ? 'Undo, archive ' : 'Archive ') + name);
     said.textContent = text;
   };
   const leave = () => {
@@ -256,8 +256,8 @@ function undoable(key, { name, does, back, said, empty, time = 10000 }){
   };
   key.addEventListener('click', () => {
     if (gone) return;
-    if (timer) { clearTimeout(timer); timer = null; line?.cancel(); back(); show(false, `${name} is back`); return; }
-    does(); show(true, `${name} archived`);
+    if (timer) { clearTimeout(timer); timer = null; line?.cancel(); back(); show(false, name + ' is back'); return; }
+    does(); show(true, name + ' archived');
     if (!calm.matches) line = key.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: time, fill: 'forwards', pseudoElement: '::after' });
     timer = setTimeout(leave, time);
   });

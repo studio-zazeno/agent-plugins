@@ -2,7 +2,7 @@
 
 Part of Weniger UI. Read it in rework and build before you show anything, and in audit as the method itself.
 
-The project's `DESIGN.md` says how the product looks; this file says how the work is judged. Without a `DESIGN.md` in the project, the template next to `SKILL.md` is the style.
+The project's `DESIGN.md` says how the product looks; this file says how the work is judged. Without a `DESIGN.md` in the project, the template that comes with this skill is the style.
 
 - **The style comes from `DESIGN.md`.** Where it describes another look than the examples below (flat surfaces, another accent, square corners), score against what it says, not against Weniger's own look. Depth then asks: can you tell what can be pressed, in the way the file describes, and does a press show? Colour asks: are the surfaces what the file describes? A gradient between two equal tones is flat.
 - **What is not there does not count.** A page without entrances or springs loses nothing on motion. A gap or contradiction in `DESIGN.md` itself is a finding about the file, not a lower score.
@@ -13,12 +13,12 @@ The project's `DESIGN.md` says how the product looks; this file says how the wor
 
 An agent that checks its own work tends to approve it.
 
-- **Rework and build:** if you can start a subagent, start a fresh one. Give it `DESIGN.md`, this file and the address of the built page, nothing else: not your notes, not your reasoning, not what you hoped to achieve. If you cannot, do a separate pass after the build, with only those three in front of you, and say in the report that the review was not independent.
+- **Rework and build:** have it scored by a fresh reviewer that did not see the build, where you can call one in. Give it `DESIGN.md`, this file and the address of the built page, nothing else: not your notes, not your reasoning, not what you hoped to achieve. If you cannot, do a separate pass after the build, with only those three in front of you, and say in the report that the review was not independent.
 - **Audit:** you built nothing, so you score it yourself.
 
 ## Hard checks
 
-If the project has a `zaffo.config.mjs`, Zaffo may have covered part of this. The file alone proves nothing, so look for a result. Skip raw colours and fixed sizes only when `zaffo check` passes on the code as it is now. Skip contrast and accessibility only when `zaffo measure` passed on these pages, in light and dark, after the last change. No result, a failed one or an older one: run the check yourself. Say in the report which checks you took from there and did not run yourself. The five criteria always stay. Without that file, run them all.
+If the project has its own design check, such as Zaffo, that may have covered part of this. Its setup alone proves nothing, so look for a result. Skip raw colours and fixed sizes only when it passed on the code as it is now. Skip contrast and accessibility only when it measured these pages and passed, in light and dark, after the last change. No result, a failed one or an older one: run the check yourself. Say in the report which checks you took from there and did not run yourself. The five criteria always stay. Without such a check, run them all.
 
 Run these before scoring. In rework and build, fix a failed hard check before anyone scores. In audit, report it as a finding.
 
