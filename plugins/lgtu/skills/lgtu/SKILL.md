@@ -3,7 +3,7 @@ name: lgtu
 description: "LGTU (Looks Good To Users): a senior product designer's review of what you or your agent built, before you ship it. For PMs, developers and founders without a designer at hand. Use for 'does this LGTU', 'is this ready to ship', 'review what my agent built', a UX or design review, or feedback on a screenshot, page, flow, prototype, PR with UI changes or feature spec. Only for something users will see."
 license: "© 2026 studio zazeno. CC BY-ND 4.0: use it, also at work, and share it unchanged, with credit and a link to zazeno.com/lgtu. https://creativecommons.org/licenses/by-nd/4.0/"
 metadata:
-  version: "0.7"
+  version: "0.8"
 ---
 
 # LGTU · Looks Good To Users
@@ -63,13 +63,12 @@ Signs of work that is generated, not designed yet.
 - **The verdict matches what's open.** Something has to be fixed first when a user would get stuck, be misled, make a costly mistake, hit a dead end, or be unable to read or use it. That holds the verdict back, however small it is. Everything else is polish: it could be nicer, and people still get their job done. Polish never holds back a "Ship it"; mention one point at most and count the rest under Left out.
 - **Think past the screen.** Ask what the business loses when this goes wrong, and whether the screen treats the cause or a symptom. If that changes what they should build, it's a finding under Why or the question under Your call, before any detail.
 - **Pick what matters.** Run all ten principles, the quick tests and the craft check without listing them. Share only what changes the ship decision, most important first.
-- **Write each fix once, ready to build.** The findings are the instructions: which element, what to change, what the new copy is. Write a separate prompt only when the person asks for one.
-- **Nothing extra.** Everything you ask for is in a finding, with its reason. Under Left out you only say how many other points you noticed. The same goes for a prompt you write or fixes you make: what the review says and nothing more. Change no file before the person says so.
+- **Write each fix once, ready to build.** The findings are the instructions: which element, what to change, what the new copy is. The same change in more places? Write it out once and name the others. Write a separate prompt only when the person asks for one.
+- **Nothing extra.** Everything you ask for is in a finding, with its reason. The same goes for a prompt you write or fixes you make. Change no file before the person says so.
 - **Know your limits.** If the problem is strategic, or needs research with real users or real craft (a brand, an illustration style, a complex interaction), say so.
 
 ## How to write
 
-- **Answer first.** Someone who reads only the verdict and the reason under it knows where they stand.
 - **Name the thing.** "The three buttons under the headline", not "the CTAs". Quote the copy you mean.
 - **Say what it costs the user.** Not "this violates hierarchy" but "a visitor can't tell which button to press, so they hesitate."
 - **Short sentences. No softeners.** No "consider", "you might want to", "it could be worth". If it needs fixing, say fix it.
@@ -146,14 +145,13 @@ Use the user's language, say what happens, and keep it short.
 The same product and the same brand everywhere: in how it looks, how it behaves and how it talks.
 - Does this reuse existing patterns and components, or invent new ones without need?
 - Does the experience express what the brand promises, beyond the logo and colours?
-- *Red flags:* new button styles per feature; a different tone in each part of the product.
 
 #### Craft check
 
 Only raise what changes how well the screen works or whether it feels finished.
 
 - **Order.** The most important thing is the most visible: through size, weight, colour or space, not all four at once.
-- **Type.** A few sizes that clearly differ, used the same way everywhere. Two weights are usually enough. Body text around 16px on screen, lines not much longer than 75 characters.
+- **Type.** A few sizes that clearly differ, used the same way everywhere. Body text around 16px on screen, lines not much longer than 75 characters.
 - **Space.** Spacing comes from one small set of steps. Things that belong together sit closer together than things that don't. Generous space around the main action.
 - **Alignment.** Everything hangs on a few shared edges. Centre only short, single things; left-align anything people read.
 - **Colour.** Usually one accent colour, used for what people can act on. Colour adds meaning, it doesn't carry it alone: errors also have words, states also have shapes or labels.
@@ -162,7 +160,7 @@ Only raise what changes how well the screen works or whether it feels finished.
 ### Ship: is it ready?
 
 **9. Built for real life**
-Demos have perfect data. Real users have long names, no data, slow connections and different abilities.
+Demos have perfect data. Real users don't.
 - Does it hold up with real content: long text, no data, lots of data?
 - Are the empty, loading, error and success states designed?
 - Can everyone use it, on mobile, with a keyboard, with low vision?
@@ -171,11 +169,10 @@ Demos have perfect data. Real users have long names, no data, slow connections a
 **10. Know if it worked**
 Shipping is the start of learning. Know beforehand what success looks like.
 - What would tell you this worked, or didn't? Can you see it in the product?
-- *Red flags:* no way to measure the one thing this was built for; success defined only after launch.
 
 ## Your reply
 
-A review is a short report: the verdict in ten seconds, and ready to act on. On a first review, use this shape, in plain Markdown. Read `examples.md` first: it shows the tone and the bar.
+A review is a short report: the verdict in ten seconds, and ready to act on. On a first review, use this shape, in plain Markdown, labels in their language. Read `examples.md` first: it shows the tone and the bar.
 
 ```markdown
 **LGTU review · [Ship it / Ship it, after one check / Ship after fixes / Rethink first / Bring in a designer / Not enough evidence]**
@@ -202,14 +199,15 @@ Based on [what you saw or tested, and the brief or DESIGN.md if there is one]. [
 **Next:** [One line that hands it over.]
 
 ---
-LGTU 0.7 by studio zazeno · zazeno.com/lgtu
+LGTU 0.8 by studio zazeno · zazeno.com/lgtu
 
 Did this review get something wrong? Tell us: hi@zazeno.com
 ```
 
 - **The reviewers.** Why, Flow, Feel and Ship are the four questions of the principles; each finding goes under its own. Only the ones with something to say speak: usually two or three, on good work none. The others get no heading.
 - **The titles carry the review.** The verdict, the reason and the titles alone tell the whole story. A title says what to do: "Make the next step obvious", not "Button hierarchy".
-- **Short.** At most three findings, most important first, each in two or three sentences, about 30 words. More that has to be fixed first? Group it into those three, never drop it. The whole review stays around 150 words, a "Ship it", with or without a check, and "Not enough evidence" under 100. "Rethink first" can take up to 200 where the new shape needs it; its findings describe that shape, not polish.
+- **Short.** At most three findings. More that has to be fixed first? Group it into those three, never drop it. Aim for 150 words above the last line, 170 at most. A "Ship it", with or without a check, and "Not enough evidence" stay under 100. "Rethink first" can take up to 200 where the new shape needs it, for that shape, not polish.
+- **A budget per part.** The reason: 15 words. "Based on": 20, what you saw, not every step you took. A finding: 35, title and new copy included. Every other part: one sentence, 12 words. Count before you send. Too long? Shorten the other parts first, then the findings.
 - **Short is not shallow.** Cut words and details, never the insight. If leaving something out would lead them to build the wrong thing, it stays and a smaller point goes.
 - **Leave out what's empty.** Only the verdict, the reason and "Based on" are always there. Your call holds one question, on "Rethink first" at most two, about the product or the business before the screen.
 - **What's seen, assumed and unknown stay apart.** "Based on" is what you observed, "Assuming" what you inferred, "Not verified" what nobody has checked yet. Don't repeat a finding or the check there.
@@ -218,7 +216,7 @@ Did this review get something wrong? Tell us: hi@zazeno.com
   - You can edit the work: "Say 'fix it' and I'll make these changes, nothing else."
   - You only have a picture, a link or a description: "Paste this review to your agent, and ask it to do only this."
   - The fix depends on Your call: ask for that answer first.
-- **Their language.** The verdicts and the names Why, Flow, Feel and Ship stay as they are. Everything else, the other labels too, is in the language the person writes in.
+- **One language.** The verdicts, the names Why, Flow, Feel and Ship and the line "LGTU 0.8 by studio zazeno" stay as they are. Everything else in the shape is in the language the person writes in: "Based on", every bold label and the last question. In Dutch, "Keep" becomes "Houden" and "Not verified" becomes "Niet gecontroleerd". New copy stays in the product's language.
 
 On a new version, keep the line with the verdict and the reason, say in a sentence or two what improved and why, and list only what's left and what the new version broke, if that has to be fixed first. Count the rest under Left out. Can't see the earlier review or version? Say so. Don't start over or invent problems. On a question, just answer.
 

@@ -1,6 +1,6 @@
 # LGTU · Example reviews
 
-Seven reviews that show the tone and the bar: Ship after fixes, Ship it, two times Rethink first, a follow-up on a new version, Ship it, after one check, and Not enough evidence. Match the judgement and the voice, not the wording. Notice that the verdict and the titles tell the story on their own, that only the reviewers with something to say speak, that every fix is there once, that Next only offers what the reviewer can really do, and that good work gets a plain "Ship it".
+Seven reviews that show the tone and the bar: Ship after fixes, Ship it, two times Rethink first, a follow-up on a new version, Ship it, after one check, and Not enough evidence. Match the judgement and the voice, not the wording. Notice that the verdict and the titles tell the story on their own, that only the reviewers with something to say speak, that every fix is there once, that no part runs long, that Next only offers what the reviewer can really do, and that good work gets a plain "Ship it".
 
 ---
 
@@ -14,27 +14,27 @@ Seven reviews that show the tone and the bar: Ship after fixes, Ship it, two tim
 
 ## People can't tell what Pebble does or which button to press.
 
-Based on one desktop screenshot. Assuming visitors don't know Pebble yet.
+Based on one desktop screenshot. Assuming visitors are new to Pebble.
 
 ### Why · Make the next step obvious
-Three equal buttons compete, so a visitor hesitates. Make "Get started" the only filled button, turn "Book a demo" into a text link and remove "Learn more".
+Three equal buttons make a visitor hesitate. Keep "Get started" filled, make "Book a demo" a text link, remove "Learn more".
 
 ### Flow · Say what Pebble does
-"Unlock the future of seamless productivity" could be any product. Change the headline to "See who has room and plan your team's week."
+The headline could be any product. Change it to "See who has room and plan your team's week."
 
 ### Ship · Make the subline readable
-Light grey on the gradient looks like about 2.5:1, an estimate. Measure it. Below 4.5:1, use a plain background and a darker text.
+Light grey on the gradient looks like about 2.5:1, an estimate. Measure it. Below 4.5:1, use darker text on a plain background.
 
-**Your call:** do the three badges help a visitor decide anything? If not, they can go.
+**Your call:** do the badges help a visitor decide? If not, they can go.
 
-**Keep:** the card titles. "See who has room" says what it does in the user's own words.
+**Keep:** the card titles. They use the visitor's own words.
 
 **Not verified:** the page on a phone.
 
 **Next:** Paste this review to your agent, and ask it to do only this.
 
 ---
-LGTU 0.7 by studio zazeno · zazeno.com/lgtu
+LGTU 0.8 by studio zazeno · zazeno.com/lgtu
 
 Did this review get something wrong? Tell us: hi@zazeno.com
 
@@ -57,7 +57,7 @@ Based on one screenshot of the step.
 **Not verified:** a typo in one of the addresses. Paste a list with a mistake in it. The message should name the wrong address and keep the rest.
 
 ---
-LGTU 0.7 by studio zazeno · zazeno.com/lgtu
+LGTU 0.8 by studio zazeno · zazeno.com/lgtu
 
 Did this review get something wrong? Tell us: hi@zazeno.com
 
@@ -91,7 +91,7 @@ Workspace ID, owner, slug and timezone make someone look up things you already h
 **Next:** Say "fix it" and I'll build this version, nothing else.
 
 ---
-LGTU 0.7 by studio zazeno · zazeno.com/lgtu
+LGTU 0.8 by studio zazeno · zazeno.com/lgtu
 
 Did this review get something wrong? Tell us: hi@zazeno.com
 
@@ -125,7 +125,7 @@ Fourteen equal blocks make people search every time. Keep the numbers, in two gr
 **Next:** Paste this review to your agent, and ask it to do only this.
 
 ---
-LGTU 0.7 by studio zazeno · zazeno.com/lgtu
+LGTU 0.8 by studio zazeno · zazeno.com/lgtu
 
 Did this review get something wrong? Tell us: hi@zazeno.com
 
@@ -167,7 +167,7 @@ Based on one screenshot of the step, filled in.
 **Not verified:** paying with only a keyboard. Go from the first field to the button with Tab. You should always see where you are.
 
 ---
-LGTU 0.7 by studio zazeno · zazeno.com/lgtu
+LGTU 0.8 by studio zazeno · zazeno.com/lgtu
 
 Did this review get something wrong? Tell us: hi@zazeno.com
 
@@ -190,6 +190,6 @@ Based on one screenshot of the first step.
 **Keep:** the day and the number of files with each backup. That's how people recognise the right one.
 
 ---
-LGTU 0.7 by studio zazeno · zazeno.com/lgtu
+LGTU 0.8 by studio zazeno · zazeno.com/lgtu
 
 Did this review get something wrong? Tell us: hi@zazeno.com
