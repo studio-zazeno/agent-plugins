@@ -1,28 +1,26 @@
-# studio zazeno agent plugins
+# Free design skills for your AI agent
 
-Plugins and skills by [studio zazeno](https://zazeno.com) for Claude and other AI agents.
+By [studio zazeno](https://zazeno.com). For Claude, Codex, Grok Build and other agents.
 
-## Weniger
+## Weniger: less, but better
 
-![The same slider, as most sites ship it and with Weniger](https://zazeno.com/weniger/brand/slider.gif)
-
-Gives your site the Dieter Rams treatment. Install it in any agent with one line:
+<a href="https://zazeno.com/weniger/play/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/weniger-board-dark.webp"><img src="assets/weniger-board-light.webp" width="100%" alt="Components of the Weniger board at work: a dial, a clock, a keypad, switches and a slider"></picture></a>
 
 ```
 npx skills add studio-zazeno/agent-plugins --skill weniger-ui
 ```
 
-Then ask your agent: "Rework this site with Weniger." See it on [zazeno.com/weniger](https://zazeno.com/weniger/) and try every component on [the play page](https://zazeno.com/weniger/play/).
+Then ask: "Rework this site with Weniger." · [Try all 31 components](https://zazeno.com/weniger/play/) · [More about Weniger](https://zazeno.com/weniger/)
 
-## LGTU
+## LGTU: a design review before you ship
 
-Looks Good To Users: a free design review skill. Your agent reviews what you built like a senior product designer and gives a verdict before you ship. Install it in any agent with one line:
+<a href="https://zazeno.com/lgtu/"><img src="assets/lgtu-review.webp" width="100%" alt="LGTU reviews a parking screen that an agent built, from the question Does this LGTU? to the answer Ship it"></a>
 
 ```
 npx skills add studio-zazeno/agent-plugins --skill lgtu
 ```
 
-Then ask your agent: "Does this LGTU?" See example reviews on [zazeno.com/lgtu](https://zazeno.com/lgtu/).
+Then ask: "Does this LGTU?" · [See example reviews](https://zazeno.com/lgtu/)
 
 ## Install
 
