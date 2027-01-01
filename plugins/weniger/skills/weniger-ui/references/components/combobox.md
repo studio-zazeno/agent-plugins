@@ -3,7 +3,7 @@
 Part of Weniger UI. Read it with `controls.md` and `fields.md` when the user picks one from a list too long to look through: clients, cities, countries. For six to about fifteen options a select is enough (`fields.md`): on a phone it opens the phone's own list.
 
 - A text field (`wg-input`) with a chevron at the end of the well. The label, the help text and the error are those of the text field. The help text says what can be typed: "Type a name or a city".
-- **Opening:** a press on the field or on the chevron opens the whole list and selects the text, and a pick selects it again, so typing always replaces it. The list lies against the field, 4 px below it and as wide, or above it when there is no room below. It shows six rows; the rest scrolls inside it.
+- **Opening:** a press on the field or on the chevron opens the whole list and selects the text, and a pick selects it again, so typing always replaces it. The list lies against the field, 4 px below it and as wide, or above it when there is no room below. It shows six and a half rows, so you see that it goes on; the rest scrolls inside it.
 - **Typing** narrows the list from the first letter. Names that start with the letters come first, then names with a later word that starts with them, then the note, then the rest. Accents and capitals make no difference.
 - **A row** is 44 px: a check before the chosen one, the name in `text`, and at most one note on the right in `label` that tells two like names apart.
 - **Keyboard:** the arrow keys move and go round, Enter picks, Escape closes and brings back what was chosen. The focus stays in the field; `aria-activedescendant` names the row.
@@ -29,7 +29,7 @@ Part of Weniger UI. Read it with `controls.md` and `fields.md` when the user pic
 .wg-combo{ position:relative }
 .wg-combo .wg-input{ padding-right:var(--space-12); text-overflow:ellipsis }
 .wg-combo > button{ position:absolute; right:0; top:0; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; background:none; color:var(--color-fg); cursor:pointer }
-.wg-combo-list{ position:fixed; inset:auto; box-sizing:border-box; margin:0; padding:var(--space-1); border:0; max-height:272px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--color-mu) transparent;
+.wg-combo-list{ position:fixed; inset:auto; box-sizing:border-box; margin:0; padding:var(--space-1); border:0; max-height:290px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--color-mu) transparent;
   color:var(--color-fg); border-radius:var(--radius-card); background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); box-shadow:var(--shadow-raise); transition:opacity var(--duration-fade) }
 @starting-style{ .wg-combo-list:popover-open{ opacity:0 } }
 .wg-combo-list [role="option"]{ display:flex; align-items:center; gap:var(--space-2); min-height:44px; padding:0 var(--space-3); cursor:pointer;

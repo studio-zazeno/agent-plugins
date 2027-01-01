@@ -6,6 +6,20 @@ The principles do not change per stack. Only where the tokens live does.
 
 shadcn/ui and Tailwind already have variables with names like Weniger's, and one means something else: shadcn's accent (`--accent`, or `--color-accent` in Tailwind) is a quiet hover surface, not the one signal colour. In a project with shadcn/ui or Tailwind, prefix every Weniger token with `w-` (`--w-color-accent`, `--w-color-raise-a`, `--w-shadow-raise`), so the two never meet. Do the same in any project that already has tokens with these names.
 
+## React: the finished parts
+
+In React 19 the controls of `references/components/` stand ready in `parts/` (`parts/README.md` says how to copy them). They work with and without Tailwind and shadcn/ui. Their own tokens start with `--weniger-`, so they need no `w-` prefix and clash with nothing. Where the project's `DESIGN.md` or its accent differs, point theirs at yours, only the ones that differ:
+
+```css
+:root{
+  --weniger-color-accent: var(--w-color-accent);
+  --weniger-color-on-accent: var(--w-color-on-accent);
+  --weniger-color-accent-ink: var(--w-color-accent-ink);
+}
+```
+
+What follows is for the components the project already has.
+
 ## shadcn/ui
 
 Keep the components; point their variables at Weniger's tokens, in light and in dark.

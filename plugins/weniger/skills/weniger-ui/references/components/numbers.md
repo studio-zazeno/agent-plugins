@@ -31,7 +31,8 @@ A number the user knows exactly, such as a price, is a text field (`fields.md`).
 
 ```css
 .wg-slider{ display:grid; width:100%; color:var(--color-fg); font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }
-.wg-slider-head{ display:flex; justify-content:space-between; gap:var(--space-4) }
+.wg-slider-head{ display:flex; align-items:baseline; justify-content:space-between; gap:var(--space-4) }
+.wg-slider-head > :first-child{ font-family:var(--font-label); font-size:var(--text-label); line-height:var(--leading-label); font-weight:var(--weight-label) }
 .wg-slider-head output{ font-variant-numeric:tabular-nums }
 .wg-slider-rail{ position:relative; height:44px; container-type:inline-size }
 .wg-slider-rail input{ appearance:none; position:absolute; z-index:1; left:-12px; top:0; width:calc(100% + 24px); height:44px; margin:0; opacity:0; cursor:pointer; touch-action:pan-y }

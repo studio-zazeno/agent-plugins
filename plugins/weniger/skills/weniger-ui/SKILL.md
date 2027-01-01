@@ -1,12 +1,12 @@
 ---
 name: weniger-ui
 description: Reworks a site, app or screen in the style of Dieter Rams, with warm greys, controls you can feel, one accent and nothing placed by accident. Use when the user asks to rework this UI, make it look like a Dieter Rams product, wants a tighter, calmer or more tactile design instead of a flat or generic one, asks for Weniger, or wants an interface audited or reduced. Four modes (rework, build, audit, reduce), all from 24 principles for purpose, depth, measure, colour, motion and honesty.
-license: "© 2026 studio zazeno. CC BY-ND 4.0: use it, also at work, and share it unchanged, with credit to studio zazeno and a link to Weniger. Both addresses are in the README."
+license: "© 2026 studio zazeno. CC BY-ND 4.0: use it, also at work, and share it unchanged, with credit to studio zazeno and a link to Weniger. Both addresses are in the README. The React parts in parts/ are MIT."
 metadata:
-  version: "0.10"
+  version: "0.11"
 ---
 
-# Weniger UI (v0.10)
+# Weniger UI (v0.11)
 
 Weniger gives a site the look of a Dieter Rams product: warm greys, controls you can feel, one accent, and nothing placed by accident. The name is half of his motto, "Weniger, aber besser": less, but better. The approach is honest, quiet and thorough down to the last detail. Nothing is on screen without a reason, and every pixel is decided.
 
@@ -35,7 +35,7 @@ Read every file in *Always* before you start. Read a file in *When needed* the m
 
 | Mode | Always | When needed |
 |---|---|---|
-| rework | `references/tokens.md`, `references/review.md` | `references/examples.md` before your first rework; `references/stacks.md` before you write the tokens, when the project uses Tailwind or shadcn/ui; `references/controls.md` once the work touches a control, and with it the file for that family in `references/components/`; `references/motion.md` once anything moves or presses; `references/sound-and-touch.md` when the user wants a tick or a sound; `references/layout.md` for a board or tile grid |
+| rework | `references/tokens.md`, `references/review.md` | `references/examples.md` before your first rework; `references/stacks.md` before you write the tokens, when the project uses Tailwind or shadcn/ui; `references/controls.md` once the work touches a control, and with it the file for that family in `references/components/`; `parts/README.md` as well when the project is in React 19: the same controls as finished code; `references/motion.md` once anything moves or presses; `references/sound-and-touch.md` when the user wants a tick or a sound; `references/layout.md` for a board or tile grid |
 | build | `references/tokens.md`, `references/review.md` | the same as rework, without the example; `references/layout.md` for the base of a new page |
 | audit | `references/review.md` | the file in `references/components/` for each family on the page: its *Never* list is a checklist |
 | reduce | none | `references/tokens.md` when merging leaves two values that should become one token |
@@ -45,16 +45,21 @@ The families in `references/components/`:
 | File | Holds |
 |---|---|
 | `buttons.md` | primary, dark key, secondary, round key, a key that copies, signal |
-| `switches.md` | toggle row, two-position switch |
+| `switches.md` | toggle row, two-position switch, chips |
 | `fields.md` | text field, code, text area, select, checkbox, radio, choice keys, the form around them |
 | `combobox.md` | one from a long list, by typing |
 | `numbers.md` | slider, stepper |
 | `tables.md` | table, list, status, and the empty, loading and failed states |
 | `navigation.md` | link in text, menu, tabs |
 | `accordion.md` | rows that fold open |
-| `overlays.md` | dialog, drawer, menu that opens, message, undo in the same place |
+| `overlays.md` | dialog, drawer, menu that opens, message, undo in the same place, hint |
 | `pickers.md` | date field, calendar, upload |
+| `instruments.md` | dial, ruler, keypad, pad: a value set by its place |
+| `sound.md` | player, listener, meter, timer |
+| `figures.md` | trend, stages, people, pager, clock |
 | `assistant.md` | chat, steps, sources, approval, change, stopped or failed: for an assistant or agent |
+
+**In React 19, take the finished parts.** `parts/` holds every recipe as a working React file, with its keys, focus, states and light and dark. Copy the files the work needs, as `parts/README.md` says, and do not write a control again that is there. The recipe still says when to use which control, and its *Never* list still holds. A project that already has its own components keeps their behaviour: restyle those with the recipe, and take a part only for what is missing.
 
 A family without a file follows `controls.md` and the principles. If a reference is missing, say so in the report and go on with the principles in this file.
 
@@ -73,7 +78,7 @@ On a large site, do steps 1 to 3 and one page, show that, and ask before going t
 
 ### Build
 
-Start at step 2 of rework: tokens, then the component or screen (the recipes as they stand, with your words in them; set only what the work asks for), then the review and the report. If the user's brand needs another accent, ground colour or typeface, change the tokens, and with the user's agreement the same values in the project's `DESIGN.md`. The principles stay.
+Start at step 2 of rework: tokens, then the component or screen (the finished parts in React 19, elsewhere the recipes as they stand, with your words in them; set only what the work asks for), then the review and the report. If the user's brand needs another accent, ground colour or typeface, change the tokens, and with the user's agreement the same values in the project's `DESIGN.md`. The principles stay.
 
 ### Audit
 

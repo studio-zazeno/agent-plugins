@@ -67,6 +67,7 @@ If nobody compares the columns, make it a list.
 .wg-row-link:hover{ text-decoration:underline; text-underline-offset:4px }
 .wg-sort{ position:relative; min-width:44px; min-height:44px; padding:0; text-align:inherit; border:0; background:none; color:inherit; font:inherit; cursor:pointer }
 .wg-sort .wg-icon{ position:absolute; top:16px; margin-left:var(--space-1); opacity:0 }
+.wg-num .wg-sort .wg-icon{ right:100%; margin:0 var(--space-1) 0 0 }
 [aria-sort] .wg-sort .wg-icon{ opacity:1 }
 [aria-sort="ascending"] .wg-sort .wg-icon{ transform:rotate(180deg) }
 .wg-icon{ fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round }

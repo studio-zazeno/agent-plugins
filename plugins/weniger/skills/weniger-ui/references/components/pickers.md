@@ -111,15 +111,20 @@ While the second day is not chosen yet, the days between are `<td class="wg-cal-
 </ul>
 ```
 
-The name is in two parts, so it is cut in the middle: the last eight characters are the second part.
+The name is in two parts, so it is cut in the middle: the last eight characters are the second part. A name of up to 20 characters stays whole, in the first part. In a narrow place "Try again" goes to a line of its own.
 
 ```css
 .wg-upload{ display:grid; justify-items:center; align-content:center; gap:var(--space-3); min-height:120px; padding:var(--space-4); border-radius:var(--radius-card); text-align:center;
   background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)); box-shadow:var(--shadow-sunk) }
 .wg-upload[data-over]{ box-shadow:inset 0 0 0 2px var(--color-fg) }
 .wg-upload .wg-key:has(:focus-visible){ outline:2px solid var(--color-accent-ink); outline-offset:2px }
-.wg-files{ list-style:none; margin:0; padding:0 }
+.wg-files{ container-type:inline-size; list-style:none; margin:0; padding:0 }
 .wg-files li{ display:flex; align-items:center; gap:var(--space-4); min-height:64px }
+@container (max-width: 360px){
+  .wg-files li:has(> .wg-key){ flex-wrap:wrap; row-gap:0; padding-bottom:var(--space-3) }
+  .wg-files li:has(> .wg-key) > .wg-file{ flex-basis:calc(100% - 44px - var(--space-4)) }
+  .wg-files li > .wg-key{ order:1 }
+}
 .wg-files li + li{ border-top:1px solid var(--color-line) }
 .wg-file{ flex:1; display:grid; grid-template-columns:minmax(0,1fr); min-width:0; padding:var(--space-2) 0; font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }
 .wg-file-name{ display:flex; white-space:pre }

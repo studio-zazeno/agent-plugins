@@ -1,11 +1,12 @@
 # Switches
 
-Part of Weniger UI. Read it with `controls.md` when the work touches an on/off setting or a choice between two positions. Two kinds.
+Part of Weniger UI. Read it with `controls.md` when the work touches an on/off setting, a choice between two positions, or a few options that can be on together. Three kinds.
 
 | Kind | For | Look |
 |---|---|---|
 | Toggle row | A setting that is on or off. | A row with a label and a small switch on the right; the whole row is the button. |
 | Two-position switch | A choice between two named states, such as light and dark. | A sunk track with a raised thumb and an icon on each side. |
+| Chips | A few options of which several can be on, such as a filter. | Small keys in a row; the ones that are on are dark. |
 
 ## Toggle row
 
@@ -82,9 +83,44 @@ In a style that draws its levels with a line instead of a shadow, keep that line
 .wg-two[aria-pressed="true"] .wg-icon + .wg-icon{ color:var(--color-fg) }
 ```
 
+## Chips
+
+- Real checkboxes in a `<fieldset>`, each inside a small key of 36 px high; the hit area is 44 px. One option only is choice keys (`fields.md`), and more than about eight is a list with checkboxes.
+- Off, a chip is raised. On, it fills with ink and stays 1 px lower. Dark against light says it, also in greyscale; the accent stays free for the primary action.
+- A chip has one or two words. It keeps its width when it goes on, so nothing in the row moves.
+- It acts at once: what it filters changes with it, and a line near the result says how many are left.
+
+```html
+<fieldset class="wg-chips">
+  <legend>Show</legend>
+  <label><input type="checkbox" name="show" value="paid" checked><span>Paid</span></label>
+  <label><input type="checkbox" name="show" value="open"><span>Open</span></label>
+  <label><input type="checkbox" name="show" value="late" checked><span>Late</span></label>
+</fieldset>
+```
+
+```css
+.wg-chips{ display:flex; flex-wrap:wrap; gap:0 var(--space-2); margin:0; padding:0; border:0; min-width:0 }
+.wg-chips legend{ padding:0; margin-bottom:var(--space-1); color:var(--color-fg); font-family:var(--font-label); font-size:var(--text-label); line-height:var(--leading-label); font-weight:var(--weight-label) }
+.wg-chips label{ position:relative; display:flex; align-items:center; height:44px; cursor:pointer; user-select:none; -webkit-user-select:none }
+.wg-chips input{ position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:inherit }
+.wg-chips span{ position:relative; isolation:isolate; display:flex; align-items:center; height:36px; padding:0 var(--space-3); border-radius:var(--radius-pill); color:var(--color-fg); pointer-events:none; white-space:nowrap;
+  background:linear-gradient(180deg,var(--color-raise-a),var(--color-raise-b)); box-shadow:var(--shadow-raise); font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text); transition:transform var(--duration-press), color var(--duration-fade) }
+.wg-chips span::before{ content:""; position:absolute; z-index:-1; inset:0; border-radius:inherit; background:linear-gradient(180deg,var(--color-ink-a),var(--color-ink-b)); box-shadow:var(--shadow-ink); opacity:0; transition:opacity var(--duration-fade) }
+.wg-chips :checked + span{ color:var(--color-on-ink); transform:translateY(1px) }
+.wg-chips :checked + span::before{ opacity:1 }
+.wg-chips label:active span{ transform:translateY(1px) }
+.wg-chips :focus-visible + span{ outline:2px solid var(--color-accent-ink); outline-offset:2px }
+.wg-chips label:has(:disabled){ cursor:default }
+.wg-chips :disabled + span{ transform:none; color:var(--color-mu); background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); box-shadow:inset 0 0 0 1px var(--color-line) }
+.wg-chips :disabled + span::before{ content:none }
+.wg-chips :disabled:checked + span{ background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)); box-shadow:var(--shadow-sunk) }
+@media (forced-colors: active){ .wg-chips span{ border:1px solid ButtonText } .wg-chips :checked + span{ forced-color-adjust:none; color:HighlightText; border-color:Highlight; background:Highlight } .wg-chips :checked + span::before{ content:none } .wg-chips :disabled + span{ border-color:GrayText; color:GrayText } }
+```
+
 ## Voice
 
-*Switch on / off* from `sound-and-touch.md`: the pitch rises when it turns on and falls when it turns off.
+*Switch on / off* from `sound-and-touch.md`: the pitch rises when it turns on and falls when it turns off. *Small choice* for a chip.
 
 ## Never
 
@@ -93,3 +129,4 @@ In a style that draws its levels with a line instead of a shadow, keep that line
 - The label inside the track ("ON", "OFF").
 - A switch that saves only after a separate button: a switch acts at once. If the change needs confirming, it is not a switch but a button.
 - A hit area the size of the small switch alone.
+- Chips in the accent, or a chip that grows a check and pushes its neighbours.

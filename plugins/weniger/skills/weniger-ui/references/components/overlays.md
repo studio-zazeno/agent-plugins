@@ -1,6 +1,6 @@
 # Dialogs, drawers, menus and messages
 
-Part of Weniger UI. Read it with `controls.md` when the work shows something on top of the page, or takes something away. Four kinds.
+Part of Weniger UI. Read it with `controls.md` when the work shows something on top of the page, or takes something away. Five kinds.
 
 | Kind | For | Look |
 |---|---|---|
@@ -8,6 +8,7 @@ Part of Weniger UI. Read it with `controls.md` when the work shows something on 
 | Drawer | A longer task that belongs to one thing on the page. | A resting tile along the side, from below on a phone. |
 | Menu that opens | A few actions that belong to one thing. | A small resting tile against its key. |
 | Message | What just happened, and a way back. | One dark line at the bottom of the page. |
+| Hint | One or two lines about a word or a key, for who wants it. | A small dark card above its key. |
 
 First ask if it has to lie on top. A form fits on the page, a detail in the row that opens, an explanation in the text beside the control. What lies on top is never a fourth depth level: it is the resting tile again, with an edge.
 
@@ -272,13 +273,61 @@ function undoable(key, { name, does, back, said, empty, time = 10000 }){
 - After "Undo": to what came back.
 - After a dialog that changed nothing: to the key that opened it.
 
+## Hint
+
+- First try the words themselves: a better label needs no hint. Never hide in a hint what someone needs to go on.
+- It hangs on a round key with an "i", beside the word it explains. A press opens it and a press closes it; so do Escape, a press beside it and moving on with the keyboard. A pointer that only passes gets nothing.
+- Two lines at most, in `label`, dark ink, 240 px at its widest. Text only: something to press belongs in a dialog.
+- It stands 8 px above its key, or under it where there is no room, and stays 8 px from the edge of the window. The small point stays at the key.
+- It comes with a fade and 4 px of travel, and goes with the fade. While it is open its key stays down.
+
+```html
+<span class="wg-hint" id="vat">
+  <button type="button" class="wg-round" aria-label="About VAT" aria-expanded="false" aria-controls="vat-hint"><svg class="wg-icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 7.5V12M8 4v.01"/></svg></button>
+  <span class="wg-hint-card" id="vat-hint">Clients outside the EU pay no VAT. We leave it out for them.</span>
+  <span class="wg-hidden" role="status"></span>
+</span>
+```
+
+```css
+.wg-hint{ position:relative; display:inline-flex }
+.wg-hint-card{ display:none; position:absolute; z-index:5; left:calc(50% + var(--shift, 0px)); bottom:calc(100% + var(--space-2)); box-sizing:border-box; width:max-content; max-width:min(240px, calc(100vw - var(--space-4))); padding:var(--space-2) var(--space-3); border-radius:var(--radius-key); text-align:center; text-wrap:balance; white-space:normal;
+  color:var(--color-on-ink); background:linear-gradient(180deg,var(--color-ink-a),var(--color-ink-b)); box-shadow:var(--shadow-ink); font-family:var(--font-label); font-size:var(--text-label); line-height:var(--leading-label); font-weight:var(--weight-label);
+  transform:translate(-50%, 4px); opacity:0; transition:opacity var(--duration-fade), transform var(--duration-travel) var(--ease-travel), display var(--duration-fade) allow-discrete }
+.wg-hint[data-open] .wg-hint-card{ display:block; transform:translate(-50%, 0); opacity:1 }
+@starting-style{ .wg-hint[data-open] .wg-hint-card{ transform:translate(-50%, 4px); opacity:0 } }
+.wg-hint-card::after{ content:""; position:absolute; z-index:-1; left:calc(50% - var(--shift, 0px) - 5px); bottom:-3px; width:10px; height:10px; background:var(--color-ink-b); transform:rotate(45deg) }
+.wg-hint[data-under] .wg-hint-card{ top:calc(100% + var(--space-2)); bottom:auto }
+.wg-hint[data-under] .wg-hint-card::after{ bottom:auto; top:-3px; background:var(--color-ink-a) }
+@media (forced-colors: active){ .wg-hint-card{ border:1px solid CanvasText } .wg-hint-card::after{ content:none } }
+```
+
+```js
+function hint(el){
+  const key = el.querySelector('button'), card = el.querySelector('.wg-hint-card'), said = el.querySelector('[role="status"]');
+  const isOpen = () => 'open' in el.dataset;
+  const close = () => { delete el.dataset.open; key.setAttribute('aria-expanded', false); said.textContent = ''; };
+  const open = () => {
+    el.dataset.open = ''; // first, so the card has a size
+    const k = key.getBoundingClientRect(), half = card.offsetWidth / 2, middle = k.x + k.width / 2, wide = document.documentElement.clientWidth;
+    el.style.setProperty('--shift', Math.max(8 - middle + half, Math.min(0, wide - 8 - middle - half)) + 'px');
+    el.toggleAttribute('data-under', k.y < card.offsetHeight + 16);
+    key.setAttribute('aria-expanded', true); said.textContent = card.textContent;
+  };
+  key.addEventListener('click', () => isOpen() ? close() : open());
+  key.addEventListener('blur', close);
+  document.addEventListener('pointerdown', e => { if (isOpen() && !el.contains(e.target)) close(); });
+  key.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { e.stopPropagation(); e.preventDefault(); close(); } });
+}
+```
+
 ## Voice
 
-*Something that opens* from `sound-and-touch.md` for a dialog, a drawer and a menu, *Ordinary key* for "Undo" on a key, *Confirmed* for a message that something worked.
+*Something that opens* from `sound-and-touch.md` for a dialog, a drawer, a menu and a hint, *Ordinary key* for "Undo" on a key, *Confirmed* for a message that something worked.
 
 ## Never
 
-- A tip that floats up when the pointer passes. Put the words where they are needed, or in an `aria-label` when the sign is known to everyone.
+- A tip that floats up when the pointer passes. Put the words where they are needed, behind a key that opens them (*Hint*), or in an `aria-label` when the sign is known to everyone.
 - A dialog on top of a dialog, or one that opens by itself.
 - "Are you sure?" with "Yes" and "No".
 - Blur or glass behind it.

@@ -109,8 +109,8 @@ Keys side by side stand in a row, which keeps them apart and lets them wrap:
 ```
 
 ```css
-.wg-copy-row{ display:flex; gap:var(--space-2) }
-.wg-copy-row .wg-input{ flex:1; min-width:0 }
+.wg-copy-row{ display:flex; flex-wrap:wrap; gap:var(--space-2) }
+.wg-copy-row .wg-input{ flex:1 1 160px; min-width:0; text-overflow:ellipsis }
 .wg-copy{ border-radius:var(--radius-key) }
 :is(.wg-copy, .wg-works){ display:inline-grid }
 :is(.wg-copy, .wg-works) > span{ grid-area:1 / 1; display:inline-flex; align-items:center; justify-content:center; gap:var(--space-2) }

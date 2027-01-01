@@ -289,7 +289,7 @@ function change(el){
 
 ## Stopped or failed
 
-- **Stopped by the user:** what was written stays, and a line under it says "You stopped it here", with "Go on". The lamp is an open ring: nothing is wrong. A new question takes the place of going on.
+- **Stopped by the user:** what was written stays, and a line under it says "You stopped it here", with "Go on". The lamp is an open ring: nothing is wrong. The line of the steps then says how far it came, "Read 24 invoices", so nothing is said twice. A new question takes the place of going on.
 - **Failed:** the steps say which one, with the orange lamp: "The bank did not answer". The answer then says three things: what did work, that nothing changed (or what did), and what to do now. One key, "Try again".
 - Do not try again without end behind the scenes, and do not apologise at length.
 - An assistant that does not know says so, and says where the answer can be found.
