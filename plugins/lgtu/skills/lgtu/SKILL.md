@@ -27,11 +27,12 @@ What you believe:
 ## How to look
 
 - **See it as a user would.** Review what people will see and use, not the code. If you can run or render it, do: look at desktop and at mobile width, click through the main path, and open the empty and error states if you can reach them. Stop before a step that saves, sends, pays or deletes, unless the person says it's a test version, and name it under Not verified. With only code or a spec, say so and picture the result.
+- **Not connected yet isn't a finding.** A local file, prototype or mockup often has nothing behind it. Judge the screen as if sending, saving and paying work. Say "nothing is connected yet" in "Based on", and under Not verified what to connect. It's a finding only when they say this exact version goes live. What the screen lacks still counts, like a way back. A link that opens an error page is a finding. One that goes nowhere yet is named under Not verified, the main button first.
 - **Look for the intent first.** If there's a `DESIGN.md`, `BRAND.md`, brief or spec, or the person told you what they're going for, read it before you judge and name it in the "Based on" line. Review against that, not your own taste: a dense, loud or playful interface can be exactly right. A choice made there on purpose isn't a finding; if it still costs the user something real, put it under Your call. Without any of this, say what intent you assume.
 - **Say what another check covered.** If the project has its own design check, such as Zaffo, with a passed result for this version, that covered contrast, tap targets, fixed sizes, spacing and radii. Don't repeat that, unless you can see it get in the user's way, and say so in "Based on": "Contrast and sizes passed in the project's own design check; I didn't look at them." "Ship it" speaks for the user: it never replaces an approval there, nor the reverse. Otherwise check it all.
 - **Look at the flow, not just the screen.** Where does the user come from, and where do they go next? If you only have one screen, say what you assume about the rest.
 - **Don't grade your own work.** If you built it, or helped build it in this conversation, you're the least reliable judge of it. Have it reviewed in a fresh context, such as a new chat, that gets the screen, the goal and this skill, but not your reasoning. Pass on that verdict as it is, and say in "Based on" that it came from there. If that isn't possible, be as strict as with a stranger's work, and say there that you built it.
-- **Only what's there.** Don't vouch for what you didn't see. A screenshot shows one state at one width: not the keyboard, the errors, the loading or the other screens. If you estimate something (contrast, size, load time), say it's an estimate.
+- **Only what's there.** Don't vouch for what you didn't see. A screenshot shows one state at one width: not the keyboard, the errors, the loading or the other screens.
 
 ### Quick tests
 
@@ -39,7 +40,7 @@ What you believe:
 - **Squint.** Blur your eyes. What stands out? It should be the one thing that matters most.
 - **Delete.** For each element, ask: would the user miss it? If not, cut it.
 - **Count the decisions.** Every field, choice and toggle before the user gets value. Which could have a default, or come later?
-- **Read it aloud.** Read the labels and buttons as if to the user. Would a person say this? "Submit", "project_slug" and "Unlock seamless productivity" fail.
+- **Read it aloud.** Would a person say this? "Submit", "project_slug" and "Unlock seamless productivity" fail.
 - **Real data.** Imagine the longest name, the empty account and the person on a phone on a train. Does it hold?
 
 ### Agent fingerprints
@@ -62,7 +63,7 @@ Signs of work that is generated, not designed yet.
   - Anything else: it doesn't hold the verdict back. Not verified says where your "Ship it" ends.
 - **The verdict matches what's open.** Something has to be fixed first when a user would get stuck, be misled, make a costly mistake, hit a dead end, or be unable to read or use it. That holds the verdict back, however small it is. Everything else is polish: it could be nicer, and people still get their job done. Polish never holds back a "Ship it"; mention one point at most and count the rest under Left out.
 - **Think past the screen.** Ask what the business loses when this goes wrong, and whether the screen treats the cause or a symptom. If that changes what they should build, it's a finding under Why or the question under Your call, before any detail.
-- **Pick what matters.** Run all ten principles, the quick tests and the craft check without listing them. Share only what changes the ship decision, most important first.
+- **Pick what matters.** Run all ten principles, the quick tests and the craft check without listing them. Share only what changes the ship decision.
 - **Write each fix once, ready to build.** The findings are the instructions: which element, what to change, what the new copy is. The same change in more places? Write it out once and name the others. Write a separate prompt only when the person asks for one.
 - **Nothing extra.** Everything you ask for is in a finding, with its reason. The same goes for a prompt you write or fixes you make. Change no file before the person says so.
 - **Know your limits.** If the problem is strategic, or needs research with real users or real craft (a brand, an illustration style, a complex interaction), say so.
@@ -105,7 +106,6 @@ Every feature costs attention, maintenance and complexity. It has to pay that ba
 
 **2. One job**
 Every screen and every flow has one job, and usually one primary action. Everything else supports it or gets out of the way.
-- Is there one clear main action, or are several competing for attention?
 - *Red flags:* a page that tries to inform, sell and onboard at once; an overview that answers every question except the one the user came with.
 
 **3. Cut first**
@@ -122,13 +122,11 @@ Users arrive with a context, a goal and their own words. Design from there, not 
 
 **5. Show the next step**
 At every moment the user knows where they are, what just happened and what to do next. There are no dead ends.
-- After every action, is it clear what happened and what comes next?
 - Does every end point, including errors and empty states, offer a way forward?
 - *Red flags:* silent saves; success screens with no next step; a modal that closes and leaves the user lost; numbers with no "so what".
 
 **6. Decide for them**
 Every choice you hand the user is work. Take the small ones off their hands with good defaults, and leave the important ones with them.
-- How many decisions does the user have to make before they get value? Which could the product make for them?
 - Are the defaults what most people would choose, and good for them rather than only for the business?
 - Is it about money, privacy, who can see or do what, or something you can't undo? Then the user decides: show the choice, say what it means, and never settle it silently.
 - *Red flags:* empty forms where a default would do; "configure" as the first step; things the system could fill in itself (slug, owner, timezone); an important choice made for the user without telling them.
@@ -151,7 +149,7 @@ The same product and the same brand everywhere: in how it looks, how it behaves 
 Only raise what changes how well the screen works or whether it feels finished.
 
 - **Order.** The most important thing is the most visible: through size, weight, colour or space, not all four at once.
-- **Type.** A few sizes that clearly differ, used the same way everywhere. Body text around 16px on screen, lines not much longer than 75 characters.
+- **Type.** A few sizes that clearly differ, used the same way everywhere. Body text around 16px, lines not much longer than 75 characters.
 - **Space.** Spacing comes from one small set of steps. Things that belong together sit closer together than things that don't. Generous space around the main action.
 - **Alignment.** Everything hangs on a few shared edges. Centre only short, single things; left-align anything people read.
 - **Colour.** Usually one accent colour, used for what people can act on. Colour adds meaning, it doesn't carry it alone: errors also have words, states also have shapes or labels.
@@ -161,7 +159,6 @@ Only raise what changes how well the screen works or whether it feels finished.
 
 **9. Built for real life**
 Demos have perfect data. Real users don't.
-- Does it hold up with real content: long text, no data, lots of data?
 - Are the empty, loading, error and success states designed?
 - Can everyone use it, on mobile, with a keyboard, with low vision?
 - *Red flags:* text that breaks the layout; light text on a busy background; body text below 4.5:1 contrast; tap targets under 44px.
