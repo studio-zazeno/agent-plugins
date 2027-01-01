@@ -7,7 +7,7 @@ Part of Weniger UI. Read it when the work shows a number over time, a place in a
 | Trend | How one number moved. | A thin line with one point, and the value above it. |
 | Stages | Where something is in three to seven steps. | A ring that fills, with the step in the middle. |
 | People | Who takes part. | Round initials that overlap a little. |
-| Pager | One of a few short texts at a time. | A tile that is one key. |
+| Pager | One of a few short texts at a time. | A flat tile that is one button, with an arrow. |
 | Clock | What time it is somewhere. | A dark face with two hands, the time beside it. |
 
 ## Trend
@@ -31,7 +31,7 @@ Part of Weniger UI. Read it when the work shows a number over time, a place in a
 .wg-trend-line svg{ position:absolute; inset:8px 0; width:100%; height:48px; overflow:visible }
 .wg-trend-line polyline{ fill:none; stroke:var(--color-fg); stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; vector-effect:non-scaling-stroke }
 .wg-trend-line b{ position:absolute; left:0; top:0; width:1px; height:100%; background:color-mix(in srgb, var(--color-mu) 45%, transparent); translate:calc(var(--x, 1) * 100cqw); transition:translate var(--duration-travel) var(--ease-travel) }
-.wg-trend-line b::before{ content:""; position:absolute; left:-5px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--color-accent); box-shadow:0 0 0 3px var(--color-rest-b); translate:0 calc(var(--y, 0) * 48px); transition:translate var(--duration-travel) var(--ease-travel) }
+.wg-trend-line b::before{ content:""; position:absolute; left:-5px; top:3px; width:10px; height:10px; border-radius:50%; background:var(--color-accent); box-shadow:0 0 0 3px var(--color-rest-a); translate:0 calc(var(--y, 0) * 48px); transition:translate var(--duration-travel) var(--ease-travel) }
 .wg-trend-line:has(:active) b, .wg-trend-line:has(:active) b::before{ transition:none }
 .wg-trend-line input{ appearance:none; position:absolute; left:-12px; top:0; width:calc(100% + 24px); height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y }
 .wg-trend-line input::-webkit-slider-thumb{ appearance:none; width:24px; height:64px }
@@ -128,7 +128,7 @@ function stages(el, names, at, again){
 
 ```css
 .wg-people{ display:flex; margin:-3px; padding:0; list-style:none }
-.wg-people li{ position:relative; display:grid; place-items:center; flex:none; box-sizing:border-box; width:42px; height:42px; border:3px solid var(--color-rest-b); border-radius:50%; color:var(--color-fg); background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)) padding-box;
+.wg-people li{ position:relative; display:grid; place-items:center; flex:none; box-sizing:border-box; width:42px; height:42px; border:3px solid var(--color-rest-a); border-radius:50%; color:var(--color-fg); background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)) padding-box;
   font-family:var(--font-label); font-size:var(--text-label); line-height:var(--leading-label); font-weight:var(--weight-text) }
 .wg-people li + li{ margin-left:-8px }
 .wg-people [data-you]{ color:var(--color-on-ink); background:linear-gradient(180deg,var(--color-ink-a),var(--color-ink-b)) padding-box }
@@ -139,7 +139,7 @@ function stages(el, names, at, again){
 ## Pager
 
 - For two to six short texts of which one at a time is enough: a tip, a quote, a principle. Anything the user must have read stands on the page.
-- The whole tile is one key. "Tip 2 of 4" at the top, the text in `reading` with the weight of `heading`, an arrow at the top right.
+- The whole tile is one button, and it stays flat: it does not rise, light up or sink (principle 5). "Tip 2 of 4" at the top, the text in `reading` with the weight of `heading`, an arrow at the top right. Only the arrow answers: darker under the pointer, 2 px to the right while pressed.
 - The tile is as high as the longest text, so nothing under it moves. The next text rises in.
 - After the last comes the first. It never turns by itself.
 - The text is a live region, so a press is heard.
@@ -153,9 +153,11 @@ function stages(el, names, at, again){
 
 ```css
 .wg-pager{ display:flex; flex-direction:column; justify-content:space-between; gap:var(--space-4); width:100%; min-height:120px; padding:var(--space-4); border:0; border-radius:var(--radius-tile); cursor:pointer; text-align:left;
-  color:var(--color-fg); background:linear-gradient(180deg,var(--color-raise-a),var(--color-raise-b)); box-shadow:var(--shadow-raise); transition:transform var(--duration-press) }
-.wg-pager:active{ transform:translateY(1px) }
-.wg-pager-head{ display:flex; align-items:center; justify-content:space-between }
+  color:var(--color-fg); background:var(--color-rest-a) }
+.wg-pager-head{ display:flex; align-items:center; justify-content:space-between; min-height:28px }
+.wg-pager-head > .wg-icon{ color:var(--color-mu); transition:translate var(--duration-press), color var(--duration-fade) }
+@media (hover:hover){ .wg-pager:hover .wg-pager-head > .wg-icon{ color:var(--color-fg) } }
+.wg-pager:active .wg-pager-head > .wg-icon{ translate:2px 0; color:var(--color-fg) }
 .wg-pager .wg-label{ color:color-mix(in srgb, var(--color-fg) 60%, var(--color-mu)) }
 .wg-pager-head b{ font-weight:inherit; font-variant-numeric:tabular-nums }
 .wg-pager-texts{ display:grid; font-family:var(--font-heading); font-size:var(--text-reading); line-height:var(--leading-reading); font-weight:var(--weight-heading); text-wrap:pretty }

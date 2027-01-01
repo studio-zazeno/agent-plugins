@@ -42,7 +42,7 @@ Every element has a job, labels name functions, state reads in greyscale, one pr
 
 ### 2. Depth (principles 5–8)
 Three levels (sunk, resting, raised), light from above, concentric radii, pressed means lower.
-- **5**: Every pressable thing looks raised; pressed controls sink and their label moves 1 px. Inner radii match the outer radius minus the padding.
+- **5**: Every control looks raised, and a card that is one link or button stays flat, with an arrow or a lamp that answers; pressed controls sink and their label moves 1 px. Inner radii match the outer radius minus the padding.
 - **3**: The levels read, but a shadow is uniform, a radius is off, or a press only changes colour.
 - **1**: One blur under everything, or you cannot tell what can be pressed.
 
@@ -53,8 +53,8 @@ Spacing from the scale, four text styles, content never moves its frame, one str
 - **1**: Text clipped mid-line, cards cut off, mixed strokes, sizes that look guessed.
 
 ### 4. Colour (principles 13–16)
-Tokens only, one accent as a signal, no flat surfaces, dark designed rather than inverted.
-- **5**: The accent marks only the primary action, what is live now or what needs the user, and green what is on or done. A screen with such a state shows it. Surfaces have two close tones. Dark mode has its own depth.
+Tokens only, one accent as a signal, one tone for a plane and two for a part, dark designed rather than inverted.
+- **5**: The accent marks only the primary action, what is live now or what needs the user, and green what is on or done. A screen with such a state shows it. Tiles, cards and tables have one even tone; keys, wells and menus have two close ones. Dark mode has its own depth.
 - **3**: The accent shows up in places that are not signals, or dark mode looks partly inverted.
 - **1**: Several accents, pure black shadows, pure white cards on grey, decorative gradients or glow.
 

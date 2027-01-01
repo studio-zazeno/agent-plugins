@@ -9,12 +9,12 @@ Treat every control as a physical part: a key, a switch, a knob. It sits at one 
 | Part | Level | Tokens |
 |---|---|---|
 | Track, well, input field | sunk | `--color-sunk-a`, `--color-sunk-b`, `--shadow-sunk` |
-| The tile or card the control sits on | resting | `--color-rest-a`, `--color-rest-b` |
+| The tile or card the control sits on | resting | `--color-rest-a` |
 | Key, thumb, knob, chip | raised | `--color-raise-a`, `--color-raise-b`, `--shadow-raise` |
 | The one primary action, the one thing that matters | raised, in accent | `--color-accent`, `--color-on-accent` |
 | A dark key: an action that must stand out where the accent is taken | raised, in ink | `--color-ink-a`, `--color-ink-b`, `--color-on-ink` |
 
-Every surface is a gradient of its two tones, top to bottom (principle 15).
+A part with two tones in this table is a gradient of the two, top to bottom. A tile or card has one tone; what floats over the page, such as a menu or a dialog, runs from `--color-rest-a` to `--color-rest-b` (principle 15).
 
 ## Sizes
 

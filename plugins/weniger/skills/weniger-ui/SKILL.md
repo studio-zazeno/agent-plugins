@@ -3,10 +3,10 @@ name: weniger-ui
 description: Reworks a site, app or screen in the style of Dieter Rams, with warm greys, controls you can feel, one accent and nothing placed by accident. Use when the user asks to rework this UI, make it look like a Dieter Rams product, wants a tighter, calmer or more tactile design instead of a flat or generic one, asks for Weniger, or wants an interface audited or reduced. Four modes (rework, build, audit, reduce), all from 24 principles for purpose, depth, measure, colour, motion and honesty.
 license: "© 2026 studio zazeno. CC BY-ND 4.0: use it, also at work, and share it unchanged, with credit to studio zazeno and a link to Weniger. Both addresses are in the README. The React parts in parts/ are MIT."
 metadata:
-  version: "0.11"
+  version: "0.12"
 ---
 
-# Weniger UI (v0.11)
+# Weniger UI (v0.12)
 
 Weniger gives a site the look of a Dieter Rams product: warm greys, controls you can feel, one accent, and nothing placed by accident. The name is half of his motto, "Weniger, aber besser": less, but better. The approach is honest, quiet and thorough down to the last detail. Nothing is on screen without a reason, and every pixel is decided.
 
@@ -44,6 +44,7 @@ The families in `references/components/`:
 
 | File | Holds |
 |---|---|
+| `cards.md` | card, and a card that is one link |
 | `buttons.md` | primary, dark key, secondary, round key, a key that copies, signal |
 | `switches.md` | toggle row, two-position switch, chips |
 | `fields.md` | text field, code, text area, select, checkbox, radio, choice keys, the form around them |
@@ -59,7 +60,7 @@ The families in `references/components/`:
 | `figures.md` | trend, stages, people, pager, clock |
 | `assistant.md` | chat, steps, sources, approval, change, stopped or failed: for an assistant or agent |
 
-**In React 19, take the finished parts.** `parts/` holds every recipe as a working React file, with its keys, focus, states and light and dark. Copy the files the work needs, as `parts/README.md` says, and do not write a control again that is there. The recipe still says when to use which control, and its *Never* list still holds. A project that already has its own components keeps their behaviour: restyle those with the recipe, and take a part only for what is missing.
+**In React 19, take the finished parts.** `parts/` holds every recipe as a working React file, with its keys, focus, states and light and dark. They come in two groups: eight that only Weniger has, such as the dial and the ruler, and the base, the ordinary ones. Use one of the eight where it fits what the screen is about, never as decoration; take the base for the rest. Copy the files the work needs, as `parts/README.md` says, and do not write a control again that is there. The recipe still says when to use which control, and its *Never* list still holds. A project that already has its own components keeps their behaviour: restyle those with the recipe, and take a part only for what is missing.
 
 A family without a file follows `controls.md` and the principles. If a reference is missing, say so in the report and go on with the principles in this file.
 
@@ -113,7 +114,7 @@ Leave alone, unless the user asks otherwise: copy, content, images, the logo, pa
 
 ### Depth: the eye knows what can be pressed
 
-5. **Three levels only: sunk, resting, raised.** Sunk holds input and tracks. Resting is the surface. Raised is what you can press or move. A fourth level makes the eye stop believing any of them.
+5. **Three levels only: sunk, resting, raised.** Sunk holds input and tracks. Resting is the surface. Raised is what you can press or move. A card that is one link or one button as a whole stays resting: only what is in it, its arrow or its lamp, answers. A fourth level makes the eye stop believing any of them.
 6. **Light comes from above.** A 1 px highlight on the top edge and two shadows below (one tight, one soft and offset down). Never a single grey blur on all sides.
 7. **Radii are concentric.** Inner radius = outer radius minus the padding between them. A 26 px tile with 10 px padding holds a 16 px card.
 8. **Pressed means lower.** A pressed or selected control sinks a level and its label moves 1 px with it. It never only changes colour. A key that switches something on stays down while it is on; a key that springs back did one thing, once.
@@ -129,7 +130,7 @@ Leave alone, unless the user asks otherwise: copy, content, images, the logo, pa
 
 13. **Tokens, never raw values.** Every colour has a name and one place where it changes.
 14. **One accent, used as a signal.** As a surface it marks the primary action, once per view. Small, as a lamp, a line or a bar, it marks what is live now or needs the user. If everything is orange, nothing is; if nothing is, the screen has no signal.
-15. **No flat surfaces.** Two tones a few percent apart, top to bottom, and shadows tinted warm instead of pure black. The surface stays matte and even: no texture, no gloss, no band of light across it.
+15. **A plane has one tone, a part has two.** A tile, a card, a list or a table lies on the page in one even tone. What you press, what is sunk and what floats over the page run through two tones a few percent apart, top to bottom; so does the ground under it all. Shadows are tinted warm instead of pure black. Everything stays matte: no texture, no gloss, no band of light.
 16. **Dark is designed, not inverted.** In the dark, raised parts get lighter, sunk parts get darker, and shadows give way to edges and highlights.
 
 ### Motion: it feels handled, not animated
@@ -141,7 +142,7 @@ Leave alone, unless the user asks otherwise: copy, content, images, the logo, pa
 
 ### Honesty: it is what it looks like
 
-21. **It looks like what it does.** A control looks pressable, and what cannot be pressed looks flat. No imitated material, no made-up state, no made-up urgency.
+21. **It looks like what it does.** A control looks pressable, and what cannot be pressed looks flat. A card that is one link says so with its arrow. No imitated material, no made-up state, no made-up urgency.
 22. **Every state is designed.** Empty, loading, error, disabled and focus get the same care as the state everyone sees first.
 23. **The interface steps back.** It makes room for what the user came for. A pointer that only passes may be answered by the control under it, never by a surface that lights up or moves.
 24. **Nothing it can do without.** No library or image the interface works without, and one typeface at most. A light page is part of the design.

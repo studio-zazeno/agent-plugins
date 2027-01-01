@@ -5,7 +5,7 @@ Part of Weniger UI. Read it with `controls.md` when the work plays, hears, measu
 | Kind | For | Look |
 |---|---|---|
 | Player | One short piece of sound, such as a voice note. | A round key, the shape of the sound as bars, the time. |
-| Listener | The microphone, for as long as the user wants. | A tile that is one key, with a grille that fills as it hears you. |
+| Listener | The microphone, for as long as the user wants. | A flat tile that is one button, with a grille that fills as it hears you. |
 | Meter | A level that changes by itself. | A row of twelve lamps. |
 | Timer | Time that counts down to something. | A large number with one key. |
 
@@ -79,7 +79,7 @@ function player(el, peaks, names){
 
 ## Listener
 
-- The whole tile is one button with `aria-pressed`, and it stays down while it listens. Pressed, it asks the browser for the microphone; pressed again, it stops. It also stops when the page is hidden.
+- The whole tile is one button with `aria-pressed`, and it stays flat (principle 5). The round lamp in it is the raised part: it goes down when pressed, and stays down in the accent while it listens. Pressed, it asks the browser for the microphone; pressed again, it stops. It also stops when the page is hidden.
 - A line under the title always says what is true now: "Off", "Allow the microphone in your browser", "Listening", "Your browser does not allow it", "No microphone found".
 - The grille has ten columns of six holes, low sounds left and high sounds right. A hole that hears something fills at once and whole with `--color-fg`, the two loudest rows with the accent. Off, every hole is empty: nothing pretends to listen.
 - Say what happens with the sound: "Nothing is stored", or where it goes. Never leave it open.
@@ -96,14 +96,13 @@ function player(el, peaks, names){
 
 ```css
 .wg-listen{ display:grid; grid-template-columns:minmax(0, 1fr) auto; gap:var(--space-4); width:100%; padding:var(--space-4); border:0; border-radius:var(--radius-tile); cursor:pointer; text-align:left;
-  color:var(--color-fg); background:linear-gradient(180deg,var(--color-raise-a),var(--color-raise-b)); box-shadow:var(--shadow-raise); transition:transform var(--duration-press) }
-.wg-listen:active{ transform:translateY(1px) }
-.wg-listen[aria-pressed="true"]{ transform:translateY(1px); background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); box-shadow:inset 0 0 0 1px var(--color-line) }
+  color:var(--color-fg); background:var(--color-rest-a) }
 .wg-listen .wg-label{ color:color-mix(in srgb, var(--color-fg) 60%, var(--color-mu)) }
 .wg-listen-text{ display:flex; flex-direction:column; min-height:52px }
 .wg-listen-text .wg-label > span{ display:block }
-.wg-listen-lamp{ display:grid; place-items:center; width:44px; height:44px; border-radius:var(--radius-pill); background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)); box-shadow:var(--shadow-sunk); transition:color var(--duration-fade), background-color var(--duration-fade) }
-.wg-listen[aria-pressed="true"] .wg-listen-lamp{ color:var(--color-on-accent); background:var(--color-accent) }
+.wg-listen-lamp{ display:grid; place-items:center; width:44px; height:44px; border-radius:var(--radius-pill); background:linear-gradient(180deg,var(--color-raise-a),var(--color-raise-b)); box-shadow:var(--shadow-raise); transition:transform var(--duration-press), box-shadow var(--duration-press), color var(--duration-fade) }
+.wg-listen:active .wg-listen-lamp{ transform:translateY(1px); background:linear-gradient(180deg,var(--color-sunk-a),var(--color-sunk-b)); box-shadow:var(--shadow-sunk) }
+.wg-listen[aria-pressed="true"] .wg-listen-lamp{ color:var(--color-on-accent); background:var(--color-accent); box-shadow:var(--shadow-sunk); transform:translateY(1px) }
 .wg-listen-grille{ grid-column:1 / -1; display:grid; grid-template-columns:repeat(10, 12px); justify-content:space-between; width:100%; max-width:232px; margin:0 auto }
 .wg-listen-grille i{ --hole:12px; --row:20px; position:relative; height:112px; background:radial-gradient(circle at 50% 7px, var(--color-sunk-b) 4.5px, transparent 5px) 0 0 / var(--hole) var(--row), radial-gradient(circle at 50% 6px, var(--color-sunk-a) 5.5px, transparent 6px) 0 0 / var(--hole) var(--row) }
 .wg-listen-grille i::before{ content:""; position:absolute; inset:0; clip-path:inset(calc(112px - var(--l, 0) * var(--row)) 0 0);

@@ -1,6 +1,6 @@
 # The parts of Weniger, in React
 
-Every recipe of Weniger as working code, tested with keyboard, touch and screen reader, light and dark. Take these in a React app instead of building the recipe again. In anything else, use the HTML and CSS of the recipes.
+Eight parts that only Weniger has, and the 53 of the base. Every recipe as working code, tested with keyboard, touch and screen reader, light and dark. Take these in a React app instead of building the recipe again. In anything else, use the HTML and CSS of the recipes.
 
 You need React 19. Tailwind 4 and shadcn/ui may be there and do not have to be: every name in here starts with `weniger`, so nothing touches your own buttons and fields.
 
@@ -14,9 +14,9 @@ You need React 19. Tailwind 4 and shadcn/ui may be there and do not have to be: 
 Do not change the files for one screen. A Tailwind class in `className` wins from the look, and a value changes for every part at once (below).
 
 ```tsx
-import { Dial } from "@/components/ui/weniger/dial";
+import { Keys } from "@/components/ui/weniger/keys";
 
-<Dial
+<Keys
   label="Tone"
   options={[
     { value: "calm", label: "Calm" },
@@ -30,7 +30,28 @@ import { Dial } from "@/components/ui/weniger/dial";
 
 What a part takes stands at the top of its file, with a line for every prop. Which part to choose stands in the recipes: `references/components/`.
 
-## The parts
+## The base, or its own
+
+Start with what is only in Weniger: that is what makes a screen look like it. Use one of them where it fits what the screen is about, not for decoration. For everything else there is the base. A part that only another style has does not exist here: take the ordinary part of the base in its place.
+
+## Only in Weniger
+
+What makes it this style. Another style does not have these.
+
+| File | For | Also copy |
+|---|---|---|
+| `dial` * | One from three to seven options that have an order, on a knob you turn. The same props as Keys. | `keys`, `radio-group` |
+| `ruler` | One value on a scale you read like a measure. |  |
+| `signal` | The one big round button on a screen. |  |
+| `listener` | The microphone, for as long as the user wants. | `parts` |
+| `meter` | A level that changes by itself, on twelve lamps. |  |
+| `keypad` | A short code, entered where there may be no keyboard. | `parts` |
+| `pad` | Two values at once, where the corner they land in has a name. | `parts` |
+| `clock` | What time it is somewhere else. |  |
+
+## The base
+
+The ordinary parts. They have the same names and props in every style.
 
 | File | For | Also copy |
 |---|---|---|
@@ -39,14 +60,11 @@ What a part takes stands at the top of its file, with a line for every prop. Whi
 | `checkbox` * | A small well that takes a check, with its label. |  |
 | `switch` * | A setting that is on or off at once. The thumb travels, the green only confirms. |  |
 | `keys` * | One from two to five short options. The chosen key stays down. | `radio-group` |
-| `dial` * | One from three to seven options that have an order, on a knob you turn. The same props as Keys. | `keys`, `radio-group` |
-| `ruler` | One value on a scale you read like a measure. |  |
 | `tabs` * | Two to five views in the same place, on a sunk track. |  |
 | `menu` * | A short list of actions that opens under its key. |  |
 | `dialog` * | A window over the page for one short task. | `button` |
 | `busy-button` | A key that works for a while: Send, Sending, Sent. | `parts` |
 | `copy-field` | A line to copy, with a key that says it did. | `parts` |
-| `signal` | The one big round button on a screen. |  |
 | `two-way` | A choice between two named states, such as light and dark. | `parts` |
 | `affix` | A unit in front of an input, inside its well. |  |
 | `counted-field` | A field that needs a length, such as a new password, and counts down to it. | `parts` |
@@ -78,16 +96,18 @@ What a part takes stands at the top of its file, with a line for every prop. Whi
 | `chips` | A few options that can be on together, such as a filter. | `parts` |
 | `hint` | One or two lines about a word, behind a small key. | `parts` |
 | `player` | One short piece of sound, such as a voice note. | `parts` |
-| `listener` | The microphone, for as long as the user wants. | `parts` |
-| `meter` | A level that changes by itself, on twelve lamps. |  |
 | `timer` | Time that counts down, and stays right in the background. | `parts` |
-| `keypad` | A short code, entered where there may be no keyboard. | `parts` |
-| `pad` | Two values at once, where the corner they land in has a name. | `parts` |
 | `trend` | How one number moved: a thin line with one point. |  |
 | `stages` | Where something is in three to seven steps, on a ring that fills. | `parts` |
 | `people` | Who takes part: round initials or photos. |  |
 | `pager` | One of a few short texts at a time. | `parts` |
-| `clock` | What time it is somewhere else. |  |
+| `badge` | A fact about something, in a word or two. Never a control. |  |
+| `card` | A plane for one thing, or one link as a whole. |  |
+| `popover` * | A few controls beside the button that opens them, while the page stays in reach. |  |
+| `breadcrumb` | Where a page lies, and the way back up. |  |
+| `pagination` | The pages of a long list. |  |
+| `progress` | How far a task is that ends. |  |
+| `skip-link` | The first stop for a keyboard: past the menu, to the content. |  |
 
 ## An assistant
 
@@ -119,6 +139,8 @@ Change a value in your own CSS and every part follows:
   --weniger-radius-pill: 12px;
 }
 ```
+
+Or take another accent for everything at once: `<html data-hue="green">`, or `blue` or `yellow`. Without it the accent is orange.
 
 All values stand together in `weniger.css`. Dark follows `class="dark"` or `data-theme="dark"` on `<html>`.
 

@@ -41,7 +41,8 @@ Keep the components; point their variables at Weniger's tokens, in light and in 
 
 Then, in the component files themselves:
 
-- **Button and Card:** replace the `shadow-xs` / `shadow-sm` with the raised shadow, and give pressed and selected states the sunk background. A press moves the button down 1 px (`active:translate-y-px`).
+- **Card:** take the `shadow-sm` off; it lies flat in one tone, also when the whole card is a link.
+- **Button:** replace the `shadow-xs` with the raised shadow, and give pressed and selected states the sunk background. A press moves the button down 1 px (`active:translate-y-px`).
 - **Input, Select, Slider track, Switch track:** sunk background and the sunk shadow; the thumb is raised.
 - **Radii:** shadcn sets one radius for everything. Weniger's radii are concentric (principle 7): set the tile, card and key radius per component, not one value for all.
 
@@ -76,7 +77,7 @@ Map the tokens once in `@theme`, then use them as ordinary classes.
 
 Now `bg-raise shadow-raise rounded-key` is a raised key, and `bg-sunk shadow-sunk` a well. The signal colour is called `signal`, not `accent`, so it never mixes with shadcn's.
 
-- **Two tones per surface (principle 15):** `bg-linear-to-b from-(--w-color-rest-a) to-(--w-color-rest-b)`. Put it in a component class instead of repeating it on every element.
+- **One tone for a plane, two for a part (principle 15):** a tile or card is `bg-(--w-color-rest-a)`; a key is `bg-linear-to-b from-(--w-color-raise-a) to-(--w-color-raise-b)`. Put that in a component class instead of repeating it on every element.
 - **Spacing:** Tailwind's scale already steps in 4 px (`p-1` is 4 px). Use 1, 2, 3, 4, 6, 8, 12, 16 only, which is the 4, 8, 12, 16, 24, 32, 48, 64 of principle 9.
 - **No arbitrary values** (`p-[13px]`, `text-[#333]`): they are raw values with a different name (principle 13).
 

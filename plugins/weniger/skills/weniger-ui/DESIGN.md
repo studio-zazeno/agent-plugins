@@ -79,7 +79,7 @@ Quiet, warm and thorough. Every element has a job, and one action leads each vie
 
 ## Colors
 
-- **Surfaces** run from their `-a` tone at the top to their `-b` tone at the bottom, a few percent apart: `ground` is the page, `rest` a tile, `raise` what you can press or move, `sunk` a field or a track.
+- **Surfaces:** `ground` is the page, `rest` a tile, `raise` what you can press or move, `sunk` a field or a track. A tile, card, list or table is one even tone, `rest-a`. The page, what you press, what is sunk and what floats (a menu, a dialog, in `rest`) run from their `-a` tone at the top to their `-b` tone at the bottom, a few percent apart.
 - **Text** is `fg`; `mu` is for what may be read second. `line` divides rows.
 - **`accent`** is a signal. As a surface it marks the primary action, once per view. Small, as a lamp, a line or a bar, it marks what is live now or needs the user. Text on it is `on-accent`; accent-coloured text under 24 px is `accent-ink`.
 - **`ok`** confirms that something is on or done, as a lamp or a fill. Position, shape or a word says it first. `ok-fill` is the same green as the track of a switch, deeper in dark; `thumb` is the part that lies on it.
@@ -120,7 +120,7 @@ A part in a track eases with `travel` and never overshoots; a part that moves fr
 - **Field:** `sunk` with `shadow-sunk`, `key`, label above it in `label`.
 - **Switch:** a `sunk` track with a `raise` thumb. The thumb moves; on, `ok-fill` fills the track and the thumb takes `thumb`.
 - **Lamp:** a dot of 8 px beside a word: `ok` for on or done, `accent` for what needs the user, an open ring in `mu` for off or waiting.
-- **Tile:** `rest`, `tile`, padding from the scale. No shadow: it cannot be pressed.
+- **Tile and card:** `rest-a` in one tone, `tile` or `card`, padding from the scale. No shadow, also when the whole of it is one link or one button: then only its arrow or lamp answers.
 - **Focus:** a 2 px ring in `accent-ink`, 2 px outside the control.
 - **Empty, loading, error and disabled** are designed too. Disabled drops to `rest` and `mu`, never only to a lower opacity.
 

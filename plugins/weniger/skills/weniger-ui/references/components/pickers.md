@@ -58,8 +58,8 @@ input[type="date"].wg-input{ appearance:none; min-width:0; font-variant-numeric:
 While the second day is not chosen yet, the days between are `<td class="wg-cal-maybe">` and the day under the pointer is a `<button data-maybe-end>`.
 
 ```css
-.wg-cal{ box-sizing:border-box; width:100%; max-width:332px; padding:var(--space-3); color:var(--color-fg); border-radius:var(--radius-tile); background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)) }
-.wg-cal[popover]{ position:fixed; inset:auto; margin:0; border:0; max-width:min(332px, calc(100% - var(--space-4))); box-shadow:var(--shadow-raise) }
+.wg-cal{ box-sizing:border-box; width:100%; max-width:332px; padding:var(--space-3); color:var(--color-fg); border-radius:var(--radius-tile); background:var(--color-rest-a) }
+.wg-cal[popover]{ position:fixed; inset:auto; margin:0; border:0; max-width:min(332px, calc(100% - var(--space-4))); background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); box-shadow:var(--shadow-raise) }
 .wg-cal-head{ display:flex; align-items:center; justify-content:space-between; margin-bottom:var(--space-2);
   font-family:var(--font-heading); font-size:var(--text-heading); line-height:var(--leading-heading); font-weight:var(--weight-heading) }
 .wg-cal-days{ min-height:288px }

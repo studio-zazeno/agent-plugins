@@ -49,7 +49,7 @@ If nobody compares the columns, make it a list.
 
 ```css
 .wg-table-frame{ box-sizing:border-box; width:100%; container-type:inline-size; overflow-x:auto; border-radius:var(--radius-tile);
-  background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b)); padding:var(--space-3) 0 }
+  background:var(--color-rest-a); padding:var(--space-3) 0 }
 .wg-table-frame > :is(h2, h3){ margin:0; padding:var(--space-3) var(--space-6) var(--space-1) }
 .wg-table{ width:100%; border-collapse:collapse; text-align:left;
   font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }
@@ -108,7 +108,7 @@ Nothing else in the row takes the accent: ten overdue rows are ten lamps, not te
 - A real `<ul>`. A row is 44 px with one line, 64 px with two: the name in `text`, a note under it in `label` and `--color-mu`.
 - On the right, one value or one control, never both.
 - Hairlines between the rows, as in the table. The first row has none above it.
-- If the row opens something, the whole row is one link or button, with a chevron on the right.
+- If the row opens something, the whole row is one link or button, with a chevron on the right. The row stays flat; only the chevron answers, as the arrow in `cards.md` does.
 
 ```html
 <ul class="wg-list">
@@ -118,7 +118,7 @@ Nothing else in the row takes the accent: ten overdue rows are ten lamps, not te
 
 ```css
 .wg-list{ list-style:none; margin:0; padding:var(--space-3) var(--space-6); border-radius:var(--radius-tile);
-  background:linear-gradient(180deg,var(--color-rest-a),var(--color-rest-b));
+  background:var(--color-rest-a);
   font-family:var(--font-text); font-size:var(--text-text); line-height:var(--leading-text); font-weight:var(--weight-text) }
 .wg-list li{ display:flex; align-items:center; justify-content:space-between; gap:var(--space-4); min-height:64px }
 .wg-list li + li{ border-top:1px solid var(--color-line) }

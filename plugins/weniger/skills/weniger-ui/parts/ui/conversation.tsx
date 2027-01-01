@@ -46,11 +46,20 @@ export function Conversation({ label = "Conversation", children, empty, said, bu
   React.useEffect(() => {
     const el = log.current!;
     const gap = () => el.scrollHeight - el.scrollTop - el.clientHeight;
+    let last = el.scrollTop;
+    let left = -Infinity;
     const seen = () => {
-      if (gap() < 12) follows.current = true;
+      // Near the end counts only on the way down: a slow scroll up starts there too. And not in the moment after you took
+      // over: the last bit of its own smooth scroll still arrives then.
+      if (gap() < 12 && el.scrollTop >= last && performance.now() - left > 250) follows.current = true;
+      last = el.scrollTop;
       setAway(!follows.current && gap() >= 48);
     };
-    const letGo = () => void (el.scrollHeight > el.clientHeight && (follows.current = false));
+    const letGo = () => {
+      if (el.scrollHeight <= el.clientHeight) return;
+      follows.current = false;
+      left = performance.now();
+    };
     const wheel = (event: WheelEvent) => event.deltaY < 0 && letGo();
     const key = (event: KeyboardEvent) => event.target === el && ["ArrowUp", "PageUp", "Home"].includes(event.key) && letGo();
     const press = (event: PointerEvent) => (event.target === el || (event.target as Element).closest("summary, [aria-expanded]")) && letGo();
